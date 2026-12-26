@@ -1,0 +1,33 @@
+{
+  "version": "0.4.1",
+  "name": "Dipole 2.45 GHz",
+  "timestamp": "2026-12-22T16:14:45+00:00",
+  "antenna_type": "dipole",
+  "material_name": "PEC",
+  "geometry_mode": "automatic",
+  "parameters": {
+    "frequency_ghz": 2.45,
+    "geometry_mode": "automatic",
+    "axis": "Z",
+    "material": "PEC",
+    "radius_mm": 0.5,
+    "gap_mm": 1.0,
+    "length_factor": 0.95
+  },
+  "calculated_dimensions": {
+    "frequency_ghz": 2.45,
+    "geometry_mode": "automatic",
+    "axis": "Z",
+    "material": "PEC",
+    "radius_mm": 0.5,
+    "gap_mm": 1.0,
+    "length_factor": 0.95,
+    "antenna_type": "dipole",
+    "arm_length_mm": 28.561514,
+    "total_length_mm": 58.123028,
+    "wavelength_mm": 122.36426857142857
+  },
+  "status": "draft",
+  "project_path": "",
+  "demo": true
+}

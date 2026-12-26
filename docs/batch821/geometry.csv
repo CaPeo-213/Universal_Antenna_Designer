@@ -1,0 +1,8 @@
+﻿id,page,region,label,scale_px_mm,primary_tiles,paired_rear_tiles,CST_history_blocks,status
+004,4,3,Mặt dẫn • 1 vùng dẫn • 3 khe kín,7.672942935102565,91,0,4,PLAN_ONLY
+005,6,7,Mặt dẫn • 4 vùng dẫn • 4 khe kín,3.4366666666666665,16,16,2,PLAN_ONLY
+005,6,8,Mặt dưới • 1 vùng dẫn • 4 khe kín,3.4433333333333334,16,0,2,PLAN_ONLY
+006,3,3,Antenna-1-a,7.9,25,0,2,PLAN_ONLY
+006,3,4,Antenna-1-b,4.9,106,0,4,PLAN_ONLY
+006,3,5,Antenna-1-c,3.99,379,0,11,PLAN_ONLY
+006,6,3,Antenna-1-d,7.774538386783284,776,483,33,PLAN_ONLY

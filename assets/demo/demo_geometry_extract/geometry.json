@@ -1,0 +1,298 @@
+{
+  "schema": "uad.geometry.1",
+  "file": "demo_geometry.pdf",
+  "sha256": "5633cf640ce9f97d2c428624f848a509fedd3f666a3cd2c773925745d6d5d89c",
+  "coordinates": "x0,y0,x1,y1 in analysis pixels, right/bottom exclusive. pdf_box uses unrotated PDF points. No physical scale.",
+  "figures": [
+    {
+      "page": 1,
+      "figure": 1,
+      "source": "p0001_figure_01.png",
+      "method": "vector",
+      "caption": "Fig. 1.  Top view of a rectangular patch with two slots.",
+      "pdf_box": [
+        52.0,
+        199.89,
+        542.0,
+        525.89
+      ],
+      "parts": [
+        {
+          "id": 1,
+          "role": "Board",
+          "shape": "Rectangular",
+          "box": [
+            58,
+            53,
+            741,
+            481
+          ],
+          "normalized": [
+            0.0725,
+            0.099437,
+            0.92625,
+            0.902439
+          ],
+          "pdf_box": [
+            87.525,
+            232.306,
+            505.863,
+            494.085
+          ],
+          "basis": "Surrounding colour region"
+        },
+        {
+          "id": 2,
+          "role": "Patch",
+          "shape": "Rectangular",
+          "box": [
+            214,
+            118,
+            621,
+            416
+          ],
+          "normalized": [
+            0.2675,
+            0.221388,
+            0.77625,
+            0.780488
+          ],
+          "pdf_box": [
+            183.075,
+            272.062,
+            432.363,
+            454.329
+          ],
+          "basis": "Main contour"
+        },
+        {
+          "id": 3,
+          "role": "Feed",
+          "shape": "Strip",
+          "box": [
+            60,
+            252,
+            215,
+            282
+          ],
+          "normalized": [
+            0.075,
+            0.472795,
+            0.26875,
+            0.529081
+          ],
+          "pdf_box": [
+            88.75,
+            354.021,
+            183.688,
+            372.37
+          ],
+          "basis": "Narrow extension"
+        },
+        {
+          "id": 4,
+          "role": "Slot",
+          "shape": "Rectangular",
+          "box": [
+            307,
+            182,
+            532,
+            207
+          ],
+          "normalized": [
+            0.38375,
+            0.341463,
+            0.665,
+            0.388368
+          ],
+          "pdf_box": [
+            240.037,
+            311.207,
+            377.85,
+            326.498
+          ],
+          "basis": "Enclosed opening"
+        },
+        {
+          "id": 5,
+          "role": "Slot",
+          "shape": "Rectangular",
+          "box": [
+            307,
+            326,
+            532,
+            351
+          ],
+          "normalized": [
+            0.38375,
+            0.611632,
+            0.665,
+            0.658537
+          ],
+          "pdf_box": [
+            240.037,
+            399.282,
+            377.85,
+            414.573
+          ],
+          "basis": "Enclosed opening"
+        }
+      ],
+      "notes": [
+        "Board denotes a colour boundary. Verify substrate and layer order."
+      ],
+      "status": "Candidate",
+      "label": "Rectangular patch / 2 openings",
+      "overlay": "p0001_figure_01_geometry.png",
+      "mask": "p0001_figure_01_mask.png",
+      "analysis_size_px": [
+        800,
+        533
+      ]
+    },
+    {
+      "page": 2,
+      "figure": 1,
+      "source": "p0002_figure_01.png",
+      "method": "raster",
+      "caption": "Fig. 2.  Circular patch and feed line.",
+      "pdf_box": [
+        52.0,
+        199.89,
+        542.0,
+        525.89
+      ],
+      "parts": [
+        {
+          "id": 1,
+          "role": "Patch",
+          "shape": "Circular",
+          "box": [
+            217,
+            32,
+            584,
+            400
+          ],
+          "normalized": [
+            0.27125,
+            0.060038,
+            0.73,
+            0.750469
+          ],
+          "pdf_box": [
+            184.912,
+            219.462,
+            409.7,
+            444.543
+          ],
+          "basis": "Main contour"
+        },
+        {
+          "id": 2,
+          "role": "Feed",
+          "shape": "Strip",
+          "box": [
+            382,
+            398,
+            419,
+            520
+          ],
+          "normalized": [
+            0.4775,
+            0.746717,
+            0.52375,
+            0.97561
+          ],
+          "pdf_box": [
+            285.975,
+            443.32,
+            308.638,
+            517.939
+          ],
+          "basis": "Narrow extension"
+        }
+      ],
+      "notes": [],
+      "status": "Candidate",
+      "label": "Circular patch",
+      "overlay": "p0002_figure_01_geometry.png",
+      "mask": "p0002_figure_01_mask.png",
+      "analysis_size_px": [
+        800,
+        533
+      ]
+    },
+    {
+      "page": 3,
+      "figure": 1,
+      "source": "p0003_figure_01.png",
+      "method": "vector",
+      "caption": "Fig. 3.  Bottom ground plane with a rectangular opening.",
+      "pdf_box": [
+        52.0,
+        199.89,
+        542.0,
+        525.89
+      ],
+      "parts": [
+        {
+          "id": 1,
+          "role": "Ground",
+          "shape": "Rectangular",
+          "box": [
+            76,
+            59,
+            724,
+            474
+          ],
+          "normalized": [
+            0.095,
+            0.110694,
+            0.905,
+            0.889306
+          ],
+          "pdf_box": [
+            98.55,
+            235.976,
+            495.45,
+            489.804
+          ],
+          "basis": "Caption and contour"
+        },
+        {
+          "id": 2,
+          "role": "Slot",
+          "shape": "Rectangular",
+          "box": [
+            283,
+            200,
+            517,
+            333
+          ],
+          "normalized": [
+            0.35375,
+            0.375235,
+            0.64625,
+            0.624765
+          ],
+          "pdf_box": [
+            225.338,
+            322.217,
+            368.663,
+            403.563
+          ],
+          "basis": "Enclosed opening"
+        }
+      ],
+      "notes": [],
+      "status": "Candidate",
+      "label": "Rectangular ground / 1 opening",
+      "overlay": "p0003_figure_01_geometry.png",
+      "mask": "p0003_figure_01_mask.png",
+      "analysis_size_px": [
+        800,
+        533
+      ]
+    }
+  ]
+}

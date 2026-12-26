@@ -1,0 +1,51 @@
+--- Page 1 ---
+UAD    /    GEOMETRY TESTS                                          01    /    03
+
+Slotted rectangular patch
+
+Vector drawing   /   Top conductor and substrate
+
+Fig. 1.  Top view of a rectangular patch with two slots.
+
+What to check
+
+Look for a narrow strip entering from the left and two enclosed openings.
+
+The teal region represents the board in this example.
+
+Illustrative diagrams only. No physical scale or simulated performance.
+
+--- Page 2 ---
+UAD    /    GEOMETRY TESTS                                          02    /    03
+
+Circular patch
+
+Raster image   /   Black and white
+
+Fig. 2.  Circular patch and feed line.
+
+What to check
+
+The round body and vertical strip share one connected silhouette.
+
+There is no visible substrate boundary.
+
+Illustrative diagrams only. No physical scale or simulated performance.
+
+--- Page 3 ---
+UAD    /    GEOMETRY TESTS                                          03    /    03
+
+Ground plane with a cutout
+
+Vector drawing   /   Reverse side
+
+Fig. 3.  Bottom ground plane with a rectangular opening.
+
+What to check
+
+The caption identifies the layer as ground. The contour alone is ambiguous.
+
+Check that the centre opening is marked separately.
+
+Illustrative diagrams only. No physical scale or simulated performance.
+

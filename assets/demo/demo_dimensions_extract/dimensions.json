@@ -1,0 +1,398 @@
+{
+  "schema": "uad.dimensions.1",
+  "file": "demo_dimensions.pdf",
+  "sha256": "a73d5ab0e9bb22106d260141e6cba4f94431d73d9d665bc3720108a487e59c88",
+  "coordinates": "Analysis pixels; mm relative to crop top left, X right and Y down. Uniform scale per figure. Estimates, not manufacturing dimensions.",
+  "candidates": [
+    {
+      "id": 1,
+      "symbol": "Wp",
+      "mm": 32.0,
+      "unit": "mm",
+      "page": 1,
+      "location": "Table 1 / row 2",
+      "evidence": "Wp 32 Patch",
+      "figures": []
+    },
+    {
+      "id": 2,
+      "symbol": "Lp",
+      "mm": 20.0,
+      "unit": "mm",
+      "page": 1,
+      "location": "Table 1 / row 3",
+      "evidence": "Lp 20 Patch",
+      "figures": []
+    },
+    {
+      "id": 3,
+      "symbol": "Wf",
+      "mm": 3.0,
+      "unit": "mm",
+      "page": 1,
+      "location": "Table 1 / row 4",
+      "evidence": "Wf 3 Feed",
+      "figures": []
+    },
+    {
+      "id": 4,
+      "symbol": "Lf",
+      "mm": 7.0,
+      "unit": "mm",
+      "page": 1,
+      "location": "Table 1 / row 5",
+      "evidence": "Lf 7 Feed",
+      "figures": []
+    },
+    {
+      "id": 5,
+      "symbol": "R",
+      "mm": 12.0,
+      "unit": "mm",
+      "page": 2,
+      "location": "Line 7",
+      "evidence": "The patch radius R = 12 mm. The feed width Wf = 2 mm.",
+      "figures": []
+    },
+    {
+      "id": 6,
+      "symbol": "Wf",
+      "mm": 2.0,
+      "unit": "mm",
+      "page": 2,
+      "location": "Line 7",
+      "evidence": "The patch radius R = 12 mm. The feed width Wf = 2 mm.",
+      "figures": []
+    },
+    {
+      "id": 7,
+      "symbol": "Wg",
+      "mm": 36.0,
+      "unit": "mm",
+      "page": 3,
+      "location": "Line 7",
+      "evidence": "Ground plane dimensions: Wg = 36 mm, Lg = 12 mm.",
+      "figures": []
+    },
+    {
+      "id": 8,
+      "symbol": "Lg",
+      "mm": 12.0,
+      "unit": "mm",
+      "page": 3,
+      "location": "Line 7",
+      "evidence": "Ground plane dimensions: Wg = 36 mm, Lg = 12 mm.",
+      "figures": []
+    }
+  ],
+  "figures": [
+    {
+      "page": 1,
+      "figure": 1,
+      "label": "Rectangular patch",
+      "source": "p0001_figure_01.png",
+      "overlay": "p0001_figure_01_geometry.png",
+      "parts": [
+        {
+          "id": 1,
+          "shape": "Rectangular",
+          "role": "Board",
+          "box": [
+            52,
+            52,
+            748,
+            574
+          ],
+          "box_mm": [
+            2.996399,
+            2.996399,
+            43.102041,
+            33.07563
+          ],
+          "size_mm": [
+            40.105642,
+            30.079232
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "Rectangular",
+          "role": "Patch",
+          "box": [
+            122,
+            104,
+            678,
+            453
+          ],
+          "box_mm": [
+            7.030012,
+            5.992797,
+            39.068427,
+            26.103241
+          ],
+          "size_mm": [
+            32.038415,
+            20.110444
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "Strip",
+          "role": "Feed",
+          "box": [
+            374,
+            452,
+            426,
+            572
+          ],
+          "box_mm": [
+            21.55102,
+            26.045618,
+            24.547419,
+            32.960384
+          ],
+          "size_mm": [
+            2.996399,
+            6.914766
+          ]
+        }
+      ],
+      "analysis_size_px": [
+        800,
+        626
+      ],
+      "notes": [],
+      "links": [
+        {
+          "candidate_id": 1,
+          "symbol": "Wp",
+          "part_id": 2,
+          "role": "Patch",
+          "axis": "X",
+          "pixels": 556,
+          "mm": 32.0,
+          "px_per_mm": 17.375,
+          "residual_px": 0.66667
+        },
+        {
+          "candidate_id": 2,
+          "symbol": "Lp",
+          "part_id": 2,
+          "role": "Patch",
+          "axis": "Y",
+          "pixels": 349,
+          "mm": 20.0,
+          "px_per_mm": 17.45,
+          "residual_px": 1.91667
+        },
+        {
+          "candidate_id": 3,
+          "symbol": "Wf",
+          "part_id": 3,
+          "role": "Feed",
+          "axis": "X",
+          "pixels": 52,
+          "mm": 3.0,
+          "px_per_mm": 17.333333333333332,
+          "residual_px": -0.0625
+        },
+        {
+          "candidate_id": 4,
+          "symbol": "Lf",
+          "part_id": 3,
+          "role": "Feed",
+          "axis": "Y",
+          "pixels": 120,
+          "mm": 7.0,
+          "px_per_mm": 17.142857142857142,
+          "residual_px": -1.47917
+        }
+      ],
+      "unmatched_ids": [],
+      "width_axis": "X",
+      "status": "Consistent",
+      "manual": null,
+      "px_per_mm": 17.354166666666664,
+      "mm_per_px": 0.05762304921968788
+    },
+    {
+      "page": 2,
+      "figure": 1,
+      "label": "Circular patch",
+      "source": "p0002_figure_01.png",
+      "overlay": "p0002_figure_01_geometry.png",
+      "parts": [
+        {
+          "id": 1,
+          "shape": "Rectangular",
+          "role": "Board",
+          "box": [
+            0,
+            0,
+            800,
+            626
+          ],
+          "box_mm": [
+            0.0,
+            0.0,
+            41.944293,
+            32.821409
+          ],
+          "size_mm": [
+            41.944293,
+            32.821409
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "Circular",
+          "role": "Patch",
+          "box": [
+            170,
+            45,
+            630,
+            504
+          ],
+          "box_mm": [
+            8.913162,
+            2.359366,
+            33.031131,
+            26.424904
+          ],
+          "size_mm": [
+            24.117968,
+            24.065538
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "Strip",
+          "role": "Feed",
+          "box": [
+            381,
+            503,
+            419,
+            600
+          ],
+          "box_mm": [
+            19.975969,
+            26.372474,
+            21.968323,
+            31.45822
+          ],
+          "size_mm": [
+            1.992354,
+            5.085745
+          ]
+        }
+      ],
+      "analysis_size_px": [
+        800,
+        626
+      ],
+      "notes": [],
+      "links": [
+        {
+          "candidate_id": 5,
+          "symbol": "R",
+          "part_id": 2,
+          "role": "Patch",
+          "axis": "Radius",
+          "pixels": 229.75,
+          "mm": 12.0,
+          "px_per_mm": 19.145833333333332,
+          "residual_px": 0.875
+        },
+        {
+          "candidate_id": 6,
+          "symbol": "Wf",
+          "part_id": 3,
+          "role": "Feed",
+          "axis": "X",
+          "pixels": 38,
+          "mm": 2.0,
+          "px_per_mm": 19.0,
+          "residual_px": -0.14583
+        }
+      ],
+      "unmatched_ids": [],
+      "width_axis": null,
+      "status": "Consistent",
+      "manual": null,
+      "px_per_mm": 19.072916666666664,
+      "mm_per_px": 0.05243036592026216
+    },
+    {
+      "page": 3,
+      "figure": 1,
+      "label": "Rectangular ground / 1 opening",
+      "source": "p0003_figure_01.png",
+      "overlay": "p0003_figure_01_geometry.png",
+      "parts": [
+        {
+          "id": 1,
+          "shape": "Rectangular",
+          "role": "Ground",
+          "box": [
+            87,
+            104,
+            713,
+            522
+          ],
+          "box_mm": null,
+          "size_mm": null
+        },
+        {
+          "id": 2,
+          "shape": "Rectangular",
+          "role": "Slot",
+          "box": [
+            296,
+            270,
+            504,
+            356
+          ],
+          "box_mm": null,
+          "size_mm": null
+        }
+      ],
+      "analysis_size_px": [
+        800,
+        626
+      ],
+      "notes": [
+        "References disagree. Check units, view, axis and segmentation."
+      ],
+      "links": [
+        {
+          "candidate_id": 7,
+          "symbol": "Wg",
+          "part_id": 1,
+          "role": "Ground",
+          "axis": "X",
+          "pixels": 626,
+          "mm": 36.0,
+          "px_per_mm": 17.38888888888889,
+          "residual_px": null
+        },
+        {
+          "candidate_id": 8,
+          "symbol": "Lg",
+          "part_id": 1,
+          "role": "Ground",
+          "axis": "Y",
+          "pixels": 418,
+          "mm": 12.0,
+          "px_per_mm": 34.833333333333336,
+          "residual_px": null
+        }
+      ],
+      "unmatched_ids": [],
+      "width_axis": "X",
+      "status": "Conflict",
+      "manual": null,
+      "px_per_mm": null,
+      "mm_per_px": null
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "file": "demo_dimensions.pdf",
+  "sha256": "a73d5ab0e9bb22106d260141e6cba4f94431d73d9d665bc3720108a487e59c88",
+  "family": "Patch",
+  "status": "Suggested",
+  "candidates": [
+    {
+      "family": "Patch",
+      "score": 12,
+      "tags": [
+        "Rectangular",
+        "Circular"
+      ],
+      "evidence": [
+        {
+          "page": 1,
+          "source": "Opening",
+          "weight": 5,
+          "text": "Rectangular patch with a feed"
+        },
+        {
+          "page": 1,
+          "source": "Opening",
+          "weight": 5,
+          "text": "Patch layout, top view."
+        },
+        {
+          "page": 1,
+          "source": "Body",
+          "weight": 2,
+          "text": "Wp 32 Patch"
+        },
+        {
+          "page": 1,
+          "source": "Body",
+          "weight": 2,
+          "text": "Lp 20 Patch"
+        },
+        {
+          "page": 1,
+          "source": "Body",
+          "weight": 2,
+          "text": "of the radiating patch with the values in the table."
+        },
+        {
+          "page": 2,
+          "source": "Body",
+          "weight": 2,
+          "text": "Circular patch and radius"
+        },
+        {
+          "page": 2,
+          "source": "Body",
+          "weight": 2,
+          "text": "Circular patch, top view."
+        },
+        {
+          "page": 2,
+          "source": "Body",
+          "weight": 2,
+          "text": "The patch radius R = 12 mm."
+        }
+      ]
+    }
+  ]
+}

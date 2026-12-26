@@ -1,0 +1,690 @@
+{
+  "schema": "uad.extract.1",
+  "file": "demo_geometry.pdf",
+  "sha256": "5633cf640ce9f97d2c428624f848a509fedd3f666a3cd2c773925745d6d5d89c",
+  "coordinates": "PDF points, unrotated, top left; pages start at 1",
+  "geometry": {
+    "schema": "uad.geometry.1",
+    "file": "demo_geometry.pdf",
+    "sha256": "5633cf640ce9f97d2c428624f848a509fedd3f666a3cd2c773925745d6d5d89c",
+    "coordinates": "x0,y0,x1,y1 in analysis pixels, right/bottom exclusive. pdf_box uses unrotated PDF points. No physical scale.",
+    "figures": [
+      {
+        "page": 1,
+        "figure": 1,
+        "source": "p0001_figure_01.png",
+        "method": "vector",
+        "caption": "Fig. 1.  Top view of a rectangular patch with two slots.",
+        "pdf_box": [
+          52.0,
+          199.89,
+          542.0,
+          525.89
+        ],
+        "parts": [
+          {
+            "id": 1,
+            "role": "Board",
+            "shape": "Rectangular",
+            "box": [
+              58,
+              53,
+              741,
+              481
+            ],
+            "normalized": [
+              0.0725,
+              0.099437,
+              0.92625,
+              0.902439
+            ],
+            "pdf_box": [
+              87.525,
+              232.306,
+              505.863,
+              494.085
+            ],
+            "basis": "Surrounding colour region"
+          },
+          {
+            "id": 2,
+            "role": "Patch",
+            "shape": "Rectangular",
+            "box": [
+              214,
+              118,
+              621,
+              416
+            ],
+            "normalized": [
+              0.2675,
+              0.221388,
+              0.77625,
+              0.780488
+            ],
+            "pdf_box": [
+              183.075,
+              272.062,
+              432.363,
+              454.329
+            ],
+            "basis": "Main contour"
+          },
+          {
+            "id": 3,
+            "role": "Feed",
+            "shape": "Strip",
+            "box": [
+              60,
+              252,
+              215,
+              282
+            ],
+            "normalized": [
+              0.075,
+              0.472795,
+              0.26875,
+              0.529081
+            ],
+            "pdf_box": [
+              88.75,
+              354.021,
+              183.688,
+              372.37
+            ],
+            "basis": "Narrow extension"
+          },
+          {
+            "id": 4,
+            "role": "Slot",
+            "shape": "Rectangular",
+            "box": [
+              307,
+              182,
+              532,
+              207
+            ],
+            "normalized": [
+              0.38375,
+              0.341463,
+              0.665,
+              0.388368
+            ],
+            "pdf_box": [
+              240.037,
+              311.207,
+              377.85,
+              326.498
+            ],
+            "basis": "Enclosed opening"
+          },
+          {
+            "id": 5,
+            "role": "Slot",
+            "shape": "Rectangular",
+            "box": [
+              307,
+              326,
+              532,
+              351
+            ],
+            "normalized": [
+              0.38375,
+              0.611632,
+              0.665,
+              0.658537
+            ],
+            "pdf_box": [
+              240.037,
+              399.282,
+              377.85,
+              414.573
+            ],
+            "basis": "Enclosed opening"
+          }
+        ],
+        "notes": [
+          "Board denotes a colour boundary. Verify substrate and layer order."
+        ],
+        "status": "Candidate",
+        "label": "Rectangular patch / 2 openings",
+        "overlay": "p0001_figure_01_geometry.png",
+        "mask": "p0001_figure_01_mask.png",
+        "analysis_size_px": [
+          800,
+          533
+        ]
+      },
+      {
+        "page": 2,
+        "figure": 1,
+        "source": "p0002_figure_01.png",
+        "method": "raster",
+        "caption": "Fig. 2.  Circular patch and feed line.",
+        "pdf_box": [
+          52.0,
+          199.89,
+          542.0,
+          525.89
+        ],
+        "parts": [
+          {
+            "id": 1,
+            "role": "Patch",
+            "shape": "Circular",
+            "box": [
+              217,
+              32,
+              584,
+              400
+            ],
+            "normalized": [
+              0.27125,
+              0.060038,
+              0.73,
+              0.750469
+            ],
+            "pdf_box": [
+              184.912,
+              219.462,
+              409.7,
+              444.543
+            ],
+            "basis": "Main contour"
+          },
+          {
+            "id": 2,
+            "role": "Feed",
+            "shape": "Strip",
+            "box": [
+              382,
+              398,
+              419,
+              520
+            ],
+            "normalized": [
+              0.4775,
+              0.746717,
+              0.52375,
+              0.97561
+            ],
+            "pdf_box": [
+              285.975,
+              443.32,
+              308.638,
+              517.939
+            ],
+            "basis": "Narrow extension"
+          }
+        ],
+        "notes": [],
+        "status": "Candidate",
+        "label": "Circular patch",
+        "overlay": "p0002_figure_01_geometry.png",
+        "mask": "p0002_figure_01_mask.png",
+        "analysis_size_px": [
+          800,
+          533
+        ]
+      },
+      {
+        "page": 3,
+        "figure": 1,
+        "source": "p0003_figure_01.png",
+        "method": "vector",
+        "caption": "Fig. 3.  Bottom ground plane with a rectangular opening.",
+        "pdf_box": [
+          52.0,
+          199.89,
+          542.0,
+          525.89
+        ],
+        "parts": [
+          {
+            "id": 1,
+            "role": "Ground",
+            "shape": "Rectangular",
+            "box": [
+              76,
+              59,
+              724,
+              474
+            ],
+            "normalized": [
+              0.095,
+              0.110694,
+              0.905,
+              0.889306
+            ],
+            "pdf_box": [
+              98.55,
+              235.976,
+              495.45,
+              489.804
+            ],
+            "basis": "Caption and contour"
+          },
+          {
+            "id": 2,
+            "role": "Slot",
+            "shape": "Rectangular",
+            "box": [
+              283,
+              200,
+              517,
+              333
+            ],
+            "normalized": [
+              0.35375,
+              0.375235,
+              0.64625,
+              0.624765
+            ],
+            "pdf_box": [
+              225.338,
+              322.217,
+              368.663,
+              403.563
+            ],
+            "basis": "Enclosed opening"
+          }
+        ],
+        "notes": [],
+        "status": "Candidate",
+        "label": "Rectangular ground / 1 opening",
+        "overlay": "p0003_figure_01_geometry.png",
+        "mask": "p0003_figure_01_mask.png",
+        "analysis_size_px": [
+          800,
+          533
+        ]
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": 1,
+      "rotation": 0,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text": "UAD    /    GEOMETRY TESTS                                          01    /    03\n\nSlotted rectangular patch\n\nVector drawing   /   Top conductor and substrate\n\nFig. 1.  Top view of a rectangular patch with two slots.\n\nWhat to check\n\nLook for a narrow strip entering from the left and two enclosed openings.\n\nThe teal region represents the board in this example.\n\nIllustrative diagrams only. No physical scale or simulated performance.",
+      "blocks": [
+        {
+          "text": "UAD    /    GEOMETRY TESTS                                          01    /    03",
+          "bbox": [
+            52.0,
+            50.12,
+            385.234,
+            65.267
+          ]
+        },
+        {
+          "text": "Slotted rectangular patch",
+          "bbox": [
+            52.0,
+            96.07,
+            365.508,
+            131.872
+          ]
+        },
+        {
+          "text": "Vector drawing   /   Top conductor and substrate",
+          "bbox": [
+            52.0,
+            141.99,
+            308.128,
+            158.478
+          ]
+        },
+        {
+          "text": "Fig. 1.  Top view of a rectangular patch with two slots.",
+          "bbox": [
+            52.0,
+            559.05,
+            359.416,
+            575.574
+          ]
+        },
+        {
+          "text": "What to check",
+          "bbox": [
+            52.0,
+            616.98,
+            140.127,
+            634.881
+          ]
+        },
+        {
+          "text": "Look for a narrow strip entering from the left and two enclosed openings.",
+          "bbox": [
+            52.0,
+            646.065,
+            404.781,
+            661.179
+          ]
+        },
+        {
+          "text": "The teal region represents the board in this example.",
+          "bbox": [
+            52.0,
+            665.065,
+            309.4,
+            680.179
+          ]
+        },
+        {
+          "text": "Illustrative diagrams only. No physical scale or simulated performance.",
+          "bbox": [
+            52.0,
+            771.14,
+            364.32,
+            784.88
+          ]
+        }
+      ],
+      "tables": [],
+      "figures": [
+        {
+          "bbox": [
+            52.0,
+            199.89,
+            542.0,
+            525.89
+          ],
+          "method": "vector",
+          "caption": "Fig. 1.  Top view of a rectangular patch with two slots.",
+          "category": "Geometry",
+          "png": "p0001_figure_01.png"
+        }
+      ],
+      "sections": [],
+      "equations": [],
+      "captions": [
+        {
+          "text": "Fig. 1.  Top view of a rectangular patch with two slots.",
+          "bbox": [
+            52.0,
+            559.05,
+            359.416,
+            575.574
+          ],
+          "kind": "figure"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "page": 2,
+      "rotation": 0,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text": "UAD    /    GEOMETRY TESTS                                          02    /    03\n\nCircular patch\n\nRaster image   /   Black and white\n\nFig. 2.  Circular patch and feed line.\n\nWhat to check\n\nThe round body and vertical strip share one connected silhouette.\n\nThere is no visible substrate boundary.\n\nIllustrative diagrams only. No physical scale or simulated performance.",
+      "blocks": [
+        {
+          "text": "UAD    /    GEOMETRY TESTS                                          02    /    03",
+          "bbox": [
+            52.0,
+            50.12,
+            385.234,
+            65.267
+          ]
+        },
+        {
+          "text": "Circular patch",
+          "bbox": [
+            52.0,
+            96.07,
+            226.824,
+            131.872
+          ]
+        },
+        {
+          "text": "Raster image   /   Black and white",
+          "bbox": [
+            52.0,
+            141.99,
+            230.74,
+            158.478
+          ]
+        },
+        {
+          "text": "Fig. 2.  Circular patch and feed line.",
+          "bbox": [
+            52.0,
+            559.05,
+            254.068,
+            575.574
+          ]
+        },
+        {
+          "text": "What to check",
+          "bbox": [
+            52.0,
+            616.98,
+            140.127,
+            634.881
+          ]
+        },
+        {
+          "text": "The round body and vertical strip share one connected silhouette.",
+          "bbox": [
+            52.0,
+            646.065,
+            371.165,
+            661.179
+          ]
+        },
+        {
+          "text": "There is no visible substrate boundary.",
+          "bbox": [
+            52.0,
+            665.065,
+            240.914,
+            680.179
+          ]
+        },
+        {
+          "text": "Illustrative diagrams only. No physical scale or simulated performance.",
+          "bbox": [
+            52.0,
+            771.14,
+            364.32,
+            784.88
+          ]
+        }
+      ],
+      "tables": [],
+      "figures": [
+        {
+          "bbox": [
+            52.0,
+            199.89,
+            542.0,
+            525.89
+          ],
+          "method": "raster",
+          "caption": "Fig. 2.  Circular patch and feed line.",
+          "category": "Geometry",
+          "png": "p0002_figure_01.png"
+        }
+      ],
+      "sections": [],
+      "equations": [],
+      "captions": [
+        {
+          "text": "Fig. 2.  Circular patch and feed line.",
+          "bbox": [
+            52.0,
+            559.05,
+            254.068,
+            575.574
+          ],
+          "kind": "figure"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "page": 3,
+      "rotation": 0,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text": "UAD    /    GEOMETRY TESTS                                          03    /    03\n\nGround plane with a cutout\n\nVector drawing   /   Reverse side\n\nFig. 3.  Bottom ground plane with a rectangular opening.\n\nWhat to check\n\nThe caption identifies the layer as ground. The contour alone is ambiguous.\n\nCheck that the centre opening is marked separately.\n\nIllustrative diagrams only. No physical scale or simulated performance.",
+      "blocks": [
+        {
+          "text": "UAD    /    GEOMETRY TESTS                                          03    /    03",
+          "bbox": [
+            52.0,
+            50.12,
+            385.234,
+            65.267
+          ]
+        },
+        {
+          "text": "Ground plane with a cutout",
+          "bbox": [
+            52.0,
+            96.07,
+            388.596,
+            131.872
+          ]
+        },
+        {
+          "text": "Vector drawing   /   Reverse side",
+          "bbox": [
+            52.0,
+            141.99,
+            225.4,
+            158.478
+          ]
+        },
+        {
+          "text": "Fig. 3.  Bottom ground plane with a rectangular opening.",
+          "bbox": [
+            52.0,
+            559.05,
+            374.056,
+            575.574
+          ]
+        },
+        {
+          "text": "What to check",
+          "bbox": [
+            52.0,
+            616.98,
+            140.127,
+            634.881
+          ]
+        },
+        {
+          "text": "The caption identifies the layer as ground. The contour alone is ambiguous.",
+          "bbox": [
+            52.0,
+            646.065,
+            418.85,
+            661.179
+          ]
+        },
+        {
+          "text": "Check that the centre opening is marked separately.",
+          "bbox": [
+            52.0,
+            665.065,
+            306.342,
+            680.179
+          ]
+        },
+        {
+          "text": "Illustrative diagrams only. No physical scale or simulated performance.",
+          "bbox": [
+            52.0,
+            771.14,
+            364.32,
+            784.88
+          ]
+        }
+      ],
+      "tables": [],
+      "figures": [
+        {
+          "bbox": [
+            52.0,
+            199.89,
+            542.0,
+            525.89
+          ],
+          "method": "vector",
+          "caption": "Fig. 3.  Bottom ground plane with a rectangular opening.",
+          "category": "Other",
+          "png": "p0003_figure_01.png"
+        }
+      ],
+      "sections": [],
+      "equations": [],
+      "captions": [
+        {
+          "text": "Fig. 3.  Bottom ground plane with a rectangular opening.",
+          "bbox": [
+            52.0,
+            559.05,
+            374.056,
+            575.574
+          ],
+          "kind": "figure"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "dielectrics": {
+    "materials": [],
+    "records": [],
+    "has_text": true
+  },
+  "recognition": {
+    "family": "Patch",
+    "status": "Suggested",
+    "candidates": [
+      {
+        "family": "Patch",
+        "score": 11,
+        "tags": [
+          "Rectangular",
+          "Circular"
+        ],
+        "evidence": [
+          {
+            "page": 1,
+            "source": "Opening",
+            "weight": 5,
+            "text": "Slotted rectangular patch"
+          },
+          {
+            "page": 1,
+            "source": "Body",
+            "weight": 2,
+            "text": "Top view of a rectangular patch with two slots."
+          },
+          {
+            "page": 2,
+            "source": "Body",
+            "weight": 2,
+            "text": "Circular patch"
+          },
+          {
+            "page": 2,
+            "source": "Body",
+            "weight": 2,
+            "text": "Circular patch and feed line."
+          }
+        ]
+      }
+    ]
+  }
+}

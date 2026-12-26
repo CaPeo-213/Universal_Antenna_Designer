@@ -1,0 +1,55 @@
+﻿page,figure,name,role,axis,mm,source,raw,box
+3,3,Antenna-1-a,Wsub,X,50.0,OCR,50.0mm,"[173, 9, 241, 22]"
+3,3,Antenna-1-a,Chi tiết,X,3.7,OCR,3.7mm,"[265, 73, 325, 86]"
+3,3,Antenna-1-a,Chi tiết,Y,7.4,OCR,7.4mm,"[48, 143, 60, 200]"
+3,3,Antenna-1-a,Lsub,Y,50.0,OCR,50.0mm,"[415, 197, 428, 264]"
+3,3,Antenna-1-a,Chi tiết,X,6.4,OCR • kiểm tra đơn vị,6.4m,"[31, 369, 73, 381]"
+3,3,Antenna-1-a,Feed → mép phải,X,32.4,OCR,32.4mm,"[243, 407, 310, 420]"
+3,3,Antenna-1-a,Mép trái → feed,X,16.6,OCR,16.6mm,"[42, 409, 109, 421]"
+3,3,Antenna-1-a,Wf,X,1.0,Wsub − trái − phải + văn bản,,
+3,3,Antenna-1-a,Tâm feed từ trái,,17.1,Trái + Wf/2,,
+3,3,Antenna-1-a,Cạnh x ước tính,,29.6,Giả thiết bước nhỏ gốc = x/8,,
+3,3,Antenna-1-a,Chiều dài mỗi cạnh Lt,,59.2,Lt = 2x • ước tính,,
+3,3,Antenna-1-a,Chu vi mô-đun gốc,,236.8,P = 8x • ước tính,,
+3,4,Antenna-1-b,Wsub,X,80.0,OCR,80.0mm,"[169, 9, 240, 23]"
+3,4,Antenna-1-b,Chi tiết,X,3.7,OCR,3.7mm,"[243, 58, 304, 71]"
+3,4,Antenna-1-b,Chi tiết,Y,7.4,OCR,7.4mm,"[51, 151, 65, 211]"
+3,4,Antenna-1-b,Lsub,Y,80.0,OCR,80.0mm,"[415, 194, 429, 266]"
+3,4,Antenna-1-b,Chi tiết,X,1.9,OCR,1.9mm,"[289, 266, 349, 279]"
+3,4,Antenna-1-b,Wf,X,1.0,OCR,1.0mm,"[103, 361, 163, 375]"
+3,4,Antenna-1-b,Mép trái → feed,X,31.6,OCR,31.6mm,"[51, 402, 122, 416]"
+3,4,Antenna-1-b,Feed → mép phải,X,47.4,OCR,47.4mm,"[248, 407, 320, 420]"
+3,4,Antenna-1-b,Tâm feed từ trái,,32.1,Trái + Wf/2,,
+3,4,Antenna-1-b,Cạnh x ước tính,,29.6,Giả thiết bước nhỏ gốc = x/8,,
+3,4,Antenna-1-b,Chiều dài mỗi cạnh Lt,,59.2,Lt = 2x • ước tính,,
+3,4,Antenna-1-b,Chu vi mô-đun gốc,,236.8,P = 8x • ước tính,,
+3,4,Antenna-1-b,Cạnh mô-đun mới,,14.8,x × 0.5 • ước tính,,
+3,5,Antenna-1-c,Wsub,X,100.0,OCR,100.0mm,"[166, 9, 252, 23]"
+3,5,Antenna-1-c,Chi tiết,X,0.9,OCR,0.9mm,"[208, 52, 274, 66]"
+3,5,Antenna-1-c,Chi tiết,X,1.9,OCR,1.9mm,"[294, 62, 359, 76]"
+3,5,Antenna-1-c,Chi tiết,Y,1.9,OCR,1.9mm,"[31, 65, 46, 129]"
+3,5,Antenna-1-c,Chi tiết,X,3.7,OCR,3.7mm,"[194, 113, 261, 128]"
+3,5,Antenna-1-c,Lsub,Y,100.0,OCR,100.0mm,"[419, 192, 433, 278]"
+3,5,Antenna-1-c,Chi tiết,X,7.4,OCR,7.4mm,"[54, 199, 120, 213]"
+3,5,Antenna-1-c,Chi tiết,Y,3.7,OCR,3.7mm,"[375, 352, 390, 419]"
+3,5,Antenna-1-c,Wf,X,1.0,OCR,1.0mm,"[110, 397, 176, 411]"
+3,5,Antenna-1-c,Mép trái → feed,X,41.6,OCR,41.6mm,"[54, 413, 131, 427]"
+3,5,Antenna-1-c,Feed → mép phải,X,57.4,OCR,57.4mm,"[256, 414, 332, 427]"
+3,5,Antenna-1-c,Tâm feed từ trái,,42.1,Trái + Wf/2,,
+3,5,Antenna-1-c,Cạnh x ước tính,,29.6,Giả thiết bước nhỏ gốc = x/8,,
+3,5,Antenna-1-c,Chiều dài mỗi cạnh Lt,,59.2,Lt = 2x • ước tính,,
+3,5,Antenna-1-c,Chu vi mô-đun gốc,,236.8,P = 8x • ước tính,,
+3,5,Antenna-1-c,Cạnh mô-đun mới,,7.4,x × 0.25 • ước tính,,
+6,3,Antenna-1-d,Wsub,X,102.9,OCR,102.9mm,"[329, 9, 502, 38]"
+6,3,Antenna-1-d,Chi tiết,Y,7.4,OCR,7.4mm,"[210, 310, 236, 440]"
+6,3,Antenna-1-d,Lsub,Y,102.9,OCR,102.9mm,"[852, 386, 879, 558]"
+6,3,Antenna-1-d,Chi tiết,Y,3.7,OCR,3.7mm,"[622, 444, 650, 574]"
+6,3,Antenna-1-d,Chi tiết,X,0.8,OCR,0.8mm,"[357, 641, 489, 669]"
+6,3,Antenna-1-d,Wf,X,1.0,OCR,1.0mm,"[211, 792, 340, 819]"
+6,3,Antenna-1-d,Mép trái → feed,X,42.2,OCR,42.2mm,"[99, 827, 253, 854]"
+6,3,Antenna-1-d,Feed → mép phải,X,59.7,OCR,59.7mm,"[508, 829, 660, 856]"
+6,3,Antenna-1-d,Tâm feed từ trái,,42.7,Trái + Wf/2,,
+6,3,Antenna-1-d,Dịch trái,,0.82,Văn bản • đối chiếu số làm tròn trên hình,,
+6,3,Antenna-1-d,Cạnh x ước tính,,29.6,Giả thiết bước nhỏ gốc = x/8,,
+6,3,Antenna-1-d,Chiều dài mỗi cạnh Lt,,59.2,Lt = 2x • ước tính,,
+6,3,Antenna-1-d,Chu vi mô-đun gốc,,236.8,P = 8x • ước tính,,

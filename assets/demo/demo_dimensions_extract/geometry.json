@@ -1,0 +1,276 @@
+{
+  "schema": "uad.geometry.1",
+  "file": "demo_dimensions.pdf",
+  "sha256": "a73d5ab0e9bb22106d260141e6cba4f94431d73d9d665bc3720108a487e59c88",
+  "coordinates": "x0,y0,x1,y1 in analysis pixels, right/bottom exclusive. pdf_box uses unrotated PDF points. No physical scale.",
+  "figures": [
+    {
+      "page": 1,
+      "figure": 1,
+      "source": "p0001_figure_01.png",
+      "method": "vector",
+      "caption": "Fig. 1. Patch layout, top view.",
+      "pdf_box": [
+        67.0,
+        138.89,
+        527.0,
+        498.89
+      ],
+      "parts": [
+        {
+          "id": 1,
+          "role": "Board",
+          "shape": "Rectangular",
+          "box": [
+            52,
+            52,
+            748,
+            574
+          ],
+          "normalized": [
+            0.065,
+            0.083067,
+            0.935,
+            0.916933
+          ],
+          "pdf_box": [
+            96.9,
+            168.794,
+            497.1,
+            468.986
+          ],
+          "basis": "Surrounding colour region"
+        },
+        {
+          "id": 2,
+          "role": "Patch",
+          "shape": "Rectangular",
+          "box": [
+            122,
+            104,
+            678,
+            453
+          ],
+          "normalized": [
+            0.1525,
+            0.166134,
+            0.8475,
+            0.723642
+          ],
+          "pdf_box": [
+            137.15,
+            198.698,
+            456.85,
+            399.401
+          ],
+          "basis": "Main contour"
+        },
+        {
+          "id": 3,
+          "role": "Feed",
+          "shape": "Strip",
+          "box": [
+            374,
+            452,
+            426,
+            572
+          ],
+          "normalized": [
+            0.4675,
+            0.722045,
+            0.5325,
+            0.913738
+          ],
+          "pdf_box": [
+            282.05,
+            398.826,
+            311.95,
+            467.836
+          ],
+          "basis": "Narrow extension"
+        }
+      ],
+      "notes": [
+        "Board denotes a colour boundary. Verify substrate and layer order."
+      ],
+      "status": "Candidate",
+      "label": "Rectangular patch",
+      "overlay": "p0001_figure_01_geometry.png",
+      "mask": "p0001_figure_01_mask.png",
+      "analysis_size_px": [
+        800,
+        626
+      ]
+    },
+    {
+      "page": 2,
+      "figure": 1,
+      "source": "p0002_figure_01.png",
+      "method": "vector",
+      "caption": "Fig. 2. Circular patch, top view.",
+      "pdf_box": [
+        67.0,
+        138.89,
+        527.0,
+        498.89
+      ],
+      "parts": [
+        {
+          "id": 1,
+          "role": "Board",
+          "shape": "Rectangular",
+          "box": [
+            0,
+            0,
+            800,
+            626
+          ],
+          "normalized": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "pdf_box": [
+            67.0,
+            138.89,
+            527.0,
+            498.89
+          ],
+          "basis": "Surrounding colour region"
+        },
+        {
+          "id": 2,
+          "role": "Patch",
+          "shape": "Circular",
+          "box": [
+            170,
+            45,
+            630,
+            504
+          ],
+          "normalized": [
+            0.2125,
+            0.071885,
+            0.7875,
+            0.805112
+          ],
+          "pdf_box": [
+            164.75,
+            164.769,
+            429.25,
+            428.73
+          ],
+          "basis": "Main contour"
+        },
+        {
+          "id": 3,
+          "role": "Feed",
+          "shape": "Strip",
+          "box": [
+            381,
+            503,
+            419,
+            600
+          ],
+          "normalized": [
+            0.47625,
+            0.803514,
+            0.52375,
+            0.958466
+          ],
+          "pdf_box": [
+            286.075,
+            428.155,
+            307.925,
+            483.938
+          ],
+          "basis": "Narrow extension"
+        }
+      ],
+      "notes": [
+        "Board denotes a colour boundary. Verify substrate and layer order."
+      ],
+      "status": "Candidate",
+      "label": "Circular patch",
+      "overlay": "p0002_figure_01_geometry.png",
+      "mask": "p0002_figure_01_mask.png",
+      "analysis_size_px": [
+        800,
+        626
+      ]
+    },
+    {
+      "page": 3,
+      "figure": 1,
+      "source": "p0003_figure_01.png",
+      "method": "vector",
+      "caption": "Fig. 3. Ground plane with an opening.",
+      "pdf_box": [
+        67.0,
+        138.89,
+        527.0,
+        498.89
+      ],
+      "parts": [
+        {
+          "id": 1,
+          "role": "Ground",
+          "shape": "Rectangular",
+          "box": [
+            87,
+            104,
+            713,
+            522
+          ],
+          "normalized": [
+            0.10875,
+            0.166134,
+            0.89125,
+            0.833866
+          ],
+          "pdf_box": [
+            117.025,
+            198.698,
+            476.975,
+            439.082
+          ],
+          "basis": "Caption and contour"
+        },
+        {
+          "id": 2,
+          "role": "Slot",
+          "shape": "Rectangular",
+          "box": [
+            296,
+            270,
+            504,
+            356
+          ],
+          "normalized": [
+            0.37,
+            0.43131,
+            0.63,
+            0.56869
+          ],
+          "pdf_box": [
+            237.2,
+            294.162,
+            356.8,
+            343.618
+          ],
+          "basis": "Enclosed opening"
+        }
+      ],
+      "notes": [],
+      "status": "Candidate",
+      "label": "Rectangular ground / 1 opening",
+      "overlay": "p0003_figure_01_geometry.png",
+      "mask": "p0003_figure_01_mask.png",
+      "analysis_size_px": [
+        800,
+        626
+      ]
+    }
+  ]
+}

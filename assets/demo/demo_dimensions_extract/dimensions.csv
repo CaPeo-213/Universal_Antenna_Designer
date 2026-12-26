@@ -1,0 +1,9 @@
+﻿page,figure,status,px_per_mm,id,role,shape,x_px,y_px,width_px,height_px,width_mm,height_mm
+1,1,Consistent,17.354166666666664,1,Board,Rectangular,52,52,696,522,40.105642,30.079232
+1,1,Consistent,17.354166666666664,2,Patch,Rectangular,122,104,556,349,32.038415,20.110444
+1,1,Consistent,17.354166666666664,3,Feed,Strip,374,452,52,120,2.996399,6.914766
+2,1,Consistent,19.072916666666664,1,Board,Rectangular,0,0,800,626,41.944293,32.821409
+2,1,Consistent,19.072916666666664,2,Patch,Circular,170,45,460,459,24.117968,24.065538
+2,1,Consistent,19.072916666666664,3,Feed,Strip,381,503,38,97,1.992354,5.085745
+3,1,Conflict,,1,Ground,Rectangular,87,104,626,418,,
+3,1,Conflict,,2,Slot,Rectangular,296,270,208,86,,

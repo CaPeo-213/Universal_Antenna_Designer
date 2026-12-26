@@ -1,0 +1,37 @@
+{
+  "version": "0.4.2",
+  "name": "Monopole 2.45 GHz - circular",
+  "timestamp": "2026-12-22T16:28:38+00:00",
+  "antenna_type": "cylindrical_monopole",
+  "material_name": "Copper",
+  "geometry_mode": "manual",
+  "parameters": {
+    "geometry_mode": "manual",
+    "frequency_ghz": 2.45,
+    "radius_mm": 1.0,
+    "gap_mm": 0.8,
+    "material": "Copper",
+    "ground_shape": "circular",
+    "ground_thickness_mm": 0.5,
+    "ground_radius_mm": 35.0,
+    "rod_length_mm": 30.0
+  },
+  "calculated_dimensions": {
+    "geometry_mode": "manual",
+    "frequency_ghz": 2.45,
+    "radius_mm": 1.0,
+    "gap_mm": 0.8,
+    "material": "Copper",
+    "ground_shape": "circular",
+    "ground_thickness_mm": 0.5,
+    "ground_radius_mm": 35.0,
+    "rod_length_mm": 30.0,
+    "antenna_type": "cylindrical_monopole",
+    "axis": "Z",
+    "wavelength_mm": 122.36426857142857,
+    "tip_height_mm": 30.8
+  },
+  "status": "draft",
+  "project_path": "",
+  "demo": true
+}

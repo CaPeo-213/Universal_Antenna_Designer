@@ -1,0 +1,68 @@
+{
+    "materials": [
+        {
+            "name": "FR4",
+            "type": "dielectric",
+            "builtin": true,
+            "epsilon_r": 4.3,
+            "tan_delta": 0.02
+        },
+        {
+            "name": "Rogers RO4003C",
+            "type": "dielectric",
+            "builtin": true,
+            "epsilon_r": 3.55,
+            "tan_delta": 0.0027
+        },
+        {
+            "name": "Rogers RO4350B",
+            "type": "dielectric",
+            "builtin": true,
+            "epsilon_r": 3.48,
+            "tan_delta": 0.0037
+        },
+        {
+            "name": "Air",
+            "type": "dielectric",
+            "builtin": true,
+            "epsilon_r": 1.0,
+            "tan_delta": 0.0
+        },
+        {
+            "name": "PEC",
+            "type": "conductor",
+            "builtin": true,
+            "conductivity_s_m": null
+        },
+        {
+            "name": "Copper",
+            "type": "conductor",
+            "builtin": true,
+            "conductivity_s_m": 58000000.0
+        },
+        {
+            "name": "Aluminum",
+            "type": "conductor",
+            "builtin": true,
+            "conductivity_s_m": 35000000.0
+        },
+        {
+            "name": "Silver",
+            "type": "conductor",
+            "builtin": true,
+            "conductivity_s_m": 63000000.0
+        },
+        {
+            "name": "Gold",
+            "type": "conductor",
+            "builtin": true,
+            "conductivity_s_m": 41000000.0
+        },
+        {
+            "name": "Brass",
+            "type": "conductor",
+            "builtin": true,
+            "conductivity_s_m": 15000000.0
+        }
+    ]
+}

@@ -1,0 +1,73 @@
+--- Page 1 ---
+UAD   /   RESEARCH                                      CALIBRATION    01    /    03
+
+Rectangular patch with a feed
+
+Fig. 1. Patch layout, top view.
+
+Parameter
+Value (mm)
+Part
+
+Wp
+32
+Patch
+
+Lp
+20
+Patch
+
+Wf
+3
+Feed
+
+Lf
+7
+Feed
+
+Verify in Dimension Mapping
+
+The vertical feed establishes the length direction. Compare the width and length
+
+of the radiating patch with the values in the table.
+
+Synthetic examples for software testing only.
+
+--- Page 2 ---
+UAD   /   RESEARCH                                      CALIBRATION    02    /    03
+
+Circular patch and radius
+
+Fig. 2. Circular patch, top view.
+
+The patch radius R = 12 mm. The feed width Wf = 2 mm.
+
+The diameter is twice the radius.
+
+Verify in Dimension Mapping
+
+The illustration uses a different scale from the previous page. Check the radius
+
+against the diameter in the results.
+
+Synthetic examples for software testing only.
+
+--- Page 3 ---
+UAD   /   RESEARCH                                      CALIBRATION    03    /    03
+
+Conflicting references
+
+Fig. 3. Ground plane with an opening.
+
+Ground plane dimensions: Wg = 36 mm, Lg = 12 mm.
+
+One value intentionally conflicts with the drawing.
+
+Verify in Dimension Mapping
+
+The listed width is the trusted X reference in this exercise. Manually apply it
+
+to estimate the Y extent and check why the automatic calibration stopped.
+
+Synthetic examples for software testing only.
+

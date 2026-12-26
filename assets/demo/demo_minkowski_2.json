@@ -1,0 +1,37 @@
+{
+  "version": "0.5.0",
+  "name": "Minkowski Dipole",
+  "timestamp": "2026-12-22T17:02:06+00:00",
+  "antenna_type": "minkowski",
+  "material_name": "PEC",
+  "geometry_mode": "automatic",
+  "parameters": {
+    "frequency_ghz": 2.45,
+    "geometry_mode": "automatic",
+    "material": "PEC",
+    "order": 2,
+    "width_mm": 0.2,
+    "thickness_mm": 0.035,
+    "gap_mm": 1.0
+  },
+  "calculated_dimensions": {
+    "frequency_ghz": 2.45,
+    "geometry_mode": "automatic",
+    "material": "PEC",
+    "order": 2,
+    "width_mm": 0.2,
+    "thickness_mm": 0.035,
+    "gap_mm": 1.0,
+    "step_mm": 0.446274,
+    "antenna_type": "minkowski",
+    "axis": "X",
+    "wavelength_mm": 122.36426857142857,
+    "segments_per_arm": 64,
+    "arm_length_mm": 28.561536,
+    "clearance_mm": 0.246274,
+    "span_x_mm": 15.480768,
+    "span_y_mm": 4.66274
+  },
+  "status": "draft",
+  "project_path": ""
+}

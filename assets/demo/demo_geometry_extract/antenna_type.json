@@ -1,0 +1,42 @@
+{
+  "file": "demo_geometry.pdf",
+  "sha256": "5633cf640ce9f97d2c428624f848a509fedd3f666a3cd2c773925745d6d5d89c",
+  "family": "Patch",
+  "status": "Suggested",
+  "candidates": [
+    {
+      "family": "Patch",
+      "score": 11,
+      "tags": [
+        "Rectangular",
+        "Circular"
+      ],
+      "evidence": [
+        {
+          "page": 1,
+          "source": "Opening",
+          "weight": 5,
+          "text": "Slotted rectangular patch"
+        },
+        {
+          "page": 1,
+          "source": "Body",
+          "weight": 2,
+          "text": "Top view of a rectangular patch with two slots."
+        },
+        {
+          "page": 2,
+          "source": "Body",
+          "weight": 2,
+          "text": "Circular patch"
+        },
+        {
+          "page": 2,
+          "source": "Body",
+          "weight": 2,
+          "text": "Circular patch and feed line."
+        }
+      ]
+    }
+  ]
+}

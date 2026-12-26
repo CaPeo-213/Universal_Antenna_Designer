@@ -1,0 +1,1203 @@
+{
+  "schema": "uad.extract.1",
+  "file": "demo_dimensions.pdf",
+  "sha256": "a73d5ab0e9bb22106d260141e6cba4f94431d73d9d665bc3720108a487e59c88",
+  "coordinates": "PDF points, unrotated, top left; pages start at 1",
+  "geometry": {
+    "schema": "uad.geometry.1",
+    "file": "demo_dimensions.pdf",
+    "sha256": "a73d5ab0e9bb22106d260141e6cba4f94431d73d9d665bc3720108a487e59c88",
+    "coordinates": "x0,y0,x1,y1 in analysis pixels, right/bottom exclusive. pdf_box uses unrotated PDF points. No physical scale.",
+    "figures": [
+      {
+        "page": 1,
+        "figure": 1,
+        "source": "p0001_figure_01.png",
+        "method": "vector",
+        "caption": "Fig. 1. Patch layout, top view.",
+        "pdf_box": [
+          67.0,
+          138.89,
+          527.0,
+          498.89
+        ],
+        "parts": [
+          {
+            "id": 1,
+            "role": "Board",
+            "shape": "Rectangular",
+            "box": [
+              52,
+              52,
+              748,
+              574
+            ],
+            "normalized": [
+              0.065,
+              0.083067,
+              0.935,
+              0.916933
+            ],
+            "pdf_box": [
+              96.9,
+              168.794,
+              497.1,
+              468.986
+            ],
+            "basis": "Surrounding colour region"
+          },
+          {
+            "id": 2,
+            "role": "Patch",
+            "shape": "Rectangular",
+            "box": [
+              122,
+              104,
+              678,
+              453
+            ],
+            "normalized": [
+              0.1525,
+              0.166134,
+              0.8475,
+              0.723642
+            ],
+            "pdf_box": [
+              137.15,
+              198.698,
+              456.85,
+              399.401
+            ],
+            "basis": "Main contour"
+          },
+          {
+            "id": 3,
+            "role": "Feed",
+            "shape": "Strip",
+            "box": [
+              374,
+              452,
+              426,
+              572
+            ],
+            "normalized": [
+              0.4675,
+              0.722045,
+              0.5325,
+              0.913738
+            ],
+            "pdf_box": [
+              282.05,
+              398.826,
+              311.95,
+              467.836
+            ],
+            "basis": "Narrow extension"
+          }
+        ],
+        "notes": [
+          "Board denotes a colour boundary. Verify substrate and layer order."
+        ],
+        "status": "Candidate",
+        "label": "Rectangular patch",
+        "overlay": "p0001_figure_01_geometry.png",
+        "mask": "p0001_figure_01_mask.png",
+        "analysis_size_px": [
+          800,
+          626
+        ]
+      },
+      {
+        "page": 2,
+        "figure": 1,
+        "source": "p0002_figure_01.png",
+        "method": "vector",
+        "caption": "Fig. 2. Circular patch, top view.",
+        "pdf_box": [
+          67.0,
+          138.89,
+          527.0,
+          498.89
+        ],
+        "parts": [
+          {
+            "id": 1,
+            "role": "Board",
+            "shape": "Rectangular",
+            "box": [
+              0,
+              0,
+              800,
+              626
+            ],
+            "normalized": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "pdf_box": [
+              67.0,
+              138.89,
+              527.0,
+              498.89
+            ],
+            "basis": "Surrounding colour region"
+          },
+          {
+            "id": 2,
+            "role": "Patch",
+            "shape": "Circular",
+            "box": [
+              170,
+              45,
+              630,
+              504
+            ],
+            "normalized": [
+              0.2125,
+              0.071885,
+              0.7875,
+              0.805112
+            ],
+            "pdf_box": [
+              164.75,
+              164.769,
+              429.25,
+              428.73
+            ],
+            "basis": "Main contour"
+          },
+          {
+            "id": 3,
+            "role": "Feed",
+            "shape": "Strip",
+            "box": [
+              381,
+              503,
+              419,
+              600
+            ],
+            "normalized": [
+              0.47625,
+              0.803514,
+              0.52375,
+              0.958466
+            ],
+            "pdf_box": [
+              286.075,
+              428.155,
+              307.925,
+              483.938
+            ],
+            "basis": "Narrow extension"
+          }
+        ],
+        "notes": [
+          "Board denotes a colour boundary. Verify substrate and layer order."
+        ],
+        "status": "Candidate",
+        "label": "Circular patch",
+        "overlay": "p0002_figure_01_geometry.png",
+        "mask": "p0002_figure_01_mask.png",
+        "analysis_size_px": [
+          800,
+          626
+        ]
+      },
+      {
+        "page": 3,
+        "figure": 1,
+        "source": "p0003_figure_01.png",
+        "method": "vector",
+        "caption": "Fig. 3. Ground plane with an opening.",
+        "pdf_box": [
+          67.0,
+          138.89,
+          527.0,
+          498.89
+        ],
+        "parts": [
+          {
+            "id": 1,
+            "role": "Ground",
+            "shape": "Rectangular",
+            "box": [
+              87,
+              104,
+              713,
+              522
+            ],
+            "normalized": [
+              0.10875,
+              0.166134,
+              0.89125,
+              0.833866
+            ],
+            "pdf_box": [
+              117.025,
+              198.698,
+              476.975,
+              439.082
+            ],
+            "basis": "Caption and contour"
+          },
+          {
+            "id": 2,
+            "role": "Slot",
+            "shape": "Rectangular",
+            "box": [
+              296,
+              270,
+              504,
+              356
+            ],
+            "normalized": [
+              0.37,
+              0.43131,
+              0.63,
+              0.56869
+            ],
+            "pdf_box": [
+              237.2,
+              294.162,
+              356.8,
+              343.618
+            ],
+            "basis": "Enclosed opening"
+          }
+        ],
+        "notes": [],
+        "status": "Candidate",
+        "label": "Rectangular ground / 1 opening",
+        "overlay": "p0003_figure_01_geometry.png",
+        "mask": "p0003_figure_01_mask.png",
+        "analysis_size_px": [
+          800,
+          626
+        ]
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": 1,
+      "rotation": 0,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text": "UAD   /   RESEARCH                                      CALIBRATION    01    /    03\n\nRectangular patch with a feed\n\nFig. 1. Patch layout, top view.\n\nParameter\nValue (mm)\nPart\n\nWp\n32\nPatch\n\nLp\n20\nPatch\n\nWf\n3\nFeed\n\nLf\n7\nFeed\n\nVerify in Dimension Mapping\n\nThe vertical feed establishes the length direction. Compare the width and length\n\nof the radiating patch with the values in the table.\n\nSynthetic examples for software testing only.",
+      "blocks": [
+        {
+          "text": "UAD   /   RESEARCH                                      CALIBRATION    01    /    03",
+          "bbox": [
+            67.0,
+            45.19,
+            397.13,
+            58.96
+          ]
+        },
+        {
+          "text": "Rectangular patch with a feed",
+          "bbox": [
+            67.0,
+            80.14,
+            421.25,
+            114.565
+          ]
+        },
+        {
+          "text": "Fig. 1. Patch layout, top view.",
+          "bbox": [
+            67.0,
+            512.05,
+            234.388,
+            528.574
+          ]
+        },
+        {
+          "text": "Parameter\nValue (mm)\nPart",
+          "bbox": [
+            79.0,
+            562.12,
+            396.395,
+            577.267
+          ]
+        },
+        {
+          "text": "Wp\n32\nPatch",
+          "bbox": [
+            79.0,
+            589.065,
+            403.127,
+            604.179
+          ]
+        },
+        {
+          "text": "Lp\n20\nPatch",
+          "bbox": [
+            79.0,
+            616.065,
+            403.127,
+            631.179
+          ]
+        },
+        {
+          "text": "Wf\n3\nFeed",
+          "bbox": [
+            79.0,
+            643.065,
+            400.069,
+            658.179
+          ]
+        },
+        {
+          "text": "Lf\n7\nFeed",
+          "bbox": [
+            79.0,
+            670.065,
+            400.069,
+            685.179
+          ]
+        },
+        {
+          "text": "Verify in Dimension Mapping",
+          "bbox": [
+            67.0,
+            702.05,
+            231.7,
+            718.574
+          ]
+        },
+        {
+          "text": "The vertical feed establishes the length direction. Compare the width and length",
+          "bbox": [
+            67.0,
+            726.14,
+            419.95,
+            739.88
+          ]
+        },
+        {
+          "text": "of the radiating patch with the values in the table.",
+          "bbox": [
+            67.0,
+            742.14,
+            283.79,
+            755.88
+          ]
+        },
+        {
+          "text": "Synthetic examples for software testing only.",
+          "bbox": [
+            67.0,
+            787.215,
+            245.074,
+            799.581
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "bbox": [
+            67.0,
+            555.89,
+            527.0,
+            690.89
+          ],
+          "rows": [
+            [
+              "Parameter",
+              "Value (mm)",
+              "Part"
+            ],
+            [
+              "Wp",
+              "32",
+              "Patch"
+            ],
+            [
+              "Lp",
+              "20",
+              "Patch"
+            ],
+            [
+              "Wf",
+              "3",
+              "Feed"
+            ],
+            [
+              "Lf",
+              "7",
+              "Feed"
+            ]
+          ],
+          "method": "grid",
+          "caption": "",
+          "csv": "p0001_table_01.csv"
+        }
+      ],
+      "figures": [
+        {
+          "bbox": [
+            67.0,
+            138.89,
+            527.0,
+            498.89
+          ],
+          "method": "vector",
+          "caption": "Fig. 1. Patch layout, top view.",
+          "category": "Geometry",
+          "png": "p0001_figure_01.png"
+        }
+      ],
+      "sections": [],
+      "equations": [],
+      "captions": [
+        {
+          "text": "Fig. 1. Patch layout, top view.",
+          "bbox": [
+            67.0,
+            512.05,
+            234.388,
+            528.574
+          ],
+          "kind": "figure"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "page": 2,
+      "rotation": 0,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text": "UAD   /   RESEARCH                                      CALIBRATION    02    /    03\n\nCircular patch and radius\n\nFig. 2. Circular patch, top view.\n\nThe patch radius R = 12 mm. The feed width Wf = 2 mm.\n\nThe diameter is twice the radius.\n\nVerify in Dimension Mapping\n\nThe illustration uses a different scale from the previous page. Check the radius\n\nagainst the diameter in the results.\n\nSynthetic examples for software testing only.",
+      "blocks": [
+        {
+          "text": "UAD   /   RESEARCH                                      CALIBRATION    02    /    03",
+          "bbox": [
+            67.0,
+            45.19,
+            397.13,
+            58.96
+          ]
+        },
+        {
+          "text": "Circular patch and radius",
+          "bbox": [
+            67.0,
+            80.14,
+            368.475,
+            114.565
+          ]
+        },
+        {
+          "text": "Fig. 2. Circular patch, top view.",
+          "bbox": [
+            67.0,
+            512.05,
+            243.724,
+            528.574
+          ]
+        },
+        {
+          "text": "The patch radius R = 12 mm. The feed width Wf = 2 mm.",
+          "bbox": [
+            67.0,
+            573.915,
+            394.301,
+            591.777
+          ]
+        },
+        {
+          "text": "The diameter is twice the radius.",
+          "bbox": [
+            67.0,
+            606.065,
+            225.334,
+            621.179
+          ]
+        },
+        {
+          "text": "Verify in Dimension Mapping",
+          "bbox": [
+            67.0,
+            702.05,
+            231.7,
+            718.574
+          ]
+        },
+        {
+          "text": "The illustration uses a different scale from the previous page. Check the radius",
+          "bbox": [
+            67.0,
+            726.14,
+            414.93,
+            739.88
+          ]
+        },
+        {
+          "text": "against the diameter in the results.",
+          "bbox": [
+            67.0,
+            742.14,
+            219.85,
+            755.88
+          ]
+        },
+        {
+          "text": "Synthetic examples for software testing only.",
+          "bbox": [
+            67.0,
+            787.215,
+            245.074,
+            799.581
+          ]
+        }
+      ],
+      "tables": [],
+      "figures": [
+        {
+          "bbox": [
+            67.0,
+            138.89,
+            527.0,
+            498.89
+          ],
+          "method": "vector",
+          "caption": "Fig. 2. Circular patch, top view.",
+          "category": "Geometry",
+          "png": "p0002_figure_01.png"
+        }
+      ],
+      "sections": [],
+      "equations": [
+        {
+          "text": "The patch radius R = 12 mm. The feed width Wf = 2 mm.",
+          "bbox": [
+            67.0,
+            573.915,
+            394.301,
+            591.777
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "text": "Fig. 2. Circular patch, top view.",
+          "bbox": [
+            67.0,
+            512.05,
+            243.724,
+            528.574
+          ],
+          "kind": "figure"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "page": 3,
+      "rotation": 0,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text": "UAD   /   RESEARCH                                      CALIBRATION    03    /    03\n\nConflicting references\n\nFig. 3. Ground plane with an opening.\n\nGround plane dimensions: Wg = 36 mm, Lg = 12 mm.\n\nOne value intentionally conflicts with the drawing.\n\nVerify in Dimension Mapping\n\nThe listed width is the trusted X reference in this exercise. Manually apply it\n\nto estimate the Y extent and check why the automatic calibration stopped.\n\nSynthetic examples for software testing only.",
+      "blocks": [
+        {
+          "text": "UAD   /   RESEARCH                                      CALIBRATION    03    /    03",
+          "bbox": [
+            67.0,
+            45.19,
+            397.13,
+            58.96
+          ]
+        },
+        {
+          "text": "Conflicting references",
+          "bbox": [
+            67.0,
+            80.14,
+            330.95,
+            114.565
+          ]
+        },
+        {
+          "text": "Fig. 3. Ground plane with an opening.",
+          "bbox": [
+            67.0,
+            512.05,
+            281.044,
+            528.574
+          ]
+        },
+        {
+          "text": "Ground plane dimensions: Wg = 36 mm, Lg = 12 mm.",
+          "bbox": [
+            67.0,
+            573.915,
+            376.244,
+            591.777
+          ]
+        },
+        {
+          "text": "One value intentionally conflicts with the drawing.",
+          "bbox": [
+            67.0,
+            606.065,
+            306.657,
+            621.179
+          ]
+        },
+        {
+          "text": "Verify in Dimension Mapping",
+          "bbox": [
+            67.0,
+            702.05,
+            231.7,
+            718.574
+          ]
+        },
+        {
+          "text": "The listed width is the trusted X reference in this exercise. Manually apply it",
+          "bbox": [
+            67.0,
+            726.14,
+            399.91,
+            739.88
+          ]
+        },
+        {
+          "text": "to estimate the Y extent and check why the automatic calibration stopped.",
+          "bbox": [
+            67.0,
+            742.14,
+            393.28,
+            755.88
+          ]
+        },
+        {
+          "text": "Synthetic examples for software testing only.",
+          "bbox": [
+            67.0,
+            787.215,
+            245.074,
+            799.581
+          ]
+        }
+      ],
+      "tables": [],
+      "figures": [
+        {
+          "bbox": [
+            67.0,
+            138.89,
+            527.0,
+            498.89
+          ],
+          "method": "vector",
+          "caption": "Fig. 3. Ground plane with an opening.",
+          "category": "Other",
+          "png": "p0003_figure_01.png"
+        }
+      ],
+      "sections": [],
+      "equations": [
+        {
+          "text": "Ground plane dimensions: Wg = 36 mm, Lg = 12 mm.",
+          "bbox": [
+            67.0,
+            573.915,
+            376.244,
+            591.777
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "text": "Fig. 3. Ground plane with an opening.",
+          "bbox": [
+            67.0,
+            512.05,
+            281.044,
+            528.574
+          ],
+          "kind": "figure"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "dimensions": {
+    "schema": "uad.dimensions.1",
+    "file": "demo_dimensions.pdf",
+    "sha256": "a73d5ab0e9bb22106d260141e6cba4f94431d73d9d665bc3720108a487e59c88",
+    "coordinates": "Analysis pixels; mm relative to crop top left, X right and Y down. Uniform scale per figure. Estimates, not manufacturing dimensions.",
+    "candidates": [
+      {
+        "id": 1,
+        "symbol": "Wp",
+        "mm": 32.0,
+        "unit": "mm",
+        "page": 1,
+        "location": "Table 1 / row 2",
+        "evidence": "Wp 32 Patch",
+        "figures": []
+      },
+      {
+        "id": 2,
+        "symbol": "Lp",
+        "mm": 20.0,
+        "unit": "mm",
+        "page": 1,
+        "location": "Table 1 / row 3",
+        "evidence": "Lp 20 Patch",
+        "figures": []
+      },
+      {
+        "id": 3,
+        "symbol": "Wf",
+        "mm": 3.0,
+        "unit": "mm",
+        "page": 1,
+        "location": "Table 1 / row 4",
+        "evidence": "Wf 3 Feed",
+        "figures": []
+      },
+      {
+        "id": 4,
+        "symbol": "Lf",
+        "mm": 7.0,
+        "unit": "mm",
+        "page": 1,
+        "location": "Table 1 / row 5",
+        "evidence": "Lf 7 Feed",
+        "figures": []
+      },
+      {
+        "id": 5,
+        "symbol": "R",
+        "mm": 12.0,
+        "unit": "mm",
+        "page": 2,
+        "location": "Line 7",
+        "evidence": "The patch radius R = 12 mm. The feed width Wf = 2 mm.",
+        "figures": []
+      },
+      {
+        "id": 6,
+        "symbol": "Wf",
+        "mm": 2.0,
+        "unit": "mm",
+        "page": 2,
+        "location": "Line 7",
+        "evidence": "The patch radius R = 12 mm. The feed width Wf = 2 mm.",
+        "figures": []
+      },
+      {
+        "id": 7,
+        "symbol": "Wg",
+        "mm": 36.0,
+        "unit": "mm",
+        "page": 3,
+        "location": "Line 7",
+        "evidence": "Ground plane dimensions: Wg = 36 mm, Lg = 12 mm.",
+        "figures": []
+      },
+      {
+        "id": 8,
+        "symbol": "Lg",
+        "mm": 12.0,
+        "unit": "mm",
+        "page": 3,
+        "location": "Line 7",
+        "evidence": "Ground plane dimensions: Wg = 36 mm, Lg = 12 mm.",
+        "figures": []
+      }
+    ],
+    "figures": [
+      {
+        "page": 1,
+        "figure": 1,
+        "label": "Rectangular patch",
+        "source": "p0001_figure_01.png",
+        "overlay": "p0001_figure_01_geometry.png",
+        "parts": [
+          {
+            "id": 1,
+            "shape": "Rectangular",
+            "role": "Board",
+            "box": [
+              52,
+              52,
+              748,
+              574
+            ],
+            "box_mm": [
+              2.996399,
+              2.996399,
+              43.102041,
+              33.07563
+            ],
+            "size_mm": [
+              40.105642,
+              30.079232
+            ]
+          },
+          {
+            "id": 2,
+            "shape": "Rectangular",
+            "role": "Patch",
+            "box": [
+              122,
+              104,
+              678,
+              453
+            ],
+            "box_mm": [
+              7.030012,
+              5.992797,
+              39.068427,
+              26.103241
+            ],
+            "size_mm": [
+              32.038415,
+              20.110444
+            ]
+          },
+          {
+            "id": 3,
+            "shape": "Strip",
+            "role": "Feed",
+            "box": [
+              374,
+              452,
+              426,
+              572
+            ],
+            "box_mm": [
+              21.55102,
+              26.045618,
+              24.547419,
+              32.960384
+            ],
+            "size_mm": [
+              2.996399,
+              6.914766
+            ]
+          }
+        ],
+        "analysis_size_px": [
+          800,
+          626
+        ],
+        "notes": [],
+        "links": [
+          {
+            "candidate_id": 1,
+            "symbol": "Wp",
+            "part_id": 2,
+            "role": "Patch",
+            "axis": "X",
+            "pixels": 556,
+            "mm": 32.0,
+            "px_per_mm": 17.375,
+            "residual_px": 0.66667
+          },
+          {
+            "candidate_id": 2,
+            "symbol": "Lp",
+            "part_id": 2,
+            "role": "Patch",
+            "axis": "Y",
+            "pixels": 349,
+            "mm": 20.0,
+            "px_per_mm": 17.45,
+            "residual_px": 1.91667
+          },
+          {
+            "candidate_id": 3,
+            "symbol": "Wf",
+            "part_id": 3,
+            "role": "Feed",
+            "axis": "X",
+            "pixels": 52,
+            "mm": 3.0,
+            "px_per_mm": 17.333333333333332,
+            "residual_px": -0.0625
+          },
+          {
+            "candidate_id": 4,
+            "symbol": "Lf",
+            "part_id": 3,
+            "role": "Feed",
+            "axis": "Y",
+            "pixels": 120,
+            "mm": 7.0,
+            "px_per_mm": 17.142857142857142,
+            "residual_px": -1.47917
+          }
+        ],
+        "unmatched_ids": [],
+        "width_axis": "X",
+        "status": "Consistent",
+        "manual": null,
+        "px_per_mm": 17.354166666666664,
+        "mm_per_px": 0.05762304921968788
+      },
+      {
+        "page": 2,
+        "figure": 1,
+        "label": "Circular patch",
+        "source": "p0002_figure_01.png",
+        "overlay": "p0002_figure_01_geometry.png",
+        "parts": [
+          {
+            "id": 1,
+            "shape": "Rectangular",
+            "role": "Board",
+            "box": [
+              0,
+              0,
+              800,
+              626
+            ],
+            "box_mm": [
+              0.0,
+              0.0,
+              41.944293,
+              32.821409
+            ],
+            "size_mm": [
+              41.944293,
+              32.821409
+            ]
+          },
+          {
+            "id": 2,
+            "shape": "Circular",
+            "role": "Patch",
+            "box": [
+              170,
+              45,
+              630,
+              504
+            ],
+            "box_mm": [
+              8.913162,
+              2.359366,
+              33.031131,
+              26.424904
+            ],
+            "size_mm": [
+              24.117968,
+              24.065538
+            ]
+          },
+          {
+            "id": 3,
+            "shape": "Strip",
+            "role": "Feed",
+            "box": [
+              381,
+              503,
+              419,
+              600
+            ],
+            "box_mm": [
+              19.975969,
+              26.372474,
+              21.968323,
+              31.45822
+            ],
+            "size_mm": [
+              1.992354,
+              5.085745
+            ]
+          }
+        ],
+        "analysis_size_px": [
+          800,
+          626
+        ],
+        "notes": [],
+        "links": [
+          {
+            "candidate_id": 5,
+            "symbol": "R",
+            "part_id": 2,
+            "role": "Patch",
+            "axis": "Radius",
+            "pixels": 229.75,
+            "mm": 12.0,
+            "px_per_mm": 19.145833333333332,
+            "residual_px": 0.875
+          },
+          {
+            "candidate_id": 6,
+            "symbol": "Wf",
+            "part_id": 3,
+            "role": "Feed",
+            "axis": "X",
+            "pixels": 38,
+            "mm": 2.0,
+            "px_per_mm": 19.0,
+            "residual_px": -0.14583
+          }
+        ],
+        "unmatched_ids": [],
+        "width_axis": null,
+        "status": "Consistent",
+        "manual": null,
+        "px_per_mm": 19.072916666666664,
+        "mm_per_px": 0.05243036592026216
+      },
+      {
+        "page": 3,
+        "figure": 1,
+        "label": "Rectangular ground / 1 opening",
+        "source": "p0003_figure_01.png",
+        "overlay": "p0003_figure_01_geometry.png",
+        "parts": [
+          {
+            "id": 1,
+            "shape": "Rectangular",
+            "role": "Ground",
+            "box": [
+              87,
+              104,
+              713,
+              522
+            ],
+            "box_mm": null,
+            "size_mm": null
+          },
+          {
+            "id": 2,
+            "shape": "Rectangular",
+            "role": "Slot",
+            "box": [
+              296,
+              270,
+              504,
+              356
+            ],
+            "box_mm": null,
+            "size_mm": null
+          }
+        ],
+        "analysis_size_px": [
+          800,
+          626
+        ],
+        "notes": [
+          "References disagree. Check units, view, axis and segmentation."
+        ],
+        "links": [
+          {
+            "candidate_id": 7,
+            "symbol": "Wg",
+            "part_id": 1,
+            "role": "Ground",
+            "axis": "X",
+            "pixels": 626,
+            "mm": 36.0,
+            "px_per_mm": 17.38888888888889,
+            "residual_px": null
+          },
+          {
+            "candidate_id": 8,
+            "symbol": "Lg",
+            "part_id": 1,
+            "role": "Ground",
+            "axis": "Y",
+            "pixels": 418,
+            "mm": 12.0,
+            "px_per_mm": 34.833333333333336,
+            "residual_px": null
+          }
+        ],
+        "unmatched_ids": [],
+        "width_axis": "X",
+        "status": "Conflict",
+        "manual": null,
+        "px_per_mm": null,
+        "mm_per_px": null
+      }
+    ]
+  },
+  "dielectrics": {
+    "materials": [],
+    "records": [],
+    "has_text": true
+  },
+  "recognition": {
+    "family": "Patch",
+    "status": "Suggested",
+    "candidates": [
+      {
+        "family": "Patch",
+        "score": 12,
+        "tags": [
+          "Rectangular",
+          "Circular"
+        ],
+        "evidence": [
+          {
+            "page": 1,
+            "source": "Opening",
+            "weight": 5,
+            "text": "Rectangular patch with a feed"
+          },
+          {
+            "page": 1,
+            "source": "Opening",
+            "weight": 5,
+            "text": "Patch layout, top view."
+          },
+          {
+            "page": 1,
+            "source": "Body",
+            "weight": 2,
+            "text": "Wp 32 Patch"
+          },
+          {
+            "page": 1,
+            "source": "Body",
+            "weight": 2,
+            "text": "Lp 20 Patch"
+          },
+          {
+            "page": 1,
+            "source": "Body",
+            "weight": 2,
+            "text": "of the radiating patch with the values in the table."
+          },
+          {
+            "page": 2,
+            "source": "Body",
+            "weight": 2,
+            "text": "Circular patch and radius"
+          },
+          {
+            "page": 2,
+            "source": "Body",
+            "weight": 2,
+            "text": "Circular patch, top view."
+          },
+          {
+            "page": 2,
+            "source": "Body",
+            "weight": 2,
+            "text": "The patch radius R = 12 mm."
+          }
+        ]
+      }
+    ]
+  }
+}

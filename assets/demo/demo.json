@@ -1,0 +1,1 @@
+{"demo":true,"name":"Patch mẫu 3.8 GHz","antenna_type":"rectangular","material_name":"FR-4","parameters":{"frequency_ghz":3.8,"epsilon_r":4.3,"tan_delta":0.02,"substrate_height_mm":1.6,"copper_thickness_mm":0.035},"calculated_dimensions":{"patch_length_mm":20,"patch_width_mm":26,"ground_length_mm":40,"ground_width_mm":46,"feed_width_mm":3}}

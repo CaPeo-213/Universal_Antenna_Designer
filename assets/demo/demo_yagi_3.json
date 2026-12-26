@@ -1,0 +1,38 @@
+{
+  "version": "0.4.3",
+  "name": "Yagi-Uda 3 elements",
+  "timestamp": "2026-12-22T16:54:31+00:00",
+  "antenna_type": "yagi",
+  "material_name": "PEC",
+  "geometry_mode": "automatic",
+  "parameters": {
+    "frequency_ghz": 2.45,
+    "geometry_mode": "automatic",
+    "material": "PEC",
+    "radius_mm": 0.5,
+    "gap_mm": 1.0,
+    "directors": 1
+  },
+  "calculated_dimensions": {
+    "frequency_ghz": 2.45,
+    "geometry_mode": "automatic",
+    "material": "PEC",
+    "radius_mm": 0.5,
+    "gap_mm": 1.0,
+    "directors": 1,
+    "reflector_mm": 62.405777,
+    "driven_mm": 58.123028,
+    "director_mm": 55.063921,
+    "rear_spacing_mm": 24.472854,
+    "first_spacing_mm": 18.35464,
+    "pitch_mm": 24.472854,
+    "axis": "Z",
+    "antenna_type": "yagi",
+    "wavelength_mm": 122.36426857142857,
+    "arm_length_mm": 28.561514,
+    "element_count": 3,
+    "array_span_mm": 42.827494
+  },
+  "status": "draft",
+  "project_path": ""
+}

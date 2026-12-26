@@ -1,0 +1,424 @@
+"""Review a planar reconstruction, export it or generate a new CST project."""
+
+from gui.qt_canvas import PreviewCanvas
+from gui.shared_settings import remember, root_of
+from materials.metals import METALS
+from materials.material_database import MaterialDatabase
+from pathlib import Path
+from matplotlib.backends.backend_qtagg import NavigationToolbar2QT
+from matplotlib.figure import Figure
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QDialog,
+    QVBoxLayout,
+    QHBoxLayout,
+    QFormLayout,
+    QLineEdit,
+    QLabel,
+    QPushButton,
+    QCheckBox,
+    QComboBox,
+    QFileDialog,
+    QMessageBox,
+    QTabWidget,
+    QWidget,
+)
+from designs.design_manager import DesignManager
+from .reconstruction import KIND, DEFAULTS, design, selected
+from .reconstruction_export import render, settings, write_bundle
+from .database import digest
+from cst_engine.pdf_generation import plan, submit, new_path
+
+LABELS = dict(
+    substrate="Substrate",
+    frequency_ghz="Reference (GHz)",
+    epsilon_r="Relative permittivity",
+    tan_delta="Loss tangent",
+    substrate_height_mm="Substrate (mm)",
+    copper_thickness_mm="metal thickness (mm)",
+    padding_mm="Extra margin (mm)",
+)
+
+
+def note(text):
+    label = QLabel()
+    label.setTextFormat(Qt.PlainText)
+    label.setText(text)
+    label.setWordWrap(True)
+    return label
+
+
+class ReconstructionDialog(QDialog):
+    def __init__(self, parent, params, data=None, host=None):
+        super().__init__(parent)
+        self.setWindowTitle("UAD • Geometry Reconstruction")
+        self.resize(1090, 715)
+        self.host = host
+        self.sending = False
+        self.params = dict(params)
+        layout = QVBoxLayout(self)
+        layout.addWidget(
+            note(
+                f'Page {params["source_page"]}  •  Figure {params["source_figure"]}  •  '
+                f'{params["layer"].upper()}  •  {params["px_per_mm"]:.5f} px/mm  •  '
+                f'{params["scale_status"]}  •  {params["slot_count"]} detected openings'
+            )
+        )
+        body = QHBoxLayout()
+        layout.addLayout(body, 1)
+        controls = QWidget()
+        controls.setMaximumWidth(370)
+        left = QVBoxLayout(controls)
+        body.addWidget(controls)
+        self.options = QComboBox()
+        self.options.setSizeAdjustPolicy(
+            QComboBox.AdjustToMinimumContentsLengthWithIcon
+        )
+        self.options.setMinimumContentsLength(24)
+        self.options.addItem("Editable defaults" if data else "Saved values", {})
+        left.addWidget(self.options)
+        hints, records = settings(data, params) if data else ({}, [])
+        for item, values in records:
+            self.options.addItem(
+                f'P{item["page"]} • {values["substrate"]} • {item["location"]}', values
+            )
+        initial = {k: params[k] for k in DEFAULTS}
+        self.initial = dict(initial, **hints)
+        if hints:
+            self.options.setItemText(0, "Page suggestions + defaults")
+        self.assumptions = note("")
+        left.addWidget(self.assumptions)
+        self.form = QFormLayout()
+        left.addLayout(self.form)
+        self.metal = QComboBox()
+        self.metal.addItems(list(METALS))
+        self.metal.setCurrentText(params["material"] if data is None else "Copper")
+        root = root_of(host if host is not None else parent)
+        remember(self.metal, root, "metal", data is not None)
+        self.metal.currentTextChanged.connect(self.changed)
+        self.form.addRow("Conductor", self.metal)
+        self.db_board = QComboBox()
+        self.db_board.addItem("PDF / manual")
+        for m in MaterialDatabase().list_materials("dielectric"):
+            self.db_board.addItem(m["name"], m)
+        self.form.addRow("Dielectric", self.db_board)
+        remember(self.db_board, root, "substrate", False)
+        self.db_board.currentIndexChanged.connect(self.library_board)
+        self.inputs = {}
+        for k, title in LABELS.items():
+            field = QLineEdit(str(params[k]))
+            self.inputs[k] = field
+            self.form.addRow(title, field)
+            field.textChanged.connect(self.changed)
+        self.quality = QComboBox()
+        self.quality.addItems(["Biên gốc", "Làm thẳng • 1 px", "Làm thẳng • 2 px"])
+        self.quality.setCurrentIndex(1 if data is not None else 0)
+        self.quality.currentIndexChanged.connect(self.changed)
+        self.form.addRow("Đường biên", self.quality)
+        self.ground = QCheckBox("Add full metal ground on back")
+        self.ground.setChecked(params["full_ground"])
+        self.ground.setEnabled(
+            params["layer"] == "top" and not params.get("back_tiles_px")
+        )
+        if params.get("back_tiles_px"):
+            self.ground.setText("DGS • Đã ghép mặt sau")
+        self.ground.toggled.connect(self.changed)
+        left.addWidget(self.ground)
+        self.mirror = QCheckBox("Lật mặt sau theo X")
+        self.mirror.setVisible(bool(params.get("back_tiles_px")))
+        self.mirror.toggled.connect(self.changed)
+        left.addWidget(self.mirror)
+        board = (
+            "Board inferred from the colour region."
+            if params["board_detected"]
+            else "Board estimated from the conductor bounds plus margin."
+        )
+        left.addWidget(
+            note(board + " Review all dimensions and layer assumptions before export.")
+        )
+        self.merge = QCheckBox("Merge edge-connected metal in CST")
+        self.merge.setChecked(True)
+        self.merge.setToolTip(
+            "Keep separate islands, substrate and back ground independent."
+        )
+        left.addWidget(self.merge)
+        left.addStretch()
+        self.update_button = QPushButton("Update preview")
+        self.update_button.clicked.connect(self.refresh)
+        left.addWidget(self.update_button)
+        self.tabs = QTabWidget()
+        body.addWidget(self.tabs, 1)
+        self.canvases = []
+        for title in ["2D pattern", "3D stack"] + (
+            ["Bottom • DGS"] if params.get("back_tiles_px") else []
+        ):
+            w = QWidget()
+            v = QVBoxLayout(w)
+            canvas = PreviewCanvas(Figure(figsize=(6, 4)))
+            v.addWidget(NavigationToolbar2QT(canvas, w))
+            v.addWidget(canvas, 1)
+            self.canvases.append(canvas)
+            self.tabs.addTab(w, title)
+        self.status = note("")
+        layout.addWidget(self.status)
+        bar = QHBoxLayout()
+        layout.addLayout(bar)
+        self.save = QPushButton("Export model…")
+        self.save.clicked.connect(self.export)
+        self.generate = QPushButton("Generate in CST")
+        self.generate.setAutoDefault(False)
+        self.generate.setToolTip(
+            "Create a new .cst file with the reviewed geometry. No solver run."
+        )
+        self.generate.clicked.connect(self.generate_cst)
+        self.optimize_btn = QPushButton("Optimize in CST…")
+        self.optimize_btn.setAutoDefault(False)
+        self.optimize_btn.clicked.connect(self.optimize)
+        bar.addWidget(self.optimize_btn)
+        bar.addStretch()
+        bar.addWidget(self.save)
+        bar.addWidget(self.generate)
+        close = QPushButton("Close")
+        close.clicked.connect(self.reject)
+        bar.addWidget(close)
+        self.from_pdf = bool(data)
+        self.hints = hints
+        self.options.currentIndexChanged.connect(self.material)
+        self.material(0)
+        self.refresh()
+
+    def library_board(self, index):
+        m = self.db_board.currentData()
+        if m:
+            for key in ("epsilon_r", "tan_delta"):
+                self.inputs[key].setText(str(m[key]))
+            self.inputs["substrate"].setText(m["name"])
+            self.assumptions.setText("Library values. Check substrate thickness.")
+        else:
+            self.material(self.options.currentIndex())
+
+    def material(self, index):
+        self.db_board.blockSignals(True)
+        self.db_board.setCurrentIndex(0)
+        self.db_board.blockSignals(False)
+        values = self.options.currentData() or {}
+        if index:
+            for k in ("substrate", "epsilon_r", "tan_delta", "substrate_height_mm"):
+                self.inputs[k].setText(str(values.get(k, "")))
+        else:
+            for k, v in self.initial.items():
+                self.inputs[k].setText(str(v))
+        if not self.from_pdf:
+            self.assumptions.setText("Settings from the saved design.")
+        elif index:
+            self.assumptions.setText(
+                "Selected PDF row. Fill missing fields. Check frequency and metal thickness separately."
+            )
+        else:
+            missing = [LABELS[k] for k in DEFAULTS if k not in self.hints]
+            self.assumptions.setText(
+                "Review defaults • " + ", ".join(missing)
+                if missing
+                else "Review PDF suggestions."
+            )
+
+    def changed(self, *_):
+        if hasattr(self, "save"):
+            self.save.setEnabled(False)
+            self.generate.setEnabled(False)
+            self.optimize_btn.setEnabled(False)
+            self.status.setText("Settings changed. Update preview to export.")
+
+    def refresh(self):
+        self.optimize_btn.setEnabled(False)
+        self.save.setEnabled(False)
+        self.generate.setEnabled(False)
+        try:
+            p = dict(
+                self.params,
+                material=self.metal.currentText(),
+                full_ground=self.ground.isChecked(),
+            )
+            if self.mirror.isChecked() and p.get("back_tiles_px"):
+                width = p["crop_px"][2] - p["crop_px"][0]
+                p["back_tiles_px"] = [
+                    [width - u, c, width - a, v]
+                    for a, c, u, v in self.params["back_tiles_px"]
+                ]
+                p.pop("feed_px", None)
+            if self.params["full_ground"] != p["full_ground"]:
+                p.pop("feed_px", None)
+            for k, edit in self.inputs.items():
+                text = edit.text().strip()
+                if k != "substrate":
+                    try:
+                        text = float(text.replace(",", "."))
+                    except ValueError:
+                        raise ValueError("Check input • " + LABELS[k]) from None
+                p[k] = text
+            from .straighten import clean
+
+            p, changed = clean(p, self.quality.currentIndex())
+            obj = design(p)
+            self.current = obj["parameters"]
+            for i, canvas in enumerate(self.canvases):
+                render(self.current, i == 1, canvas.figure, rear=i == 2)
+                canvas.draw_idle()
+            d = obj["calculated_dimensions"]
+            self.status.setText(
+                f'Board {d["board_x_mm"]:.3f} × {d["board_y_mm"]:.3f} mm   •   '
+                f'{d["metal_tiles"]} + {d.get("back_tiles",0)} tiles • {changed} px chỉnh   •   Pattern area {d["metal_area_mm2"]:.3f} mm²'
+            )
+            self.save.setEnabled(True)
+            self.generate.setEnabled(self.host is not None)
+            self.optimize_btn.setEnabled(self.host is not None)
+        except (ValueError, ArithmeticError) as exc:
+            self.status.setText(str(exc))
+
+    def optimize(self):
+        if self.sending or self.host is None:
+            return
+        self.refresh()
+        if self.save.isEnabled():
+            from gui.library_opt import launch
+
+            launch(self, design(self.current), self.host.project_dir)
+
+    def generate_cst(self):
+        if self.sending or not self.generate.isEnabled() or self.host is None:
+            return
+        host = self.host
+        try:
+            build = plan(self.current, self.merge.isChecked())
+            p = build.record["parameters"]
+            d = build.record["calculated_dimensions"]
+            stem = f'UAD_PDF_p{p["source_page"]}_fig{p["source_figure"]}'
+            file, _ = QFileDialog.getSaveFileName(
+                self,
+                "New CST project",
+                str(host.project_dir / (stem + ".cst")),
+                "CST Project (*.cst)",
+                options=QFileDialog.DontConfirmOverwrite,
+            )
+            if not file:
+                return
+            target = new_path(file)
+        except (OSError, ValueError, ArithmeticError) as exc:
+            QMessageBox.warning(self, "Check CST output", str(exc))
+            return
+        details = [
+            "New MWS project",
+            str(target),
+            "",
+            f'Board {d["board_x_mm"]:.3f} × {d["board_y_mm"]:.3f} mm • {p["layer"].upper()}',
+            f'Substrate {p["substrate"]} • εr {p["epsilon_r"]:g} • tan δ {p["tan_delta"]:g}',
+            f'h {p["substrate_height_mm"]:g} mm • {p["material"]} {p["copper_thickness_mm"]:g} mm',
+            f'{p["frequency_ghz"]:g} GHz loss reference • Scale {p["scale_status"]}',
+            f'{d["metal_tiles"]} tiles • {build.islands} connected regions • {build.joins} joins',
+            "Full back ground: "
+            + (
+                "DGS" if p.get("back_tiles_px") else "yes" if p["full_ground"] else "no"
+            ),
+        ]
+        if build.islands > 1:
+            details.append("Check disconnected conductors and feed gaps.")
+        if not host.is_connected():
+            details.append("UAD will connect to CST before creating the project.")
+        details.extend(["", "No ports or solver run. Continue?"])
+        confirm = QMessageBox(self)
+        confirm.setWindowTitle("Generate in CST")
+        confirm.setTextFormat(Qt.PlainText)
+        confirm.setText("\n".join(details))
+        confirm.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
+        confirm.setDefaultButton(QMessageBox.No)
+        if confirm.exec() != QMessageBox.Yes:
+            return
+
+        def progress(text):
+            self.status.setText(text)
+            self.status.repaint()
+            host.log("[PDF to CST] " + text)
+
+        self.sending = True
+        self.optimize_btn.setEnabled(False)
+        self.generate.setEnabled(False)
+        self.setCursor(Qt.WaitCursor)
+        try:
+            result = submit(
+                host.vba_engine,
+                build,
+                target,
+                host.project_dir / "antenna_designs",
+                progress,
+            )
+        except Exception as exc:
+            self.status.setText("CST generation stopped. See the project log.")
+            host.log("[PDF to CST] " + str(exc))
+            QMessageBox.critical(self, "Generate in CST", str(exc))
+            return
+        finally:
+            self.unsetCursor()
+            self.sending = False
+            self.generate.setEnabled(True)
+            self.optimize_btn.setEnabled(True)
+            host.sync()
+        msg = f'Saved {result["project"]}\nHistory entries: {result["history"]}\n' + (
+            result["warning"] or f'Design record: {result["record"]}'
+        )
+        self.status.setText(str(result["project"]))
+        host.log("[PDF to CST] " + msg)
+        notify = QMessageBox.warning if result["warning"] else QMessageBox.information
+        notify(
+            self,
+            "CST project saved",
+            msg + "\nInspect the geometry in CST before adding ports.",
+        )
+
+    def export(self):
+        parent = QFileDialog.getExistingDirectory(
+            self, "Choose parent folder for a new model"
+        )
+        if not parent:
+            return
+        stem = f'UAD_p{self.current["source_page"]}_fig{self.current["source_figure"]}'
+        try:
+            folder = Path(parent) / stem
+            i = 1
+            while folder.exists():
+                folder = Path(parent) / f"{stem}_{i}"
+                i += 1
+            write_bundle(self.current, folder)
+            self.status.setText("Saved • " + str(folder))
+        except (OSError, ValueError, RuntimeError) as exc:
+            QMessageBox.warning(self, "Export", str(exc))
+
+
+def launch(parent, data, index, out, pdf):
+    try:
+        if digest(pdf) != data["sha256"]:
+            raise ValueError("Source changed. Reopen extraction.")
+        p = selected(data, index, out)
+        dlg = ReconstructionDialog(parent, p, data, host=parent.host)
+        dlg.exec()
+        dlg.deleteLater()
+    except (ValueError, OSError, IndexError, KeyError) as exc:
+        QMessageBox.warning(parent, "Reconstruction", str(exc))
+
+
+def reopen(parent, path):
+    try:
+        obj = DesignManager.load_design(path)
+        if obj["antenna_type"] != KIND:
+            raise ValueError("Choose the design.json of a PDF planar model.")
+        dlg = ReconstructionDialog(parent, obj["parameters"], host=parent)
+        dlg.exec()
+        dlg.deleteLater()
+    except (
+        ValueError,
+        OSError,
+        TypeError,
+        AttributeError,
+        KeyError,
+        OverflowError,
+    ) as exc:
+        QMessageBox.warning(parent, "Reconstruction", str(exc))

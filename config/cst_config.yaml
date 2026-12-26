@@ -1,0 +1,10 @@
+cst_install_dir: 'C:\Program Files (x86)\CST Studio Suite 2024'
+
+python_api_paths:
+  - 'C:\Program Files (x86)\CST Studio Suite 2024\AMD64\python_cst_libraries'
+
+startup_timeout_seconds: 30
+
+log_level: INFO
+
+default_project_dir: 'projects'
