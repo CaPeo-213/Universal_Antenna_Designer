@@ -46,6 +46,7 @@ class AntennaPreviewWidget(QWidget):
         )
 
         self.canvas2d = PreviewCanvas(self.figure2d)
+        self.canvas2d.enable_pointer_zoom()
 
         self.tab2d = QWidget()
         layout2d = QVBoxLayout(self.tab2d)
@@ -61,6 +62,7 @@ class AntennaPreviewWidget(QWidget):
         )
 
         self.canvas3d = PreviewCanvas(self.figure3d)
+        self.canvas3d.enable_pointer_zoom()
 
         self.tab3d = QWidget()
         layout3d = QVBoxLayout(self.tab3d)

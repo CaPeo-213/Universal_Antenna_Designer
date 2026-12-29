@@ -1,0 +1,16 @@
+{
+  "run": 2,
+  "folder": "case_002",
+  "state": "planned",
+  "note": "",
+  "patch_length_mm": 18.0,
+  "patch_width_mm": 24.0,
+  "s11_db": null,
+  "worst_ghz": null,
+  "vswr": null,
+  "gain_dbi": null,
+  "efficiency_pct": null,
+  "score": null,
+  "passed": null,
+  "seconds": 0.0
+}

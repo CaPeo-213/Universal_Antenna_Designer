@@ -61,7 +61,7 @@ class FeedPicker(QDialog):
         from research.reconstruction_export import render
         from research.pdf_port import labels
 
-        self.setWindowTitle("PDF • Xác nhận cổng rời trước khi tối ưu")
+        self.setWindowTitle("UAD • Xác nhận cổng rời trước khi tối ưu")
         self.resize(850, 660)
         self.params = dict(params)
         self.points = self.params.pop("feed_px", [])
@@ -75,10 +75,11 @@ class FeedPicker(QDialog):
         )
         if self.expected == 2 and self.mask.max() < 2:
             prompt = "Chỉ có một vùng dẫn. Nếu thiết kế có mặt đất phía sau, bật Add full metal ground trong Reconstruction rồi cập nhật hình."
-        hint = QLabel(prompt + " Có thể phóng to rồi tắt Zoom trước khi chọn.")
+        hint = QLabel(prompt + " Lăn chuột tại điểm cần phóng to, sau đó nhấp trái để chọn.")
         hint.setWordWrap(True)
         layout.addWidget(hint)
         self.canvas = PreviewCanvas(render(params))
+        self.canvas.enable_pointer_zoom()
         self.toolbar = NavigationToolbar2QT(self.canvas, self)
         layout.addWidget(self.toolbar)
         layout.addWidget(self.canvas, 1)

@@ -1,0 +1,4 @@
+order,connection,part,value,unit
+1,shunt,C,2.11131944608,pF
+2,series,L,1.28745577642,nH
+3,shunt,C,1.72458916663,pF

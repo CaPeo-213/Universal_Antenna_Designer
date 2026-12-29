@@ -1,0 +1,29 @@
+{
+  "units": "mm",
+  "values": {
+    "W": 7.5,
+    "L": 13.0
+  },
+  "rules": [
+    {
+      "type": "width",
+      "at": [
+        0,
+        1,
+        0
+      ],
+      "name": "W",
+      "value": 7.5
+    },
+    {
+      "type": "height",
+      "at": [
+        0,
+        1,
+        0
+      ],
+      "name": "L",
+      "value": 13.0
+    }
+  ]
+}

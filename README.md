@@ -1,4 +1,31 @@
-# Universal Antenna Designer v0.8.2.1
+# Universal Antenna Designer v1.5.0
+
+[Automatic Parameter Sweep và RF Filter Designer • Hướng dẫn v1.5.0](docs/sweep150/README.md) · Design → RF Filters… hoặc Ctrl+L → Sweep…
+
+[Matching Network Designer • Thư viện đồng bộ và hướng dẫn v1.4.0](docs/matching140/README.md) · Design → Matching Network…
+
+[Array Antenna Designer Pro • 70 mẫu, 4 kiểu mảng và hướng dẫn kiểm thử](docs/array130/README.md) · Ctrl+L → Array Pro…
+
+[Fractal Antenna Designer Pro • Hướng dẫn v1.2.0](docs/fractal120/README.md) · Ctrl+L → Fractal Pro…
+
+[Antenna Library Pro • 61 mẫu và hướng dẫn mở thiết kế](docs/library110/README.md) · Ctrl+L
+
+[UAD 0.9.0 • Xóa vật thể và tạo mặt trống](docs/CAD090.md)
+[Professional CAD Workspace • Hướng dẫn và kiểm thử](docs/workspace089/README.md) · Overview → Open CAD demo → Chỉnh hình học…
+
+[CAD Sketch, Boolean và tự gộp khi kéo](docs/sketch088/README.md) · Design → New CAD sketch… hoặc Research → Open reconstruction…
+
+[Advanced CAD Editor • Bắt góc, vẽ khe và chỉnh nhóm đỉnh](docs/cad087/README.md) · Research → Open reconstruction… → Chỉnh hình học…
+
+[Tham số hình học và zoom tại con trỏ](docs/param086/README.md) · Research → Open reconstruction… → Tham số hình học…
+
+Bản sửa 0.8.5.1 sắp xếp vùng mới theo mặt và diện tích giảm dần, khe theo vị trí. Giữ nguyên thứ tự bản sửa edited_mm đã lưu. Kiểm thử bằng `python -m unittest tests.test_vector85 -v` (13 bài).
+
+[Chỉnh hình học trực tiếp theo mm](docs/editor085/README.md) · Research → Open reconstruction… → Chỉnh hình học…
+
+[So sánh dung sai vector và kiểm tra hai mặt](docs/vector084/README.md) · Research → Open reconstruction… → So sánh vector…
+
+[Vector Geometry Reconstruction • Hướng dẫn và kết quả 7 PDF](docs/vector083/README.md)
 
 [Batch PDF • Kết quả 7 tài liệu](docs/batch821/README.md) · Research → Batch PDF…
 
@@ -42,7 +69,7 @@
 
 ## Cài mới trên Windows x64
 
-Bản đầy đủ đã tích hợp các cập nhật đến 0.8.2.1. Giải nén vào thư mục riêng. Mở PowerShell tại thư mục chứa main.py, dùng Python 3.9 x64.
+Bản đầy đủ đã tích hợp các cập nhật đến 0.8.3. Giải nén vào thư mục riêng. Mở PowerShell tại thư mục chứa main.py, dùng Python 3.9 x64.
 
 ```powershell
 py -3.9 -m venv .venv

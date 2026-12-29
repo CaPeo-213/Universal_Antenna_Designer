@@ -1,0 +1,13 @@
+{
+  "state": "complete",
+  "total": 9,
+  "processed": 9,
+  "best": null,
+  "objective": "targets",
+  "counts": {
+    "planned": 9,
+    "solved": 0,
+    "invalid": 0,
+    "error": 0
+  }
+}

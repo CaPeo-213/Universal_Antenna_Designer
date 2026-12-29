@@ -61,8 +61,8 @@ class Optimizer(QDialog):
         layout.addLayout(grid)
         for i, key in enumerate(AXES[k]):
             label = {
-                "pattern_x_mm": "Chiều X của hình PDF",
-                "pattern_y_mm": "Chiều Y của hình PDF",
+                "pattern_x_mm": "Kích thước X",
+                "pattern_y_mm": "Kích thước Y",
                 "patch_length_mm": "Chiều dài patch",
                 "patch_width_mm": "Chiều rộng patch",
                 "feed_width_mm": "Rộng đường cấp",
@@ -98,7 +98,7 @@ class Optimizer(QDialog):
             grid.addWidget(check, i // 4, i % 4)
         self.local_axes = ()
         self.local_btn = None
-        if k == "pdf_planar":
+        if k == "pdf_planar" and "library_id" not in seed["parameters"] and "fractal_recipe" not in seed["parameters"]:
             self.local_btn = QPushButton("Chi tiết PDF…")
             self.local_btn.clicked.connect(self.choose_local)
             grid.addWidget(self.local_btn, 0, 2)

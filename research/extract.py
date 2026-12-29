@@ -430,6 +430,10 @@ def run(source, out, progress=None):
             ocr["warnings"].append("DGS: " + str(exc))
     if digest(source) != fingerprint:
         raise ValueError("Source changed during extraction")
+    from .vector_geometry import preview
+
+    for view in data["geometry"]["figures"]:
+        preview(view, out)
     data["dimensions"] = map_document(data)
     (out / "geometry.json").write_text(
         json.dumps(data["geometry"], ensure_ascii=False, indent=2, allow_nan=False),

@@ -1,0 +1,4 @@
+part,S_series_P_shunt,value,unit,node1,node2
+L1,S,10.098663901770006,nH,1,2
+C2,P,8.078931121416009,pF,2,0
+L3,S,10.098663901770006,nH,2,3

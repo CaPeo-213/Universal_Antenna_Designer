@@ -148,7 +148,16 @@ def variant(seed, changes, req, features=None, realized=None):
     k = seed["antenna_type"]
     p = dict(seed["parameters"])
     d = seed["calculated_dimensions"]
-    if k in GEOMETRY_FIELDS:
+    if k == "pdf_planar" and ("library_id" in p or "fractal_recipe" in p) and "edited_mm" in p:
+        if "parametric" in p or set(changes)-set(AXES[k]):
+            raise ValueError("Chỉ hỗ trợ co giãn toàn mẫu Pro chưa gắn ràng buộc.")
+        # The port mask follows the board automatically. Scale exact mm rings too.
+        sx,sy=(changes.get(key,p[key])/p[key] for key in AXES[k])
+        p["edited_mm"]=[dict(layer=q["layer"],rings=[
+            [[x*sx,y*sy] for x,y in ring] for ring in q["rings"]
+        ]) for q in p["edited_mm"]]
+        p.update(changes)
+    elif k in GEOMETRY_FIELDS:
         p["geometry_overrides"] = {
             key: changes.get(key, d[key]) for key in GEOMETRY_FIELDS[k]
         }

@@ -83,7 +83,7 @@ def make_plan(k, d, req, settings):
     return Plan(base, ",".join(format(v, ".12g") for v in values))
 
 
-def evaluate(controller, folder, design, req, settings=Settings()):
+def evaluate(controller, folder, design, req, settings=Settings(), sweep=False):
     k = design["antenna_type"]
     d, code = model_history(k, design["parameters"])
     setup = make_plan(k, d, req, settings)
@@ -108,6 +108,9 @@ def evaluate(controller, folder, design, req, settings=Settings()):
         run.solve()
     pts, _ = read_project(path)
     export(folder / "s11.csv", pts)
+    if sweep:
+        from simulation.sweep import radiation
+        return pts, *radiation(run.project, folder, d["frequency_ghz"])
     gain = read_gain(run.project, folder, d["frequency_ghz"])
     controller.close_project(save=False)
     return pts, gain

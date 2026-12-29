@@ -1,4 +1,5 @@
 """Direct submission of one reviewed planar design to a fresh CST MWS project."""
+
 from collections import defaultdict, deque
 from dataclasses import dataclass
 from pathlib import Path
@@ -79,11 +80,18 @@ End With""" % (p["epsilon_r"], p["tan_delta"], p["frequency_ghz"])
 def brick(name, solid, conductor="PEC"):
     role, *box = solid
     medium = "UAD_PDF_Dielectric" if role == "Substrate" else conductor
-    lines = ["With Brick", " .Reset", f' .Name "{name}"', ' .Component "UAD_PDF"',
-             f' .Material "{medium}"']
+    lines = [
+        "With Brick",
+        " .Reset",
+        f' .Name "{name}"',
+        ' .Component "UAD_PDF"',
+        f' .Material "{medium}"',
+    ]
     for k, axis in enumerate("XYZ"):
-        lo, hi = box[2*k:2*k+2]
-        if not (math.isfinite(lo) and math.isfinite(hi) and round(lo,9) < round(hi,9)):
+        lo, hi = box[2 * k : 2 * k + 2]
+        if not (
+            math.isfinite(lo) and math.isfinite(hi) and round(lo, 9) < round(hi, 9)
+        ):
             raise ValueError("Invalid solid extent on " + axis)
         lines.append(f' .{axis}range "{lo:.9f}", "{hi:.9f}"')
     return "\n".join(lines + [" .Create", "End With"])
@@ -102,13 +110,18 @@ def plan(params, merge=True):
     record = design(params)
     p = record["parameters"]
     from materials.metals import metal_block
-    conductor, block = metal_block("PDF",p["material"])
+
+    conductor, block = metal_block("PDF", p["material"])
     layers, metal = [material(p)], []
     if block:
         layers.append(block)
-    rear=[]
+    if "vector_tol" in p:
+        from .vector_plan import build
+
+        return build(record, conductor, layers)
+    rear = []
     for solid in solids(p):
-        if solid[0]=="Ground" and p.get("back_tiles_px"):
+        if solid[0] == "Ground" and p.get("back_tiles_px"):
             rear.append(solid)
             continue
         if solid[0] == "Pattern":
@@ -127,19 +140,23 @@ def plan(params, merge=True):
                 block += f'\nSolid.Add "UAD_PDF:Metal_{root}", "UAD_PDF:Metal_{idx}"'
                 joins += 1
             instructions.append(block)
-    ground_groups=groups(p["back_tiles_px"]) if rear else []
+    ground_groups = groups(p["back_tiles_px"]) if rear else []
     for island in ground_groups:
-        root=island[0]
+        root = island[0]
         for idx in island:
-            block=brick(f"DGS_{idx}",rear[idx],conductor)
-            if merge and idx!=root:
-                block+=f'\nSolid.Add "UAD_PDF:DGS_{root}", "UAD_PDF:DGS_{idx}"'
-                joins+=1
+            block = brick(f"DGS_{idx}", rear[idx], conductor)
+            if merge and idx != root:
+                block += f'\nSolid.Add "UAD_PDF:DGS_{root}", "UAD_PDF:DGS_{idx}"'
+                joins += 1
             instructions.append(block)
     for offset in range(0, len(instructions), CHUNK):
-        steps.append((f"UAD PDF - pattern {offset//CHUNK + 1}",
-                      "\n".join(instructions[offset:offset+CHUNK])))
-    return BuildPlan(record, steps, len(islands)+len(ground_groups), joins, merge)
+        steps.append(
+            (
+                f"UAD PDF - pattern {offset//CHUNK + 1}",
+                "\n".join(instructions[offset : offset + CHUNK]),
+            )
+        )
+    return BuildPlan(record, steps, len(islands) + len(ground_groups), joins, merge)
 
 
 def new_path(path):
@@ -148,7 +165,9 @@ def new_path(path):
         target = target.with_suffix(".cst")
     for candidate in (target, target.with_suffix("")):
         if candidate.exists() or candidate.is_symlink():
-            raise FileExistsError(f"Choose a new project name. Already exists: {candidate}")
+            raise FileExistsError(
+                f"Choose a new project name. Already exists: {candidate}"
+            )
     return target
 
 
@@ -156,7 +175,7 @@ class SubmissionError(RuntimeError):
     pass
 
 
-def submit(engine, build, destination, record_dir, progress=None):
+def submit(engine, build, destination, record_dir, progress=None, save_record=None):
     """All calls run on the thread that owns the existing DesignEnvironment."""
     controller = engine.controller
     connection = controller.connection
@@ -203,10 +222,15 @@ def submit(engine, build, destination, record_dir, progress=None):
         if not target.is_file() or target.stat().st_size == 0:
             raise RuntimeError("Saved project file could not be verified.")
     except Exception as exc:
-        state = ("A new CST window may contain a partial model. Inspect it before retrying."
-                 if created else "No geometry submitted.")
-        raise SubmissionError(f"{stage}: {exc}\nHistory entries accepted: {completed}/{total}. "
-                              f"{state}\nUAD kept the previous project reference.") from exc
+        state = (
+            "A new CST window may contain a partial model. Inspect it before retrying."
+            if created
+            else "No geometry submitted."
+        )
+        raise SubmissionError(
+            f"{stage}: {exc}\nHistory entries accepted: {completed}/{total}. "
+            f"{state}\nUAD kept the previous project reference."
+        ) from exc
 
     controller.project = project
     controller.project_path = target
@@ -214,7 +238,9 @@ def submit(engine, build, destination, record_dir, progress=None):
     result = dict(project=target, history=completed, record=None, warning="")
     try:
         record = dict(build.record, status="vba_submitted", project_path=str(target))
-        result["record"] = DesignManager.save_unique(record_dir, record)
+        result["record"] = (save_record or DesignManager.save_unique)(record_dir, record)
     except Exception as exc:
-        result["warning"] = "CST file saved. Could not save the JSON record: " + str(exc)
+        result["warning"] = "CST file saved. Could not save the JSON record: " + str(
+            exc
+        )
     return result

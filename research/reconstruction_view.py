@@ -51,7 +51,8 @@ def note(text):
 class ReconstructionDialog(QDialog):
     def __init__(self, parent, params, data=None, host=None):
         super().__init__(parent)
-        self.setWindowTitle("UAD • Geometry Reconstruction")
+        pro_key=params.get("library_id")
+        self.setWindowTitle("UAD • "+pro_key if pro_key else "UAD • Geometry Reconstruction")
         self.resize(1090, 715)
         self.host = host
         self.sending = False
@@ -59,6 +60,7 @@ class ReconstructionDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.addWidget(
             note(
+                ("Antenna Library Pro • "+pro_key+" • Kích thước cố định sau khi chuyển sang CAD.") if pro_key else
                 f'Page {params["source_page"]}  •  Figure {params["source_figure"]}  •  '
                 f'{params["layer"].upper()}  •  {params["px_per_mm"]:.5f} px/mm  •  '
                 f'{params["scale_status"]}  •  {params["slot_count"]} detected openings'
@@ -142,10 +144,34 @@ class ReconstructionDialog(QDialog):
             "Keep separate islands, substrate and back ground independent."
         )
         left.addWidget(self.merge)
+        self.vector = QComboBox()
+        for text, val in [
+            ("Khối chữ nhật", None),
+            ("Vector • 0 px", 0.0),
+            ("Vector • 0,75 px", 0.75),
+            ("Vector • 1,1 px", 1.1),
+            ("Vector • 1,5 px", 1.5),
+        ]:
+            self.vector.addItem(text, val)
+        self.form.addRow("CST", self.vector)
+        tol = params.get("vector_tol", 1.1 if data is not None else None)
+        idx = 0 if tol is None else self.vector.findData(tol)
+        if idx < 0:
+            self.vector.addItem(f"Vector • {tol:g} px", tol)
+            idx = self.vector.count() - 1
+        self.vector.setCurrentIndex(idx)
+        self.merge.setEnabled(idx == 0)
+        self.vector.currentIndexChanged.connect(lambda i: self.merge.setEnabled(i == 0))
+        self.vector.currentIndexChanged.connect(self.changed)
         left.addStretch()
         self.update_button = QPushButton("Update preview")
         self.update_button.clicked.connect(self.refresh)
-        left.addWidget(self.update_button)
+        action_row = QHBoxLayout()
+        action_row.addWidget(self.update_button)
+        self.param_button = QPushButton("Tham số hình học…")
+        self.param_button.clicked.connect(self.param_geometry)
+        action_row.addWidget(self.param_button)
+        left.addLayout(action_row)
         self.tabs = QTabWidget()
         body.addWidget(self.tabs, 1)
         self.canvases = []
@@ -155,6 +181,7 @@ class ReconstructionDialog(QDialog):
             w = QWidget()
             v = QVBoxLayout(w)
             canvas = PreviewCanvas(Figure(figsize=(6, 4)))
+            canvas.enable_pointer_zoom()
             v.addWidget(NavigationToolbar2QT(canvas, w))
             v.addWidget(canvas, 1)
             self.canvases.append(canvas)
@@ -174,6 +201,15 @@ class ReconstructionDialog(QDialog):
         self.optimize_btn = QPushButton("Optimize in CST…")
         self.optimize_btn.setAutoDefault(False)
         self.optimize_btn.clicked.connect(self.optimize)
+        self.review = QPushButton("So sánh vector…")
+        self.review.clicked.connect(self.review_vectors)
+        self.edit_button = QPushButton("Chỉnh hình học…")
+        self.edit_button.clicked.connect(self.edit_geometry)
+        self.reset_button = QPushButton("Bỏ bản sửa")
+        self.reset_button.clicked.connect(self.reset_geometry)
+        bar.addWidget(self.edit_button)
+        bar.addWidget(self.reset_button)
+        bar.addWidget(self.review)
         bar.addWidget(self.optimize_btn)
         bar.addStretch()
         bar.addWidget(self.save)
@@ -224,12 +260,94 @@ class ReconstructionDialog(QDialog):
 
     def changed(self, *_):
         if hasattr(self, "save"):
+            self.param_button.setEnabled(False)
+            self.edit_button.setEnabled(False)
+            self.review.setEnabled(False)
             self.save.setEnabled(False)
             self.generate.setEnabled(False)
             self.optimize_btn.setEnabled(False)
             self.status.setText("Settings changed. Update preview to export.")
 
+    def param_geometry(self):
+        from .parametric_view import ParameterDialog
+
+        dialog = ParameterDialog(self, self.current)
+        if dialog.exec():
+            for key in ("edited_mm", "parametric"):
+                if key in dialog.current:
+                    self.params[key] = dialog.current[key]
+                else:
+                    self.params.pop(key, None)
+            self.refresh()
+        dialog.deleteLater()
+
+    def edit_geometry(self):
+        from .vector_edit_view import EditDialog
+
+        if (
+            "parametric" in self.current
+            and QMessageBox.question(
+                self,
+                "UAD",
+                "Chỉnh trực tiếp sẽ cố định kích thước hiện tại và bỏ ràng buộc nếu nhấn Áp dụng. Tiếp tục?",
+                QMessageBox.Yes | QMessageBox.No,
+                QMessageBox.No,
+            )
+            != QMessageBox.Yes
+        ):
+            return
+        fixed = dict(self.current)
+        fixed.pop("parametric", None)
+        dialog = EditDialog(self, fixed)
+        dialog.setWindowState(Qt.WindowMaximized)
+        if dialog.exec():
+            self.params.pop("parametric", None)
+            self.params["edited_mm"] = dialog.editor.parameters()["edited_mm"]
+            for key in dialog.thickness:
+                self.inputs[key].setText(str(dialog.editor.p[key]))
+            self.refresh()
+        dialog.deleteLater()
+
+    def reset_geometry(self):
+        if (
+            QMessageBox.question(
+                self,
+                "UAD",
+                "Bỏ mọi chỉnh sửa và quay lại TOP trống?" if self.params.get("blank_top")
+                else "Bỏ mọi chỉnh sửa và dựng lại từ mặt nạ?",
+                QMessageBox.Yes | QMessageBox.No,
+                QMessageBox.No,
+            )
+            == QMessageBox.Yes
+        ):
+            self.params.pop("parametric", None)
+            if self.params.get("blank_top"):
+                from .new_sketch import board
+                self.params["edited_mm"] = board(
+                    self.params["pattern_x_mm"], self.params["pattern_y_mm"], 0, 0,
+                    editable_back=bool(self.params.get("back_tiles_px")), blank_top=True,
+                )["edited_mm"]
+            else:
+                self.params.pop("edited_mm", None)
+            self.refresh()
+
+    def review_vectors(self):
+        from .vector_review_view import ReviewDialog
+
+        dialog = ReviewDialog(self, self.current)
+        if dialog.exec() and dialog.apply.isEnabled():
+            self.vector.setCurrentIndex(self.vector.findData(dialog.tolerance))
+            self.refresh()
+        dialog.deleteLater()
+
     def refresh(self):
+        self.param_button.setEnabled(False)
+        edited = "edited_mm" in self.params
+        self.reset_button.setVisible(edited and "library_id" not in self.params and "fractal_recipe" not in self.params)
+        for control in (self.vector, self.quality, self.mirror):
+            control.setEnabled(not edited)
+        self.edit_button.setEnabled(False)
+        self.review.setEnabled(False)
         self.optimize_btn.setEnabled(False)
         self.save.setEnabled(False)
         self.generate.setEnabled(False)
@@ -259,6 +377,10 @@ class ReconstructionDialog(QDialog):
             from .straighten import clean
 
             p, changed = clean(p, self.quality.currentIndex())
+            if self.vector.currentIndex():
+                p["vector_tol"] = self.vector.currentData()
+            else:
+                p.pop("vector_tol", None)
             obj = design(p)
             self.current = obj["parameters"]
             for i, canvas in enumerate(self.canvases):
@@ -269,6 +391,18 @@ class ReconstructionDialog(QDialog):
                 f'Board {d["board_x_mm"]:.3f} × {d["board_y_mm"]:.3f} mm   •   '
                 f'{d["metal_tiles"]} + {d.get("back_tiles",0)} tiles • {changed} px chỉnh   •   Pattern area {d["metal_area_mm2"]:.3f} mm²'
             )
+            if d.get("vector"):
+                v = d["vector"]
+                self.status.setText(
+                    f'Vector • {v["islands"]} vùng • {v["holes"]} lỗ • U {v["U"]} • L {v["L"]} • {v["diagonal"]} xiên • {v["circles"]} tròn • {v["arcs"]} cung • {v["vertices"]} đỉnh • {v["exact_fallback"]} đường bao giữ biên pixel'
+                )
+            if "parametric" in self.current:
+                self.status.setText(f"{len(self.current['parametric']['rules'])} ràng buộc • " + self.status.text())
+            elif edited:
+                self.status.setText("Đã chỉnh • " + self.status.text())
+            self.param_button.setEnabled("vector_tol" in self.current and self.current.get("edited_mm") != [])
+            self.edit_button.setEnabled("vector_tol" in self.current)
+            self.review.setEnabled("vector_tol" in self.current and not edited)
             self.save.setEnabled(True)
             self.generate.setEnabled(self.host is not None)
             self.optimize_btn.setEnabled(self.host is not None)
@@ -314,7 +448,11 @@ class ReconstructionDialog(QDialog):
             f'Substrate {p["substrate"]} • εr {p["epsilon_r"]:g} • tan δ {p["tan_delta"]:g}',
             f'h {p["substrate_height_mm"]:g} mm • {p["material"]} {p["copper_thickness_mm"]:g} mm',
             f'{p["frequency_ghz"]:g} GHz loss reference • Scale {p["scale_status"]}',
-            f'{d["metal_tiles"]} tiles • {build.islands} connected regions • {build.joins} joins',
+            (
+                f'Vector • {build.islands} vùng • {d["vector"]["holes"]} lỗ'
+                if d.get("vector")
+                else f'{d["metal_tiles"]} tiles • {build.islands} connected regions • {build.joins} joins'
+            ),
             "Full back ground: "
             + (
                 "DGS" if p.get("back_tiles_px") else "yes" if p["full_ground"] else "no"

@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QFileSystemModel, QPushButton
 from shiboken6 import isValid
 
 from antennas.catalog import REGISTRY
+from antennas.library import EXTRA
 from core.config import ROOT_DIR
 from gui.patch_dialog import PatchDialog
 from main import create_window
@@ -79,13 +80,13 @@ class StabilityTests(unittest.TestCase):
                 }
                 self.assertEqual(
                     [b.text() for b in groups["Design"]],
-                    ["Antenna Library", "Auto Design…", "Material Manager", "Simulation Setup"],
+                    ["Antenna Library", "Matching Network…", "Sweep JSON…", "RF Filters…", "Auto Design…", "New CAD sketch…", "Material Manager", "Simulation Setup"],
                 )
                 self.assertIn(w.btn_patch, groups["VBA"])
                 self.assertFalse(w.btn_patch.isEnabled())
                 groups["Design"][0].click()
                 self.assertEqual(w.tabs.currentWidget().kind, "library")
-                self.assertEqual(w.show_library().items.count(), len(REGISTRY.search()))
+                self.assertEqual(w.show_library().items.count(), len(REGISTRY.search()) + len(EXTRA))
                 groups["Design"][0].click()
                 self.assertEqual(w.tabs.count(), 2)
             finally:

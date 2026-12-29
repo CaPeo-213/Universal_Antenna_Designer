@@ -1,0 +1,13 @@
+* UAD ideal LC ladder. V(out) referenced to a 2 V source
+V1 src 0 AC 2
+Rs src 1 50
+L1 1 2 79.5774715459n
+C1 2 3 0.0489707517206p
+L2 3 0 0.0612134396507n
+C2 3 0 63.6619772368p
+L3 3 4 79.5774715459n
+C3 4 5 0.0489707517206p
+Rload 5 0 50
+.ac lin 1801 2.3e+09 2.8e+09
+.print ac vdb(5)
+.end

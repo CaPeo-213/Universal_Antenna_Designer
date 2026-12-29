@@ -119,17 +119,20 @@ class Dashboard(MainWindow):
 
     def start_page(self):
         page = QWidget()
+        from research.workspace_ribbon import icon
+
+        self.setWindowIcon(icon("3D"))
         page.setObjectName("overview")
         page.setStyleSheet("""
-        QWidget#overview {background:#10263a;}
-        QWidget#overview QLabel {color:#eef6ff;}
-        QWidget#overview QPushButton {color:#eff8ff;border:1px solid #42617a;
-          border-radius:7px;background:#19374f;text-align:left;padding:14px;font-size:14px;}
-        QWidget#overview QPushButton:hover {background:#235370;border-color:#49dac9;}
+        QWidget#overview {background:#f0f4f9;}
+        QWidget#overview QLabel {color:#193956;}
+        QWidget#overview QPushButton {color:#163957;border:1px solid #b8c9db;
+          border-radius:3px;background:white;text-align:left;padding:9px;font-size:14px;}
+        QWidget#overview QPushButton:hover {background:#deefff;border-color:#297aca;}
         """)
         v = QVBoxLayout(page)
         v.setContentsMargins(32, 28, 32, 28)
-        v.setSpacing(15)
+        v.setSpacing(9)
         v.addStretch()
         v.addWidget(
             QLabel(
@@ -141,6 +144,15 @@ class Dashboard(MainWindow):
         self.active.setTextFormat(Qt.PlainText)
         self.active.setWordWrap(True)
         v.addWidget(self.active)
+        quick = QHBoxLayout()
+        for name, label, action in [
+            ("rect", "New CAD sketch…", self.new_cad_sketch),
+            ("3D", "Open CAD demo", self.cad_demo),
+        ]:
+            btn = QPushButton(icon(name), label)
+            btn.clicked.connect(action)
+            quick.addWidget(btn)
+        v.addLayout(quick)
         grid = QGridLayout()
         items = [
             ("01    Antenna Library", self.show_library),
@@ -229,7 +241,7 @@ class Dashboard(MainWindow):
         self.groups = QTabWidget()
         self.groups.setFixedHeight(84)
         self.groups.setStyleSheet(
-            "QTabWidget::pane{border:0;background:#e6eef5} QTabBar::tab{padding:6px 16px;} QPushButton{padding:6px 10px;}"
+            "QTabWidget::pane{border:1px solid #c6d5e6;background:white} QTabBar::tab{padding:6px 16px;background:#e9eff6;color:#183956} QTabBar::tab:selected{background:#1964a6;color:white} QPushButton{padding:6px 9px;background:white;color:#163957;border:1px solid #c8d6e6} QPushButton:hover{background:#dfedfc}"
         )
         bar.addWidget(self.groups)
 
@@ -290,7 +302,11 @@ class Dashboard(MainWindow):
             "Design",
             [
                 ("Antenna Library", self.show_library),
+                ("Matching Network…", lambda *_: self.open_matching()),
+                ("Sweep JSON…", self.sweep_json),
+                ("RF Filters…", self.open_filters),
                 ("Auto Design…", self.auto_design),
+                ("New CAD sketch…", self.new_cad_sketch),
                 ("Material Manager", "btn_material"),
                 ("Simulation Setup", self.simulate),
             ],
@@ -419,6 +435,7 @@ class Dashboard(MainWindow):
 
     def auto_design(self):
         from gui.auto_design import AutoDesignDialog
+
         dialog = AutoDesignDialog(self)
         try:
             dialog.exec()
@@ -477,17 +494,25 @@ class Dashboard(MainWindow):
     def batch_pdf(self):
         from research.batch_view import BatchDialog
         from tempfile import mkdtemp
-        files,_=QFileDialog.getOpenFileNames(self,"Chọn nhiều bài báo",str(self.root),"PDF (*.pdf *.PDF)")
-        if not files:return
-        parent=QFileDialog.getExistingDirectory(self,"Lưu kết quả vào thư mục con mới")
-        if not parent:return
+
+        files, _ = QFileDialog.getOpenFileNames(
+            self, "Chọn nhiều bài báo", str(self.root), "PDF (*.pdf *.PDF)"
+        )
+        if not files:
+            return
+        parent = QFileDialog.getExistingDirectory(
+            self, "Lưu kết quả vào thư mục con mới"
+        )
+        if not parent:
+            return
         try:
-            folder=Path(mkdtemp(prefix="UAD_Batch_",dir=parent))
-            dialog=BatchDialog(self,files,folder)
-            self.log("Batch PDF • "+str(folder))
+            folder = Path(mkdtemp(prefix="UAD_Batch_", dir=parent))
+            dialog = BatchDialog(self, files, folder)
+            self.log("Batch PDF • " + str(folder))
             dialog.exec()
             dialog.deleteLater()
-        except OSError as exc:QMessageBox.warning(self,"Batch PDF",str(exc))
+        except OSError as exc:
+            QMessageBox.warning(self, "Batch PDF", str(exc))
 
     def extract_pdf(self):
         page = self.tabs.currentWidget()
@@ -502,8 +527,23 @@ class Dashboard(MainWindow):
         if file:
             return self.open_tab("extract", Path(file))
 
+    def cad_demo(self):
+        from research.reconstruction_view import reopen
+
+        reopen(
+            self,
+            Path(__file__).resolve().parents[1]
+            / "assets/demo/workspace089/design.json",
+        )
+
+    def new_cad_sketch(self):
+        from research.new_sketch import launch
+
+        launch(self)
+
     def open_reconstruction(self):
         from research.reconstruction_view import reopen
+
         name, _ = QFileDialog.getOpenFileName(
             self, "Open reconstructed model", str(self.root), "Design JSON (*.json)"
         )
@@ -571,6 +611,26 @@ class Dashboard(MainWindow):
                     text += "\n" + label.text() + "\n"
         if text != self.props.toPlainText():
             self.props.setPlainText(text)
+
+    def sweep_json(self):
+        from gui.sweep import choose
+        choose(self)
+
+    def open_filters(self):
+        from gui.filters import FilterDialog
+        d=FilterDialog(self)
+        try:
+            d.exec()
+        finally:
+            d.deleteLater()
+
+    def open_matching(self, frequency=3.8):
+        from gui.matching import MatchingDialog
+        d=MatchingDialog(self,frequency)
+        try:
+            d.exec()
+        finally:
+            d.deleteLater()
 
     def show_library(self):
         for index in range(self.tabs.count()):

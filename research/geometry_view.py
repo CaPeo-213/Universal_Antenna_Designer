@@ -27,7 +27,7 @@ class GeometryView(QWidget):
         self.choice.setMinimumContentsLength(24)
         self.choice.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         self.mode = QComboBox()
-        self.mode.addItems(["Boundaries", "Original", "Region mask"])
+        self.mode.addItems(["Boundaries", "Original", "Region mask", "Vector"])
         self.open_button = QPushButton("Open PDF page")
         bar.addWidget(self.choice, 1)
         bar.addWidget(self.mode)
@@ -88,8 +88,14 @@ class GeometryView(QWidget):
             return
         item = self.records[i]
         self.mode.setEnabled(bool(item["overlay"]))
-        key = ("overlay", "source", "mask")[self.mode.currentIndex()]
-        pix = QPixmap(str(self.out / (item[key] or item["source"])))
+        key = ("overlay", "source", "mask", "vector_image")[self.mode.currentIndex()]
+        if key == "vector_image" and item.get("mask") and not item.get(key):
+            from .vector_geometry import preview
+
+            preview(item, self.out)
+        pix = QPixmap(str(self.out / (item.get(key) or item["source"])))
+        if key == "vector_image" and not item.get(key):
+            pix = QPixmap()
         if pix.isNull():
             self.image.setText("Preview unavailable")
         else:
@@ -114,6 +120,11 @@ class GeometryView(QWidget):
                 x
                 for x in [
                     item["status"],
+                    (
+                        ("Vector • " + str(item["vector_stats"]))
+                        if key == "vector_image" and item.get(key)
+                        else ""
+                    ),
                     item["caption"],
                     *item["notes"],
                     "Boxes use analysis pixels, not mm. Check the source before designing.",

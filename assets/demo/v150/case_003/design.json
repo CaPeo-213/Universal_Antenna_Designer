@@ -1,0 +1,42 @@
+{
+    "version": "1.5.0",
+    "name": "Rectangular Patch",
+    "timestamp": "2026-12-29T07:34:16+00:00",
+    "antenna_type": "rectangular",
+    "material_name": "FR4",
+    "geometry_mode": "manual",
+    "parameters": {
+        "frequency_ghz": 3.8,
+        "epsilon_r": 4.3,
+        "tan_delta": 0.02,
+        "substrate_height_mm": 1.6,
+        "copper_thickness_mm": 0.035,
+        "ground_margin_mm": 9.600000000000001,
+        "geometry_overrides": {
+            "patch_length_mm": 18.0,
+            "patch_width_mm": 25.0,
+            "ground_length_mm": 37.74928951753215,
+            "ground_width_mm": 43.43171618592729,
+            "feed_width_mm": 3.1118431162959452
+        }
+    },
+    "calculated_dimensions": {
+        "antenna_type": "rectangular",
+        "geometry_mode": "manual",
+        "frequency_ghz": 3.8,
+        "epsilon_r": 4.3,
+        "tan_delta": 0.02,
+        "substrate_height_mm": 1.6,
+        "copper_thickness_mm": 0.035,
+        "patch_length_mm": 18.0,
+        "patch_width_mm": 25.0,
+        "ground_length_mm": 37.74928951753215,
+        "ground_width_mm": 43.43171618592729,
+        "feed_width_mm": 3.1118431162959452,
+        "nominal_ground_margin_mm": 9.600000000000001,
+        "ground_margin_x_mm": 9.874644758766074,
+        "ground_margin_y_mm": 9.215858092963646
+    },
+    "status": "draft",
+    "project_path": ""
+}

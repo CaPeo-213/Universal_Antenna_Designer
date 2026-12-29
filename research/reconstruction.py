@@ -145,6 +145,19 @@ def normalize(kind, p):
     if kind != KIND or not isinstance(p, dict):
         raise ValueError("Expected a reconstructed planar design.")
     q = {}
+    if "fractal_recipe" in p:
+        from antennas.fractal.pro import options
+        if "edited_mm" not in p or p.get("layer") != "top" or "back_tiles_px" in p:
+            raise ValueError("Invalid fractal profile.")
+        q["fractal_recipe"]=options(p["fractal_recipe"])
+    if "library_id" in p:
+        from antennas.pro import TEMPLATES as pro
+        key = p["library_id"]
+        size = p.get("library_scale", 1)
+        if (not isinstance(key, str) or key not in pro or
+                type(size) not in (int,float) or not .5 <= size <= 2):
+            raise ValueError("Invalid Pro template")
+        q.update(library_id=key, library_scale=size)
     for k, (lo, hi) in NUMERIC.items():
         v = p.get(k)
         if type(v) not in (float, int) or not lo <= v <= hi:
@@ -234,6 +247,23 @@ def normalize(kind, p):
             if type(p[key]) not in (float, int) or not 0.0001 <= p[key] <= 1e7:
                 raise ValueError("Invalid pattern extent")
             q[key] = float(p[key])
+    if "vector_tol" in p:
+        value = p["vector_tol"]
+        if type(value) not in (int, float) or not 0 <= value <= 2:
+            raise ValueError("Vector tolerance outside 0–2 px")
+        q["vector_tol"] = float(value)
+    if "edited_mm" in p:
+        from .vector_edit import checked
+        if "vector_tol" not in q:
+            raise ValueError("Chỉnh sửa hình học cần chế độ Vector.")
+        if p.get("blank_top") is True:
+            q["blank_top"] = True
+        q["edited_mm"] = checked(p["edited_mm"], allow_empty=True)
+    if "parametric" in p:
+        from .parametric import parameters
+        if "vector_tol" not in q:
+            raise ValueError("Tham số cần chế độ Vector.")
+        q = parameters(q, p["parametric"])
     if "feed_px" in p:
         from research.pdf_port import endpoints
 
@@ -252,6 +282,14 @@ def calculate(kind, params):
     width, height = extents(p)
     port = dict(pdf_port=endpoints(p)) if "feed_px" in p else {}
     extra = 2 * p["padding_mm"]
+    vector = {}
+    area = sum((u - a) * (v - c) for a, c, u, v in p["tiles_px"]) * sx * sy
+    if "vector_tol" in p:
+        from .vector_geometry import model, stats
+
+        parts = model(p)
+        vector = dict(vector=stats(parts))
+        area = sum(q["area_mm2"] for q in parts if q["role"] == "Pattern")
     return dict(
         antenna_type=KIND,
         geometry_mode="reconstructed",
@@ -261,7 +299,8 @@ def calculate(kind, params):
         pattern_y_mm=height,
         full_ground=p["full_ground"],
         **port,
-        metal_area_mm2=sum((u - a) * (v - c) for a, c, u, v in p["tiles_px"]) * sx * sy,
+        metal_area_mm2=area,
+        **vector,
         metal_tiles=len(p["tiles_px"]),
         back_tiles=len(p.get("back_tiles_px", [])),
         **{k: p[k] for k in DEFAULTS},
@@ -292,12 +331,16 @@ def solids(params):
 def design(params):
     from designs.design_manager import DesignManager
 
-    return DesignManager.create_design(KIND, params, name="PDF planar reconstruction")
+    return DesignManager.create_design(KIND, params, name=("Fractal Pro • "+params["fractal_recipe"]["kind"] if "fractal_recipe" in params else params.get("library_id","PDF planar reconstruction")))
 
 
 def macro(params):
     """CST geometry macro. Only numeric model values reach the VBA body."""
     p = normalize(KIND, params)
+    if "vector_tol" in p:
+        from cst_engine.vector_plan import macro as vector_macro
+
+        return vector_macro(p)
     blocks = list(solids(p))
     chunks = [blocks[i : i + 64] for i in range(0, len(blocks), 64)]
     lines = ["""' UAD planar reconstruction. Run once in an empty 3D project.

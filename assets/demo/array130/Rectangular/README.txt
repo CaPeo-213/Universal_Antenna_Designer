@@ -1,0 +1,1 @@
+CST geometry and independent ports only. Apply amplitude/phase from ports.csv separately. AF assumes isotropic elements and excludes coupling. No solver run.

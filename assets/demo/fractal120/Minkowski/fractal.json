@@ -1,0 +1,17 @@
+{
+  "kind": "Minkowski",
+  "order": 2,
+  "ratio": 1.0,
+  "span": 30.0,
+  "width": 0.24,
+  "margin": 4.0,
+  "mask": "000010000",
+  "frequency_ghz": 3.8,
+  "substrate": "FR4",
+  "epsilon_r": 4.3,
+  "tan_delta": 0.02,
+  "substrate_height_mm": 1.6,
+  "copper_thickness_mm": 0.035,
+  "feed": null,
+  "ohms": 50.0
+}

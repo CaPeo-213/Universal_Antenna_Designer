@@ -1,0 +1,10 @@
+﻿run,folder,state,patch_length_mm,patch_width_mm,s11_db,worst_ghz,vswr,gain_dbi,efficiency_pct,score,passed,seconds,note
+1,case_001,planned,18.0,23.0,,,,,,,,0.001,
+2,case_002,planned,18.0,24.0,,,,,,,,0.0,
+3,case_003,planned,18.0,25.0,,,,,,,,0.0,
+4,case_004,planned,18.5,23.0,,,,,,,,0.0,
+5,case_005,planned,18.5,24.0,,,,,,,,0.0,
+6,case_006,planned,18.5,25.0,,,,,,,,0.0,
+7,case_007,planned,19.0,23.0,,,,,,,,0.0,
+8,case_008,planned,19.0,24.0,,,,,,,,0.0,
+9,case_009,planned,19.0,25.0,,,,,,,,0.0,

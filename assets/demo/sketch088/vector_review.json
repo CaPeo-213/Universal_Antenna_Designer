@@ -1,0 +1,25 @@
+{
+  "tolerance_px": 0.0,
+  "layers": {
+    "top": {
+      "mask_mm2": 693.7599999999996,
+      "vector_mm2": 693.7703967512501,
+      "added_mm2": 0.28426138191372774,
+      "lost_mm2": 0.27386463066360517,
+      "difference_pct": 0.08044943677602241
+    }
+  },
+  "stats": {
+    "islands": 2,
+    "holes": 1,
+    "vertices": 104,
+    "diagonal": 96,
+    "arcs": 0,
+    "circles": 0,
+    "U": 0,
+    "L": 0,
+    "exact_fallback": 0
+  },
+  "worst_pct": 0.08044943677602241,
+  "reference": "Calibrated tiles after cleanup, before vectorization. Sampled curves. Excludes solid ground."
+}

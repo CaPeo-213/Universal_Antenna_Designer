@@ -42,6 +42,7 @@ class FeatureDialog(QDialog):
         left.setContentsMargins(0, 0, 0, 0)
         fig = Figure()
         self.canvas = PreviewCanvas(fig)
+        self.canvas.enable_pointer_zoom()
         left.addWidget(NavigationToolbar2QT(self.canvas, self))
         left.addWidget(self.canvas, 1)
         split.addWidget(panel)

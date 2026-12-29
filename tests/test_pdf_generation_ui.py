@@ -65,6 +65,12 @@ class DirectGenerationUi(unittest.TestCase):
         self.assertFalse(self.path.exists())
 
     def test_pdf_to_new_project(self):
+        self.check_pdf_project(False)
+
+    def test_pdf_default_vector_project(self):
+        self.check_pdf_project(True)
+
+    def check_pdf_project(self, vector):
         from PySide6.QtTest import QTest
         self.win.open_file(DEMO.parents[1] / "demo_dimensions.pdf")
         ui = self.win.extract_pdf()
@@ -77,6 +83,9 @@ class DirectGenerationUi(unittest.TestCase):
         ui.tabs.setCurrentWidget(panel)
         panel.figure.setCurrentIndex(0)
         def press(dialog):
+            if not vector:
+                dialog.vector.setCurrentIndex(0)
+                dialog.update_button.click()
             dialog.generate.click()
             return 0
         with patch.object(ReconstructionDialog,"exec",press), \
@@ -87,9 +96,15 @@ class DirectGenerationUi(unittest.TestCase):
         errors.assert_not_called()
         info.assert_called_once()
         self.assertTrue(self.path.is_file())
-        self.assertIn("Solid.Add",str(self.project.model3d.add_to_history.call_args_list))
+        history = str(self.project.model3d.add_to_history.call_args_list)
+        if vector:
+            self.assertIn("With Extrude", history)
+            self.assertNotIn("Solid.Add", history)
+        else:
+            self.assertIn("Solid.Add", history)
         saved = next((self.path.parent / "antenna_designs").glob("*.json"))
         doc = DesignManager.load_design(saved)
+        self.assertEqual("vector_tol" in doc["parameters"], vector)
         self.assertEqual(doc["parameters"]["source_sha256"],ui.data["sha256"])
 
     def test_reopen_to_new_project(self):

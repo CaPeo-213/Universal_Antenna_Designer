@@ -1,0 +1,1 @@
+Vector reconstruction in mm. Open design.json via Research > Open reconstruction. Verify the two metal layers, scale and ports. The geometry macro requires a new empty CST project. Full circles use cylinders. Partial arcs are sampled. No solver run.
