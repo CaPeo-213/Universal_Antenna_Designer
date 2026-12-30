@@ -14,11 +14,11 @@ py -3.9 -m venv .venv
 
 ## Chọn và chỉnh mẫu
 
-1. Nhấn Ctrl+L hoặc **Design → Antenna Library**. Tìm theo tên, mã hoặc chọn nhóm. Gõ **pro_** để chỉ xem 42 mẫu mới.
+1. Nhấn Ctrl+L hoặc **Thiết kế → Thư viện anten**. Tìm theo tên, mã hoặc chọn nhóm. Gõ **pro_** để chỉ xem 42 mẫu mới.
 2. Chọn **Slot Patch → U**. Đặt 3,8 GHz, FR4, h = 1,6 mm và tỷ lệ 1. Nhấn **Tính lại** sau mỗi lần đổi đầu vào. Giá trị vật liệu lấy từ Material Manager. Tỷ lệ 0,5 đến 2 điều chỉnh kích thước phần bức xạ, giữ nguyên độ dày nền và đồng.
 3. Kiểm tra TOP, 3D Model, BOTTOM nếu có mặt sau, Dimensions và VBA. DGS xuất hiện ở BOTTOM. Khi chọn mẫu mới, kiểm tra lại tần số và vật liệu vì chương trình giữ lựa chọn gần nhất trong tab.
 4. Nhấn **Open Designer… → Chỉnh hình học…**. Kích thước chuyển sang CAD là ảnh chụp hình học tại thời điểm mở. Nếu muốn tính lại từ tần số, quay về thư viện. Ở CAD, bạn có thể sửa biên dạng, gán ràng buộc và xóa vùng như v0.9.0.
-5. Nhấn **Áp dụng → Export model…** và chọn nơi xuất mới. Muốn mở lại, chọn **Research → Open reconstruction…** và tìm design.json. Dữ liệu dùng định dạng pdf_planar của UAD cho phép lưu đường bao theo mm. Không cần có tệp PDF.
+5. Nhấn **Áp dụng → Export model…** và chọn nơi xuất mới. Muốn mở lại, chọn **Nghiên cứu → Mở mô hình dựng lại…** và tìm design.json. Dữ liệu dùng định dạng pdf_planar của UAD cho phép lưu đường bao theo mm. Không cần có tệp PDF.
 6. Khi dùng **Optimize in CST…**, xác nhận cổng trước. Với patch và monopole, chọn giữa đường cấp gần mép dưới ở nơi có đồng phía sau. Với dipole, nhấp hai nhánh sát khe giữa theo trục X. Kiểm tra hai đầu cổng. Tối ưu Pro hỗ trợ co giãn toàn hình theo X/Y trước khi gán ràng buộc. Chỉnh kích thước từng khe bằng CAD.
 
 ![Thư viện Pro](library.png)

@@ -4,7 +4,7 @@
 
 ## Sử dụng
 
-1. Chọn Design → Antenna Library hoặc Ctrl+L. Nhấn lại để trở về tab đang mở.
+1. Chọn Thiết kế → Thư viện anten hoặc Ctrl+L. Nhấn lại để trở về tab đang mở.
 2. Gõ rectangular, circular, chu nhat hoặc tron. Bộ lọc All families có sáu nhóm Patch, Dipole, Monopole, Yagi-Uda, Fractal và Fractal Patch.
 3. Chọn mẫu, kiểm tra 2D Top / Section, 3D Model, Dimensions và VBA. Mẫu Patch tính ở 3,8 GHz với εr = 4,3 và đế dày 1,6 mm. Đây là hình học tính toán, chưa có kết quả solver.
 4. Nhấp đúp hoặc nhấn Open Designer. Có thể đổi loại Patch trong cửa sổ thiết kế. Chọn lại vật liệu, tần số và thông số trước khi lưu JSON. Giá trị mặc định của Designer phụ thuộc vào thư viện vật liệu. Thư viện luôn hiển thị mẫu ban đầu.

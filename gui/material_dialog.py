@@ -1,3 +1,5 @@
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
@@ -22,7 +24,7 @@ class MaterialDialog(QDialog):
         self.editing_name = None
         self.read_only = False
 
-        self.setWindowTitle("UAD - Material Manager")
+        self.setWindowTitle(_vi("UAD - Material Manager"))
         self.resize(750, 420)
 
         self.init_ui()
@@ -35,6 +37,8 @@ class MaterialDialog(QDialog):
 
         # Material list
         self.material_list = QListWidget()
+        from gui.vi_qt import DisplayDelegate
+        self.material_list.setItemDelegate(DisplayDelegate(self.material_list))
         self.material_list.setMinimumWidth(230)
         content.addWidget(self.material_list, 1)
 
@@ -43,7 +47,7 @@ class MaterialDialog(QDialog):
 
         self.name = QLineEdit()
 
-        self.material_type = QComboBox()
+        self.material_type = _VN_QComboBox()
         self.material_type.addItems(["dielectric", "conductor"])
 
         self.epsilon = QLineEdit()
@@ -53,12 +57,12 @@ class MaterialDialog(QDialog):
         self.info = QLabel()
         self.info.setWordWrap(True)
 
-        properties.addRow("Material Name:", self.name)
-        properties.addRow("Material Type:", self.material_type)
-        properties.addRow("Relative Permittivity:", self.epsilon)
-        properties.addRow("Loss Tangent:", self.tan_delta)
-        properties.addRow("Conductivity (S/m):", self.conductivity)
-        properties.addRow(self.info)
+        properties.addRow(_vi("Material Name:"), self.name)
+        properties.addRow(_vi("Material Type:"), self.material_type)
+        properties.addRow(_vi("Relative Permittivity:"), self.epsilon)
+        properties.addRow(_vi("Loss Tangent:"), self.tan_delta)
+        properties.addRow(_vi("Conductivity (S/m):"), self.conductivity)
+        properties.addRow(_vi(self.info))
 
         content.addLayout(properties, 2)
         root.addLayout(content, 1)
@@ -66,10 +70,10 @@ class MaterialDialog(QDialog):
         # Buttons
         toolbar = QHBoxLayout()
 
-        self.btn_new = QPushButton("New Material")
-        self.btn_save = QPushButton("Save Material")
-        self.btn_delete = QPushButton("Delete")
-        self.btn_close = QPushButton("Close")
+        self.btn_new = QPushButton(_vi("New Material"))
+        self.btn_save = QPushButton(_vi("Save Material"))
+        self.btn_delete = QPushButton(_vi("Delete"))
+        self.btn_close = QPushButton(_vi("Close"))
 
         for button in (
             self.btn_new,
@@ -122,13 +126,13 @@ class MaterialDialog(QDialog):
         self.name.setText(material["name"])
         self.material_type.setCurrentText(material["type"])
 
-        self.epsilon.setText(str(material.get("epsilon_r", "")))
+        self.epsilon.setText(_vi(str(material.get("epsilon_r", ""))))
 
-        self.tan_delta.setText(str(material.get("tan_delta", "")))
+        self.tan_delta.setText(_vi(str(material.get("tan_delta", ""))))
 
         conductivity = material.get("conductivity_s_m")
 
-        self.conductivity.setText("" if conductivity is None else str(conductivity))
+        self.conductivity.setText(_vi("" if conductivity is None else str(conductivity)))
 
         self.update_fields()
 
@@ -153,9 +157,9 @@ class MaterialDialog(QDialog):
         self.btn_delete.setEnabled(editable and self.editing_name is not None)
 
         self.info.setText(
-            "Built-in material (read only)."
+            _vi("Built-in material (read only)."
             if self.read_only
-            else "Custom material. Click Save to store changes."
+            else "Custom material. Click Save to store changes.")
         )
 
     def new_material(self):
@@ -166,8 +170,8 @@ class MaterialDialog(QDialog):
 
         self.name.clear()
         self.material_type.setCurrentText("dielectric")
-        self.epsilon.setText("4.3")
-        self.tan_delta.setText("0.02")
+        self.epsilon.setText(_vi("4.3"))
+        self.tan_delta.setText(_vi("0.02"))
         self.conductivity.clear()
 
         self.update_fields()
@@ -196,11 +200,11 @@ class MaterialDialog(QDialog):
             self.refresh_list(saved["name"])
 
             QMessageBox.information(
-                self, "Material Manager", "Material saved successfully."
+                self, _vi("Material Manager"), _vi("Material saved successfully.")
             )
 
         except Exception as error:
-            QMessageBox.critical(self, "Material Error", str(error))
+            QMessageBox.critical(self, _vi("Material Error"), _vi(str(error)))
 
     def delete_material(self):
         if not self.editing_name:
@@ -208,8 +212,8 @@ class MaterialDialog(QDialog):
 
         confirm = QMessageBox.question(
             self,
-            "Delete Material",
-            f"Delete {self.editing_name}?",
+            _vi("Delete Material"),
+            _vi(f"Delete {self.editing_name}?"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,
         )
@@ -223,4 +227,4 @@ class MaterialDialog(QDialog):
             self.refresh_list()
 
         except Exception as error:
-            QMessageBox.critical(self, "Material Error", str(error))
+            QMessageBox.critical(self, _vi("Material Error"), _vi(str(error)))

@@ -1,4 +1,5 @@
 """Unified desktop workspace and Ribbon."""
+from core.vi import vi as _vi
 
 import json
 from datetime import datetime
@@ -77,16 +78,18 @@ class Dashboard(MainWindow):
     ):
         super().__init__(connection, controller, vba_engine, project_dir)
         self.root = self.project_dir.resolve()
+        from gui.compute import load_preferences
+        load_preferences(self.root)
         self.history = History(self.root)
         self.watch_files = watch_files
         self.tree_root = self.root
         self.busy = False
-        self.reports_menu = self.menuBar().addMenu("Reports")
+        self.reports_menu = self.menuBar().addMenu(_vi("Reports"))
         self.reports_menu.addAction(
-            "Automatic Report…", lambda: self.open_tab("report")
+            _vi("Automatic Report…"), lambda: self.open_tab("report")
         )
-        self.reports_menu.addAction("Report from tab", self.report_current)
-        self.setWindowTitle(f"Universal Antenna Designer   •   v{VERSION}")
+        self.reports_menu.addAction(_vi("Report from tab"), self.report_current)
+        self.setWindowTitle(_vi(f"Universal Antenna Designer   •   v{VERSION}"))
         self.resize(1440, 900)
         self.tabs = QTabWidget()
         self.tabs.setDocumentMode(True)
@@ -94,7 +97,7 @@ class Dashboard(MainWindow):
         self.tabs.setMovable(True)
         self.setCentralWidget(self.tabs)
         self.home = self.start_page()
-        self.tabs.addTab(self.home, "Overview")
+        self.tabs.addTab(self.home, _vi("Overview"))
         for side in (QTabBar.LeftSide, QTabBar.RightSide):
             self.tabs.tabBar().setTabButton(0, side, None)
         self.tabs.tabCloseRequested.connect(self.close_tab)
@@ -103,10 +106,23 @@ class Dashboard(MainWindow):
         self.progress.setMaximumWidth(135)
         self.progress.setTextVisible(False)
         self.statusBar().addPermanentWidget(self.state)
+        self.compute_state = QLabel()
+        self.statusBar().addPermanentWidget(self.compute_state)
         self.statusBar().addPermanentWidget(self.progress)
         self.progress.hide()
         self.create_docks()
         self.ribbon()
+        rf = self.menuBar().addMenu("RF nâng cao")
+        rf.addAction("Power Divider • Wilkinson…", self.divider_designer)
+        rf.addAction("Mạng cấp 1×8 • P45 / M45…", self.corporate_feed)
+        rf.addAction("Mảng nâng cao • Anten trạm gốc ±45°…", self.station_array)
+        rf.addAction("Anten phân cực kép…", self.dual_designer)
+        rf.addAction("MIMO Designer…", self.mimo_designer)
+        rf.addAction("Phân tích MIMO • CST / Touchstone…", self.mimo_analyzer)
+        tools_menu = self.menuBar().addMenu("Tính toán / GPU")
+        tools_menu.addAction("Cấu hình GPU toàn hệ thống…", self.compute_settings)
+        tools_menu.addAction("Giám sát tài nguyên / Hàng đợi CST…", self.resource_monitor)
+        tools_menu.addAction("Chạy GPU dự án CST đang mở…", self.gpu_existing)
         self.tabs.currentChanged.connect(self.inspect)
         self.tabs.currentChanged.connect(self.refresh_research)
         self.clock = QTimer(self)
@@ -136,10 +152,10 @@ class Dashboard(MainWindow):
         v.addStretch()
         v.addWidget(
             QLabel(
-                f"<b>UAD &nbsp; / &nbsp; {VERSION} &nbsp; &nbsp; • &nbsp; &nbsp; CST STUDIO SUITE 2024</b>"
+                _vi(f"<b>UAD &nbsp; / &nbsp; {VERSION} &nbsp; &nbsp; • &nbsp; &nbsp; CST STUDIO SUITE 2024</b>")
             )
         )
-        v.addWidget(QLabel('<span style="font-size:25px">Antenna workspace</span>'))
+        v.addWidget(QLabel(_vi('<span style="font-size:25px">Antenna workspace</span>')))
         self.active = QLabel()
         self.active.setTextFormat(Qt.PlainText)
         self.active.setWordWrap(True)
@@ -149,7 +165,7 @@ class Dashboard(MainWindow):
             ("rect", "New CAD sketch…", self.new_cad_sketch),
             ("3D", "Open CAD demo", self.cad_demo),
         ]:
-            btn = QPushButton(icon(name), label)
+            btn = QPushButton(icon(name), _vi(label))
             btn.clicked.connect(action)
             quick.addWidget(btn)
         v.addLayout(quick)
@@ -163,15 +179,15 @@ class Dashboard(MainWindow):
             ("06    Automatic Report", lambda: self.open_tab("report")),
         ]
         for i, (label, fn) in enumerate(items):
-            b = QPushButton(label)
+            b = QPushButton(_vi(label))
             b.clicked.connect(fn)
             grid.addWidget(b, i // 2, i % 2)
         v.addLayout(grid)
-        demo = QPushButton("Open demo   •   S11 + Gain + Pattern + Report")
+        demo = QPushButton(_vi("Open demo   •   S11 + Gain + Pattern + Report"))
         demo.clicked.connect(self.demo)
         v.addWidget(demo)
         helptext = QLabel(
-            "Double-click a file in Project Tree to inspect it. Open CST projects for editing via CST → Open Project."
+            _vi("Double-click a file in Project Tree to inspect it. Open CST projects for editing via CST → Open Project.")
         )
         helptext.setWordWrap(True)
         v.addWidget(helptext)
@@ -179,15 +195,15 @@ class Dashboard(MainWindow):
         return page
 
     def create_docks(self):
-        menu = self.menuBar().addMenu("View")
+        menu = self.menuBar().addMenu(_vi("View"))
         self.docks = []
 
         def dock(name, widget, area):
-            d = QDockWidget(name, self)
+            d = QDockWidget(_vi(name), self)
             d.setObjectName(name)
             d.setWidget(widget)
             self.addDockWidget(area, d)
-            menu.addAction(d.toggleViewAction())
+            menu.addAction(_vi(d.toggleViewAction()))
             self.docks.append(d)
 
         self.model = QFileSystemModel(self)
@@ -222,19 +238,19 @@ class Dashboard(MainWindow):
         self.console_out.textChanged.connect(self.scroll_log)
         dock("Console", self.console_out, Qt.BottomDockWidgetArea)
         self.resizeDocks(self.docks[:2], [215, 215], Qt.Horizontal)
-        menu.addAction("Reset layout", lambda: self.restoreState(self.default_state))
+        menu.addAction(_vi("Reset layout"), lambda: self.restoreState(self.default_state))
 
     def scroll_log(self):
         sb = self.console_out.verticalScrollBar()
         sb.setValue(sb.maximum())
 
     def note(self, text):
-        self.console_out.appendPlainText(datetime.now().strftime("%H:%M:%S  ") + text)
-        self.statusBar().showMessage(text, 4500)
+        self.console_out.appendPlainText(_vi(datetime.now().strftime("%H:%M:%S  ") + text))
+        self.statusBar().showMessage(_vi(text), 4500)
 
     def ribbon(self):
         handlers = self.commands()
-        bar = QToolBar("Ribbon", self)
+        bar = QToolBar(_vi("Ribbon"), self)
         bar.setObjectName("Ribbon")
         bar.setMovable(False)
         self.addToolBar(bar)
@@ -250,10 +266,10 @@ class Dashboard(MainWindow):
             row = QHBoxLayout(box)
             row.setContentsMargins(6, 4, 4, 4)
             for label, slot in commands:
-                btn = QPushButton(label.replace("&", "&&"))
+                btn = QPushButton(_vi(label.replace("&", "&&")))
                 if title == "Design" and label == "Antenna Library":
                     btn.setToolTip(
-                        "Browse antenna templates and open a designer (Ctrl+L)"
+                        _vi("Browse antenna templates and open a designer (Ctrl+L)")
                     )
                     btn.setStyleSheet(
                         "QPushButton {background:#155e80;color:white;border:1px solid #114e6b;border-radius:4px;padding:6px 14px;font-weight:bold;} QPushButton:hover {background:#20769c;} QPushButton:pressed {background:#103f57;}"
@@ -267,7 +283,7 @@ class Dashboard(MainWindow):
                     btn.clicked.connect(slot)
                 row.addWidget(btn)
             row.addStretch()
-            self.groups.addTab(box, title)
+            self.groups.addTab(box, _vi(title))
 
         group(
             "Home",
@@ -287,6 +303,9 @@ class Dashboard(MainWindow):
                 ("New Project", "btn_new"),
                 ("Open Project", "btn_open"),
                 ("Save Project", "btn_save"),
+                ("Cấu hình GPU…", self.compute_settings),
+                ("Tài nguyên / Hàng đợi…", self.resource_monitor),
+                ("Chạy GPU dự án…", self.gpu_existing),
             ],
         )
         group(
@@ -340,10 +359,10 @@ class Dashboard(MainWindow):
             ("Close tab", "Ctrl+W", self.close_current),
             ("Report", "Ctrl+R", lambda: self.open_tab("report")),
         ]:
-            action = QAction(label, self)
+            action = QAction(_vi(label), self)
             action.setShortcut(QKeySequence(shortcut))
             action.triggered.connect(fn)
-            self.addAction(action)
+            self.addAction(_vi(action))
 
     def invoke(self, command):
         try:
@@ -353,9 +372,11 @@ class Dashboard(MainWindow):
 
     def sync(self):
         self.update_controls()
+        from gui.compute import last_text
+        self.compute_state.setText(last_text())
         current = getattr(self.controller, "project_path", None)
         self.active.setText(
-            "CST project   /   " + str(current or "No saved project selected")
+            _vi("CST project   /   " + str(current or "No saved project selected"))
         )
         page = self.tabs.currentWidget()
         if page not in (self.home, None):
@@ -393,9 +414,9 @@ class Dashboard(MainWindow):
             if len(files) > 1:
                 title += f" +{len(files) - 1}"
         i = self.tabs.indexOf(page)
-        if self.tabs.tabText(i) != title:
-            self.tabs.setTabText(i, title)
-        self.tabs.setTabToolTip(i, chr(10).join(map(str, files)) or title)
+        if self.tabs.tabText(i) != _vi(title):
+            self.tabs.setTabText(i, _vi(title))
+        self.tabs.setTabToolTip(i, _vi(chr(10).join(map(str, files)) or title))
 
     def report_current(self):
         page = self.tabs.currentWidget()
@@ -422,12 +443,12 @@ class Dashboard(MainWindow):
 
     def browse(self):
         folder = QFileDialog.getExistingDirectory(
-            self, "Project Tree", str(self.tree_root)
+            self, _vi("Project Tree"), str(self.tree_root)
         )
         if folder:
             self.tree_root = Path(folder)
             self.tree.setRootIndex(self.model.setRootPath(folder))
-            self.tree.setToolTip(folder)
+            self.tree.setToolTip(_vi(folder))
             self.note("Browsing " + folder)
 
     def folder(self):
@@ -444,6 +465,80 @@ class Dashboard(MainWindow):
             self.update_controls()
             self.sync()
 
+    def divider_designer(self):
+        from gui.divider import Designer
+        dialog=Designer(self)
+        dialog.exec()
+        dialog.deleteLater()
+        self.sync()
+
+    def corporate_feed(self):
+        from gui.feed import Designer
+        dialog=Designer(self)
+        dialog.exec()
+        dialog.deleteLater()
+        self.sync()
+
+    def station_array(self):
+        from gui.array_pro import ArrayPro
+        from antennas.arrays.station import KEY
+        dialog=ArrayPro(self,KEY)
+        dialog.exec()
+        dialog.deleteLater()
+        self.sync()
+
+    def dual_designer(self):
+        from gui.dual import Designer
+        dialog=Designer(self)
+        dialog.exec()
+        dialog.deleteLater()
+        self.sync()
+
+    def mimo_analyzer(self):
+        from gui.mimo_analysis import Analyzer
+        dialog=Analyzer(self)
+        dialog.exec()
+        dialog.deleteLater()
+
+    def mimo_designer(self):
+        from gui.mimo import MimoDialog
+        dialog = MimoDialog(self)
+        try:
+            dialog.exec()
+        finally:
+            dialog.deleteLater()
+            self.sync()
+
+    def resource_monitor(self):
+        from gui.resources import ResourceDialog
+        try:
+            dialog = ResourceDialog(self)
+        except Exception as exc:
+            QMessageBox.warning(self, "Tài nguyên / Hàng đợi", str(exc))
+            return
+        try:
+            dialog.exec()
+        finally:
+            dialog.shutdown()
+            dialog.deleteLater()
+            self.sync()
+
+    def compute_settings(self):
+        from gui.compute import ComputeDialog
+        dialog = ComputeDialog(self)
+        dialog.exec()
+        dialog.deleteLater()
+        self.sync()
+
+    def gpu_existing(self):
+        from gui.compute import ExistingGPUDialog
+        if not self.require_project():
+            return
+        dialog = ExistingGPUDialog(self)
+        dialog.exec()
+        dialog.deleteLater()
+        self.sync()
+
     def simulate(self):
         dialog = Setup(self)
         try:
@@ -456,9 +551,9 @@ class Dashboard(MainWindow):
     def choose(self):
         path, _ = QFileDialog.getOpenFileName(
             self,
-            "Open data",
+            _vi("Open data"),
             str(self.tree_root),
-            "UAD (*.csv *.cst *.json *.ffs *.pdf)",
+            _vi("UAD (*.csv *.cst *.json *.ffs *.pdf)"),
         )
         if path:
             self.open_file(Path(path))
@@ -481,7 +576,7 @@ class Dashboard(MainWindow):
         page = self.tabs.currentWidget()
         if getattr(page, "kind", None) != "pdf":
             self.statusBar().showMessage(
-                "Open a PDF first or use Paper Library → Import PDFs.", 6000
+                _vi("Open a PDF first or use Paper Library → Import PDFs."), 6000
             )
             return
         library = self.show_papers()
@@ -496,12 +591,12 @@ class Dashboard(MainWindow):
         from tempfile import mkdtemp
 
         files, _ = QFileDialog.getOpenFileNames(
-            self, "Chọn nhiều bài báo", str(self.root), "PDF (*.pdf *.PDF)"
+            self, _vi("Chọn nhiều bài báo"), str(self.root), _vi("PDF (*.pdf *.PDF)")
         )
         if not files:
             return
         parent = QFileDialog.getExistingDirectory(
-            self, "Lưu kết quả vào thư mục con mới"
+            self, _vi("Lưu kết quả vào thư mục con mới")
         )
         if not parent:
             return
@@ -512,7 +607,7 @@ class Dashboard(MainWindow):
             dialog.exec()
             dialog.deleteLater()
         except OSError as exc:
-            QMessageBox.warning(self, "Batch PDF", str(exc))
+            QMessageBox.warning(self, _vi("Batch PDF"), _vi(str(exc)))
 
     def extract_pdf(self):
         page = self.tabs.currentWidget()
@@ -522,7 +617,7 @@ class Dashboard(MainWindow):
         if kind in ("pdf", "extract"):
             return self.open_tab("extract", page.path)
         file, _ = QFileDialog.getOpenFileName(
-            self, "Extract PDF", str(self.root), "PDF (*.pdf *.PDF)"
+            self, _vi("Extract PDF"), str(self.root), _vi("PDF (*.pdf *.PDF)")
         )
         if file:
             return self.open_tab("extract", Path(file))
@@ -545,7 +640,7 @@ class Dashboard(MainWindow):
         from research.reconstruction_view import reopen
 
         name, _ = QFileDialog.getOpenFileName(
-            self, "Open reconstructed model", str(self.root), "Design JSON (*.json)"
+            self, _vi("Open reconstructed model"), str(self.root), _vi("Design JSON (*.json)")
         )
         if name:
             reopen(self, Path(name))
@@ -553,9 +648,9 @@ class Dashboard(MainWindow):
     def choose_pdf(self):
         name, _ = QFileDialog.getOpenFileName(
             self,
-            "Open research paper",
+            _vi("Open research paper"),
             str(self.tree_root),
-            "PDF documents (*.pdf *.PDF)",
+            _vi("PDF documents (*.pdf *.PDF)"),
         )
         if name:
             return self.open_file(Path(name))
@@ -588,23 +683,23 @@ class Dashboard(MainWindow):
                 )
         except Exception as exc:
             text.append(str(exc))
-        self.props.setPlainText("\n".join(text))
+        self.props.setPlainText(_vi("\n".join(text)))
 
     def inspect(self, *_):
         page = self.tabs.currentWidget()
         if page is None:
             return
         if page is self.home:
-            text = "WORKSPACE\n\n" + str(self.root) + "\n\n" + self.active.text()
+            text = "KHÔNG GIAN LÀM VIỆC\n\n" + str(self.root) + "\n\n" + self.active.text()
         else:
             w = page.widget()
 
             if page.kind == "json":
                 self.file_info(page.path)
                 return
-            text = NAMES[page.kind] + "\n"
+            text = _vi(NAMES[page.kind]) + "\n"
             if any(p.name.startswith("demo_") for p in self.sources(page)):
-                text += "DEMO • Synthetic data\n"
+                text += "Ví dụ • Dữ liệu giả lập\n"
             for field in ("source", "summary", "status", "note"):
                 label = getattr(w, field, None)
                 if isinstance(label, QLabel):
@@ -655,7 +750,7 @@ class Dashboard(MainWindow):
         self.busy = True
         self.progress.setRange(0, 0)
         self.progress.show()
-        self.statusBar().showMessage("Opening " + NAMES[kind])
+        self.statusBar().showMessage(_vi("Opening " + NAMES[kind]))
         QApplication.processEvents(QEventLoop.ExcludeUserInputEvents)
         try:
             project = getattr(self.controller, "project_path", None)
@@ -711,7 +806,7 @@ class Dashboard(MainWindow):
             title = path.name if path and kind != "report" else NAMES[kind]
             if kind == "gain":
                 title = "Gain • " + title if path else title
-            index = self.tabs.addTab(page, title)
+            index = self.tabs.addTab(page, _vi(title))
             self.tabs.setCurrentIndex(index)
             self.rename_page(page)
             if kind == "pdf":
@@ -721,7 +816,7 @@ class Dashboard(MainWindow):
             return widget
         except Exception as exc:
             self.note(str(exc))
-            QMessageBox.warning(self, "Open data", str(exc))
+            QMessageBox.warning(self, _vi("Open data"), _vi(str(exc)))
         finally:
             self.busy = False
             self.progress.hide()

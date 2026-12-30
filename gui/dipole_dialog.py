@@ -1,3 +1,5 @@
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 from gui.shared_settings import defaults_for, remember
 from materials.metals import METALS
 from pathlib import Path
@@ -30,7 +32,7 @@ class DipoleDialog(ConductorDialog):
         super().__init__(window)
         self.host = window
         self.folder = Path(window.project_dir) / "antenna_designs"
-        self.setWindowTitle(f"UAD {VERSION}   /   Dipole Designer")
+        self.setWindowTitle(_vi(f"UAD {VERSION}   /   Dipole Designer"))
         self.resize(1140, 750)
         self.timer = QTimer(self)
         self.timer.setSingleShot(True)
@@ -40,26 +42,26 @@ class DipoleDialog(ConductorDialog):
         left.setMaximumWidth(390)
         side = QVBoxLayout(left)
         root.addWidget(left)
-        side.addWidget(QLabel("<h2>Centre-fed dipole</h2>"))
+        side.addWidget(QLabel(_vi("<h2>Centre-fed dipole</h2>")))
         form = QFormLayout()
         side.addLayout(form)
         self.name = QLineEdit()
-        self.name.setPlaceholderText("Optional design name")
-        form.addRow("Name", self.name)
-        self.template = QComboBox()
+        self.name.setPlaceholderText(_vi("Optional design name"))
+        form.addRow(_vi("Name"), self.name)
+        self.template = _VN_QComboBox()
         for key, (title, _, _) in TEMPLATES.items():
             self.template.addItem(title, key)
-        form.addRow("Template", self.template)
+        form.addRow(_vi("Template"), self.template)
         self.boxes = {}
         for key, label, values in [
             ("geometry_mode", "Mode", ["automatic", "manual"]),
             ("axis", "Axis", list("XYZ")),
             ("material", "Conductor", list(METALS)),
         ]:
-            box = QComboBox()
+            box = _VN_QComboBox()
             box.addItems(values)
             self.boxes[key] = box
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
             box.currentTextChanged.connect(self.schedule)
         labels = [
             "Frequency (GHz)",
@@ -76,13 +78,13 @@ class DipoleDialog(ConductorDialog):
             box.setKeyboardTracking(False)
             box.valueChanged.connect(self.schedule)
             self.boxes[key] = box
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
         self.summary = QLabel()
         self.summary.setWordWrap(True)
         self.summary.setTextFormat(Qt.PlainText)
         side.addWidget(self.summary)
         note = QLabel(
-            "Automatic: L = k × λ₀ / 2 including gap. Manual: L = 2 × arm + gap. Verify resonance in CST.\n\nGenerate creates geometry only. Use Simulation Setup with the saved JSON to create a new project with port 1."
+            _vi("Automatic: L = k × λ₀ / 2 including gap. Manual: L = 2 × arm + gap. Verify resonance in CST.\n\nGenerate creates geometry only. Use Simulation Setup with the saved JSON to create a new project with port 1.")
         )
         note.setWordWrap(True)
         side.addWidget(note)
@@ -94,7 +96,7 @@ class DipoleDialog(ConductorDialog):
             ("Generate Geometry in CST", self.submit, "generate_btn"),
             ("Close", self.reject, "close_btn"),
         ]:
-            button = QPushButton(label)
+            button = QPushButton(_vi(label))
             button.setAutoDefault(False)
             button.clicked.connect(fn)
             setattr(self, key, button)
@@ -103,7 +105,7 @@ class DipoleDialog(ConductorDialog):
         root.addWidget(self.preview, 1)
         self.code = QPlainTextEdit()
         self.code.setReadOnly(True)
-        self.preview.tabs.addTab(self.code, "VBA")
+        self.preview.tabs.addTab(self.code, _vi("VBA"))
         self.template.currentIndexChanged.connect(self.reset)
         self.load(kind, defaults_for(self.host.project_dir,defaults(kind)), "")
 
@@ -148,13 +150,13 @@ class DipoleDialog(ConductorDialog):
             self.preview.set_geometry(d)
             self.code.setPlainText(code)
             self.summary.setText(
-                f"λ₀ = {d['wavelength_mm']:.4f} mm\nArm = {d['arm_length_mm']:.6f} mm\nTip to tip = {d['total_length_mm']:.6f} mm"
+                _vi(f"λ₀ = {d['wavelength_mm']:.4f} mm\nArm = {d['arm_length_mm']:.6f} mm\nTip to tip = {d['total_length_mm']:.6f} mm")
             )
             self.save_btn.setEnabled(True)
             self.generate_btn.setEnabled(self.host.has_project())
             return record
         except Exception as exc:
-            self.summary.setText(str(exc))
+            self.summary.setText(_vi(str(exc)))
             self.preview.clear_preview("Check input parameters")
             self.code.clear()
             self.generate_btn.setEnabled(False)

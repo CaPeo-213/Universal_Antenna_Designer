@@ -1,4 +1,5 @@
 """Review document-level predictions without changing the user's library record."""
+from core.vi import vi as _vi, labels as _labels
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
@@ -17,7 +18,7 @@ from PySide6.QtWidgets import (
 
 def grid(headers):
     table = QTableWidget(0, len(headers))
-    table.setHorizontalHeaderLabels(headers)
+    table.setHorizontalHeaderLabels(_labels(headers))
     table.verticalHeader().hide()
     table.setSelectionMode(QAbstractItemView.SingleSelection)
     table.setSelectionBehavior(QAbstractItemView.SelectRows)
@@ -60,11 +61,11 @@ class RecognitionView(QWidget):
         bar = QHBoxLayout()
         layout.addLayout(bar)
         note = QLabel(
-            "Scores are rule weights, not percentages. Export all… saves antenna_type.json."
+            _vi("Scores are rule weights, not percentages. Export all… saves antenna_type.json.")
         )
         note.setWordWrap(True)
         bar.addWidget(note, 1)
-        self.open_button = QPushButton("Open PDF page")
+        self.open_button = QPushButton(_vi("Open PDF page"))
         self.open_button.setEnabled(False)
         bar.addWidget(self.open_button)
         self.types.currentCellChanged.connect(self.select_family)
@@ -83,11 +84,11 @@ class RecognitionView(QWidget):
             "No text": "No extractable text. Use a PDF with a searchable text layer.",
             "Weak evidence": "Insufficient evidence for a primary family. Check the source PDF.",
         }
-        self.summary.setText((result.get("focus") or message[result["status"]]))
+        self.summary.setText((_vi(result.get("focus") or message[result["status"]])))
         populate(
             self.types,
             [
-                (c["family"], c["score"], len(c["evidence"]), ", ".join(c["tags"]))
+                (_vi(c["family"]), c["score"], len(c["evidence"]), ", ".join(c["tags"]))
                 for c in self.ranked
             ],
         )
@@ -96,7 +97,7 @@ class RecognitionView(QWidget):
         self.hits = self.ranked[row]["evidence"] if 0 <= row < len(self.ranked) else []
         populate(
             self.sources,
-            [(h["page"] or "—", h["source"], h["text"]) for h in self.hits],
+            [(h["page"] or "—", _vi(h["source"]), h["text"]) for h in self.hits],
         )
 
     def select_hit(self, row, *_):

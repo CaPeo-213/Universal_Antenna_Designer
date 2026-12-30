@@ -10,7 +10,7 @@ python main.py
 
 ## So sánh mô hình có sẵn
 
-Mở Research → Open reconstruction, lần lượt chọn hai file trong assets/demo/PPEECS_24041_OF.
+Mở Nghiên cứu → Mở mô hình dựng lại, lần lượt chọn hai file trong assets/demo/PPEECS_24041_OF.
 
 - Model_1d/design.json là mô hình v0.8.1 với 1.007 khối mặt trước và 483 khối mặt sau.
 - Model_1d_clean/design.json đã xử lý 2 px, còn 776 khối mặt trước và 397 khối mặt sau. Xem cả Bottom • DGS. Trong mỗi thư mục có geometry.bas và OBJ. Kết quả là hình học gần đúng. Chưa chạy CST thật.
@@ -19,7 +19,7 @@ Khi mở JSON, chế độ Biên gốc giữ nguyên hình học lưu trong JSON
 
 ## Xử lý PDF mới
 
-1. Research → Extract PDF → chọn tài liệu gốc. Xem Math OCR để đối chiếu nhãn và đơn vị. Antenna Variants hiển thị mẫu đã tách, hoặc các hình ứng viên khi chưa tách được mẫu. Auto Mapping hiển thị các liên kết có đủ bằng chứng. Bảng kích thước được xử lý riêng.
+1. Nghiên cứu → Extract PDF → chọn tài liệu gốc. Xem Math OCR để đối chiếu nhãn và đơn vị. Antenna Variants hiển thị mẫu đã tách, hoặc các hình ứng viên khi chưa tách được mẫu. Auto Mapping hiển thị các liên kết có đủ bằng chứng. Bảng kích thước được xử lý riêng.
 2. UAD đọc trực tiếp nhãn văn bản trong vùng bản vẽ PDF và tìm chữ số trên ảnh dựa vào độ tương phản cục bộ, khác biệt kênh màu, nền sáng hoặc nền tối. Với ảnh, bộ đọc nội bộ tập trung vào cụm số kèm mm nằm ngang hoặc dọc. Mẫu chữ số được mở rộng bằng phông sans, serif, mono, đậm và nghiêng. Tesseract với eng vẫn hữu ích cho các ảnh khác, công thức và bảng ảnh. Các số không có đơn vị cần đối chiếu. Không suy đoán một đơn vị cho toàn bài khi chưa rõ.
 3. Thử assets/demo/contrast_082.pdf. Đây là bộ kiểm thử tổng hợp 5 trang với chữ đen, trắng, xanh lục, tím và vàng, mỗi trang có 38,2 mm theo X và 12,5 mm theo Y. Kết quả trên bộ mẫu không đại diện cho mọi bài báo. Chữ quá sát đường đo hoặc bị nén, xoay xiên, ảnh chụp phối cảnh và ký hiệu đặc biệt vẫn có thể bị bỏ sót.
 4. Chọn hình trong Dimension Mapping, kiểm tra tỷ lệ, mở cửa sổ tái tạo và chọn Đường biên. Biên gốc không chỉnh. Mức 1 px là mặc định khi tạo từ PDF. Chỉ thử 2 px khi vẫn còn răng cưa trên đoạn thẳng. Nhấn Update preview sau khi đổi. Kiểm tra cả hai mặt, đặc biệt là khe hẹp và đường cấp. Export model hoặc Generate in CST sử dụng hình vừa cập nhật.

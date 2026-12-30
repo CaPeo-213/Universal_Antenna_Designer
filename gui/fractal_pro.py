@@ -1,4 +1,6 @@
 """Standalone fractal designer. Preview, export and CST use the same validated snapshot."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from pathlib import Path
 from PySide6.QtCore import Qt
@@ -34,7 +36,7 @@ class FractalPro(QDialog):
     def __init__(self, host):
         super().__init__(host)
         self.host = host
-        self.setWindowTitle("UAD 1.5.0   •   Fractal Antenna Designer Pro")
+        self.setWindowTitle(_vi("UAD 1.8.5   •   Fractal Antenna Designer Pro"))
         self.resize(1170, 740)
         self.snapshot = None
         self.loading = True
@@ -56,9 +58,9 @@ class FractalPro(QDialog):
         form.setFieldGrowthPolicy(QFormLayout.AllNonFixedFieldsGrow)
 
         def title(text):
-            h = QLabel(text)
+            h = QLabel(_vi(text))
             h.setObjectName("title")
-            form.addRow(h)
+            form.addRow(_vi(h))
 
         self.values = {}
 
@@ -70,23 +72,23 @@ class FractalPro(QDialog):
             w.setValue(pro.DEFAULTS.get(key, 0))
             w.valueChanged.connect(self.dirty)
             self.values[key] = w
-            form.addRow(label, w)
+            form.addRow(_vi(label), w)
 
         def button(text, fn):
-            b = QPushButton(text)
+            b = QPushButton(_vi(text))
             b.setAutoDefault(False)
             b.clicked.connect(lambda checked=False: fn())
             return b
 
         title("01    Cấu trúc fractal")
-        self.kind = QComboBox()
+        self.kind = _VN_QComboBox()
         self.kind.addItems(list(pro.LIMITS))
-        form.addRow("Họ", self.kind)
+        form.addRow(_vi("Họ"), self.kind)
         self.order = QSpinBox()
         self.order.setRange(1, 5)
         self.order.setValue(2)
         self.order.valueChanged.connect(self.dirty)
-        form.addRow("Cấp lặp", self.order)
+        form.addRow(_vi("Cấp lặp"), self.order)
         field("ratio", "Hệ số thu nhỏ", 0.7, 1, 0.05)
         field("span", "Kích thước (mm)", 1, 500, 1)
         field("width", "Rộng nét (mm)", 0.01, 10, 0.01)
@@ -107,18 +109,18 @@ class FractalPro(QDialog):
             b.toggled.connect(self.dirty)
             cells.addWidget(b, i // 3, i % 3)
             self.cells.append(b)
-        self.mask_label = QLabel("Xanh = khoét")
-        form.addRow(self.mask_label, self.mask)
+        self.mask_label = QLabel(_vi("Xanh = khoét"))
+        form.addRow(_vi(self.mask_label), self.mask)
         self.hint = QLabel()
         self.hint.setWordWrap(True)
-        form.addRow(self.hint)
+        form.addRow(_vi(self.hint))
         title("02    Vật liệu và tần số")
-        self.material = QComboBox()
+        self.material = _VN_QComboBox()
         for m in MaterialDatabase().list_materials("dielectric"):
             if 1 <= m["epsilon_r"] <= 25:
                 self.material.addItem(m["name"], m)
         self.material.setCurrentText("FR4")
-        form.addRow("Điện môi", self.material)
+        form.addRow(_vi("Điện môi"), self.material)
         field("epsilon_r", "εr", 1, 25, 0.05)
         field("tan_delta", "tan δ", 0, 1, 0.001, 7)
         field("substrate_height_mm", "h (mm)", 0.01, 10, 0.1)
@@ -126,9 +128,9 @@ class FractalPro(QDialog):
         field("frequency_ghz", "f₀ (GHz)", 0.1, 60, 0.05)
         title("03    Cổng rời giữa ground và TOP")
         field("ohms", "Trở kháng (Ω)", 1, 1000, 5)
-        self.auto = QCheckBox("Tự chọn điểm trên đồng")
+        self.auto = QCheckBox(_vi("Tự chọn điểm trên đồng"))
         self.auto.setChecked(True)
-        form.addRow(self.auto)
+        form.addRow(_vi(self.auto))
         field("x", "X (mm)", -500, 500, 0.1, 7)
         field("y", "Y (mm)", -500, 500, 0.1, 7)
         self.auto.toggled.connect(self.feed_mode)
@@ -146,8 +148,8 @@ class FractalPro(QDialog):
             (self.three, "3D   /   Cấu trúc"),
         ]:
             canvas.enable_pointer_zoom()
-            self.tabs.addTab(canvas, label)
-        self.tabs.addTab(self.code, "VBA   /   CST Setup")
+            self.tabs.addTab(canvas, _vi(label))
+        self.tabs.addTab(self.code, _vi("VBA   /   CST Setup"))
         self.two.mpl_connect("button_press_event", self.pick)
         self.summary = QLabel()
         self.summary.setStyleSheet("background:#143c5d;color:white;padding:7px")
@@ -197,14 +199,14 @@ class FractalPro(QDialog):
         self.mask.setVisible(k == "Custom")
         self.mask_label.setVisible(k == "Custom")
         self.hint.setText(
-            {
+            _vi({
                 "Koch": "Hệ số điều chỉnh độ cao của các đỉnh trên biên.",
                 "Minkowski": "Hệ số điều chỉnh độ sâu của từng bậc gấp.",
                 "Cantor": "Các khe nhỏ lặp lại ở hai dải bên.",
                 "Vicsek": "Khoét bốn góc, lặp trên năm ô chữ thập.",
                 "Custom": "Bấm ô để đổi trạng thái. Lặp trên các ô màu đồng.",
                 "Sierpinski": "Các khe tam giác có cầu đồng ở đỉnh.",
-            }.get(k, "Hệ số thu nhỏ lưới con. Cấp 1 chưa có lưới con.")
+            }.get(k, "Hệ số thu nhỏ lưới con. Cấp 1 chưa có lưới con."))
         )
         if not self.loading:
             self.auto.setChecked(True)
@@ -218,8 +220,8 @@ class FractalPro(QDialog):
         self.save.setEnabled(False)
         self.send.setEnabled(False)
         self.code.clear()
-        self.summary.setText("Chưa cập nhật • Hình trước chỉ để tham khảo")
-        self.status.setText("Nhấn Dựng lại để áp dụng thông số.")
+        self.summary.setText(_vi("Chưa cập nhật • Hình trước chỉ để tham khảo"))
+        self.status.setText(_vi("Nhấn Dựng lại để áp dụng thông số."))
 
     def settings(self):
         d = {k: w.value() for k, w in self.values.items() if k not in ("x", "y")}
@@ -259,7 +261,7 @@ class FractalPro(QDialog):
             ax = self.two.figure.axes[0]
             ax.plot(x, y, "o", ms=8, mec="white", mfc="#db2839", zorder=8)
             ax.annotate(
-                "P1",
+                _vi("P1"),
                 (x, y),
                 xytext=(7, 7),
                 textcoords="offset points",
@@ -274,10 +276,10 @@ class FractalPro(QDialog):
             self.three.draw_idle()
             self.code.setPlainText(code)
             self.summary.setText(
-                f'{p["fractal_recipe"]["kind"]}   •   Cấp {self.order.value()}   |   {p["slot_count"]} khe   |   P1 ({x:.5f}, {y:.5f}) mm   |   {p["fractal_recipe"]["ohms"]:g} Ω'
+                _vi(f'{p["fractal_recipe"]["kind"]}   •   Cấp {self.order.value()}   |   {p["slot_count"]} khe   |   P1 ({x:.5f}, {y:.5f}) mm   |   {p["fractal_recipe"]["ohms"]:g} Ω')
             )
             self.status.setText(
-                "Nhấp trên đồng ở 2D để đổi P1. Tần số đặt dải quét ±20%, không tự chỉnh kích thước cộng hưởng."
+                _vi("Nhấp trên đồng ở 2D để đổi P1. Tần số đặt dải quét ±20%, không tự chỉnh kích thước cộng hưởng.")
             )
             self.snapshot = p
             self.array_button.setEnabled(True)
@@ -285,7 +287,7 @@ class FractalPro(QDialog):
             self.send.setEnabled(self.host is not None)
             return True
         except Exception as exc:
-            self.status.setText(str(exc))
+            self.status.setText(_vi(str(exc)))
             return False
 
     def restore(self, s):
@@ -313,15 +315,15 @@ class FractalPro(QDialog):
     def open_file(self):
         name, _ = QFileDialog.getOpenFileName(
             self,
-            "Mở công thức gốc • fractal.json hoặc design.json",
+            _vi("Mở công thức gốc • fractal.json hoặc design.json"),
             "",
-            "JSON (*.json)",
+            _vi("JSON (*.json)"),
         )
         if name:
             try:
                 self.restore(pro.load_recipe(name))
             except Exception as exc:
-                QMessageBox.warning(self, "Fractal Pro", str(exc))
+                QMessageBox.warning(self, _vi("Fractal Pro"), _vi(str(exc)))
 
     def open_array(self):
         if self.snapshot is None:
@@ -339,7 +341,7 @@ class FractalPro(QDialog):
     def export(self):
         if self.snapshot is None:
             return
-        folder = QFileDialog.getExistingDirectory(self, "Chọn nơi tạo thư mục mới")
+        folder = QFileDialog.getExistingDirectory(self, _vi("Chọn nơi tạo thư mục mới"))
         if not folder:
             return
         base = Path(folder) / f"{self.kind.currentText()}_L{self.order.value()}"
@@ -350,18 +352,18 @@ class FractalPro(QDialog):
             dest = base.with_name(base.name + f"_{i}")
         try:
             pro.export(self.snapshot, dest)
-            self.status.setText(f"Đã xuất {dest}")
+            self.status.setText(_vi(f"Đã xuất {dest}"))
         except Exception as exc:
-            QMessageBox.warning(self, "Export", str(exc))
+            QMessageBox.warning(self, _vi("Export"), _vi(str(exc)))
 
     def generate(self):
         if self.snapshot is None or self.host is None:
             return
         file, _ = QFileDialog.getSaveFileName(
             self,
-            "Tạo project mới",
+            _vi("Tạo project mới"),
             str(Path(self.host.project_dir) / f"{self.kind.currentText()}.cst"),
-            "CST (*.cst)",
+            _vi("CST (*.cst)"),
         )
         if not file:
             return
@@ -371,8 +373,8 @@ class FractalPro(QDialog):
             if (
                 QMessageBox.question(
                     self,
-                    "Fractal Pro",
-                    f"Tạo {target} với vật liệu, cấu trúc, cổng P1, biên mở và dải tần? Solver chưa chạy.",
+                    _vi("Fractal Pro"),
+                    _vi(f"Tạo {target} với vật liệu, cấu trúc, cổng P1, biên mở và dải tần? Solver chưa chạy."),
                     QMessageBox.Yes | QMessageBox.No,
                     QMessageBox.No,
                 )
@@ -393,6 +395,6 @@ class FractalPro(QDialog):
                 self.unsetCursor()
                 self.setEnabled(True)
                 self.host.sync()
-            self.status.setText(result["warning"] or str(result["project"]))
+            self.status.setText(_vi(result["warning"] or str(result["project"])))
         except Exception as exc:
-            QMessageBox.warning(self, "CST", str(exc))
+            QMessageBox.warning(self, _vi("CST"), _vi(str(exc)))

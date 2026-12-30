@@ -1,4 +1,5 @@
 """Build one snapshot for all three writers. No solver calls."""
+from core.vi import vi as _vi
 
 import hashlib
 import json
@@ -55,7 +56,7 @@ def design_rows(obj):
         ("axis", "Trục anten"),
         ("substrate", "Vật liệu nền"),
         ("conductor", "Kim loại"),
-        ("feed_clearance_mm", "Khe hai bên feed (mỗi bên)"),
+        ("feed_clearance_mm", "Khe hai bên đường cấp (mỗi bên)"),
         ("slot_width_mm", "Rộng rãnh chính"),
         ("slot_depth_mm", "Sâu rãnh chính"),
         ("child_width_mm", "Rộng rãnh con"),
@@ -81,7 +82,7 @@ def design_rows(obj):
         ("pitch_mm", "Bước thanh dẫn hướng"),
         ("array_span_mm", "Khoảng cách hai tâm ngoài cùng"),
         ("rod_length_mm", "Chiều dài thanh"),
-        ("tip_height_mm", "Độ cao đỉnh so với ground"),
+        ("tip_height_mm", "Độ cao đỉnh so với mặt đất"),
         ("ground_shape", "Dạng mặt đất"),
         ("ground_thickness_mm", "Chiều dày mặt đất"),
         ("arm_length_mm", "Chiều dài mỗi nhánh"),
@@ -94,14 +95,14 @@ def design_rows(obj):
         ("tan_delta", "tan δ"),
         ("substrate_height_mm", "Chiều dày đế"),
         ("copper_thickness_mm", "Chiều dày đồng"),
-        ("patch_length_mm", "Chiều dài patch"),
-        ("patch_width_mm", "Chiều rộng patch"),
-        ("patch_radius_mm", "Bán kính patch"),
-        ("ground_length_mm", "Chiều dài ground"),
-        ("ground_width_mm", "Chiều rộng ground"),
-        ("ground_radius_mm", "Bán kính ground"),
-        ("feed_width_mm", "Chiều rộng feed"),
-        ("feed_length_mm", "Chiều dài feed"),
+        ("patch_length_mm", "Chiều dài miếng bức xạ"),
+        ("patch_width_mm", "Chiều rộng miếng bức xạ"),
+        ("patch_radius_mm", "Bán kính miếng bức xạ"),
+        ("ground_length_mm", "Chiều dài mặt đất"),
+        ("ground_width_mm", "Chiều rộng mặt đất"),
+        ("ground_radius_mm", "Bán kính mặt đất"),
+        ("feed_width_mm", "Chiều rộng đường cấp"),
+        ("feed_length_mm", "Chiều dài đường cấp"),
     ]:
         if (
             fields.get("antenna_type") == "slot_patch_1" or "pattern_ratio" in fields
@@ -124,8 +125,8 @@ def design_rows(obj):
         ("low", "Đầu dải", "GHz"),
         ("high", "Cuối dải", "GHz"),
         ("impedance", "Trở kháng", "Ω"),
-        ("mesh", "Mesh", ""),
-        ("monitors_GHz", "Monitor", "GHz"),
+        ("mesh", "Lưới", ""),
+        ("monitors_GHz", "Tần số theo dõi", "GHz"),
     ]:
         if k in sim:
             rows.append((label, sim[k], u))
@@ -164,7 +165,7 @@ def snapshot(title="", author="", design=None, s11=None, ffs=(), unit="GHz"):
     if s11:
         if Path(s11).suffix.lower() == ".cst":
             pts, trace = read_project(s11, unit)
-            info.append(("Trace CST", trace, unit))
+            info.append(("Đường dữ liệu CST", trace, unit))
         else:
             pts = read_csv(s11)
         m = min(pts, key=lambda p: abs(p.s))
@@ -205,14 +206,14 @@ def snapshot(title="", author="", design=None, s11=None, ffs=(), unit="GHz"):
                 (name, p.GHz, i * 360 / len(a), x, y)
                 for i, (x, y) in enumerate(zip(db(a), db(b)))
             )
-    info.append(("Số bộ farfield", len(ff), ""))
+    info.append(("Số bộ trường xa", len(ff), ""))
     if ff:
         peak = max(ff, key=lambda r: r[4])
         info.extend(
             [
-                ("Realized gain lớn nhất", peak[4], "dBi"),
+                ("Độ lợi thực tế lớn nhất", peak[4], "dBi"),
                 ("Tần số tương ứng", peak[1], "GHz"),
-                ("Nguồn farfield", peak[0], ""),
+                ("Nguồn trường xa", peak[0], ""),
             ]
         )
     return (
@@ -245,11 +246,11 @@ def sweep(rows):
         ax = fig.add_subplot(2, 1, i)
         ax.plot(f, np.where(np.isfinite(y), y, np.nan), color=c, lw=2)
         ax.grid(alpha=0.25)
-        ax.set_ylabel(label)
+        ax.set_ylabel(_vi(label))
         if i == 1:
             ax.axhline(-10, color="#ac4b24", ls="--")
         else:
-            ax.set_xlabel("GHz")
+            ax.set_xlabel(_vi("GHz"))
     return png(fig)
 
 
@@ -263,7 +264,7 @@ def radiation(p):
         ax.plot(
             np.linspace(0, 2 * np.pi, len(y) + 1),
             np.r_[y, y[0]],
-            label=f"φ = {phi}°",
+            label=_vi(f"φ = {phi}°"),
             color=color,
         )
     ax.set_ylim(-30, 0)
@@ -294,11 +295,11 @@ def sections(data):
         None,
     )
     if geo:
-        yield "Thông số thiết kế", header, geo, "Kích thước lấy từ JSON đã lưu.", None
+        yield "Thông số thiết kế", header, [(k,_vi(v),u) for k,v,u in geo], "Kích thước lấy từ JSON đã lưu.", None
     if pts:
         yield (
             "Phối hợp trở kháng",
-            ("Dưới (GHz)", "Trên (GHz)", "BW (MHz)", "f min (GHz)", "Min (dB)"),
+            ("Dưới (GHz)", "Trên (GHz)", "BW (MHz)", "Tần số tại cực tiểu (GHz)", "Cực tiểu (dB)"),
             bw,
             (
                 "Đường đứt nét là ngưỡng −10 dB. Thiếu cạnh trong dải quét thì không tính độ rộng."
@@ -312,9 +313,9 @@ def sections(data):
         labels = [
             "Nguồn",
             "Tần số",
-            "Directivity đỉnh",
-            "Gain đỉnh",
-            "Realized gain đỉnh",
+            "Độ định hướng đỉnh",
+            "Độ lợi đỉnh",
+            "Độ lợi thực tế đỉnh",
             "Hiệu suất bức xạ",
             "Hiệu suất tổng",
             "θ tại đỉnh",

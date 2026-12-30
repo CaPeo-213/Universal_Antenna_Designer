@@ -1,3 +1,4 @@
+from core.vi import vi as _vi
 from datetime import datetime
 from PySide6.QtCore import QTimer
 from .acceleration import Batch
@@ -38,13 +39,13 @@ class SimulationDialog(QDialog):
         self.win = window
         self.run = Run(window.controller)
         self.design = None
-        self.setWindowTitle(f"UAD {VERSION} | Simulation Setup")
+        self.setWindowTitle(_vi(f"UAD {VERSION} | Simulation Setup"))
         self.resize(740, 680)
         layout = QVBoxLayout(self)
-        self.open_button = QPushButton("Open Design JSON…")
+        self.open_button = QPushButton(_vi("Open Design JSON…"))
         self.open_button.clicked.connect(self.choose)
         layout.addWidget(self.open_button)
-        self.description = QLabel("Save a design in Patch Antenna Designer first.")
+        self.description = QLabel(_vi("Save a design in Patch Antenna Designer first."))
         self.description.setWordWrap(True)
         layout.addWidget(self.description)
         form = QFormLayout()
@@ -56,7 +57,7 @@ class SimulationDialog(QDialog):
             box.setRange(minimum, maximum)
             box.setValue(default)
             box.setSingleStep(0.05)
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
             box.valueChanged.connect(self.preview)
             return box
 
@@ -80,6 +81,8 @@ class SimulationDialog(QDialog):
         layout.addWidget(self.mode)
         self.gpu.toggled.connect(self.display_acceleration)
         self.gpu_count.valueChanged.connect(self.display_acceleration)
+        self.controls.gpu_mode.currentIndexChanged.connect(self.display_acceleration)
+        self.running_api = False
         self.poller = QTimer(self)
         self.poller.timeout.connect(self.poll_batch)
         self.code = QPlainTextEdit()
@@ -88,15 +91,15 @@ class SimulationDialog(QDialog):
         self.status = QLabel()
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
-        self.prepare_button = QPushButton("Create NEW CST project and apply setup…")
+        self.prepare_button = QPushButton(_vi("Create NEW CST project and apply setup…"))
         self.prepare_button.clicked.connect(self.prepare)
         layout.addWidget(self.prepare_button)
         self.check = QCheckBox(
-            "I checked geometry, band, boundaries, port contacts and mesh in CST."
+            _vi("I checked geometry, band, boundaries, port contacts and mesh in CST.")
         )
         self.check.setEnabled(False)
         layout.addWidget(self.check)
-        self.start = QPushButton("Run Solver…")
+        self.start = QPushButton(_vi("Run Solver…"))
         self.start.setEnabled(False)
         self.start.clicked.connect(self.solve)
         self.check.toggled.connect(self.start.setEnabled)
@@ -110,9 +113,9 @@ class SimulationDialog(QDialog):
     def choose(self):
         path, _ = QFileDialog.getOpenFileName(
             self,
-            "Open UAD design",
+            _vi("Open UAD design"),
             str(self.win.project_dir / "antenna_designs"),
-            "Design (*.json)",
+            _vi("Design (*.json)"),
         )
         if not path:
             return
@@ -120,9 +123,9 @@ class SimulationDialog(QDialog):
             self.load_file(path)
         except Exception as exc:
             self.design = None
-            self.description.setText("No valid design loaded.")
+            self.description.setText(_vi("No valid design loaded."))
             self.preview()
-            QMessageBox.critical(self, "Design error", str(exc))
+            QMessageBox.critical(self, _vi("Design error"), _vi(str(exc)))
 
     def load_file(self, path):
         self.design = None
@@ -137,7 +140,7 @@ class SimulationDialog(QDialog):
         self.high.setValue(1.2 * f)
         self.offset.setEnabled(kind == "circular")
         self.description.setText(
-            f"{Path(path).name}  |  {kind}  |  {f:g} GHz  |  {d['material_name']}"
+            _vi(f"{Path(path).name}  |  {kind}  |  {f:g} GHz  |  {d['material_name']}")
         )
         if hasattr(self, "freqs"):
             from gui.shared_settings import restore_monitors
@@ -154,12 +157,12 @@ class SimulationDialog(QDialog):
             self.dim, self.geometry = model_history(d["antenna_type"], d["parameters"])
             self.design = d
             self.description.setText(
-                f"{self.source_name} | {d['antenna_type']} | {self.dim['frequency_ghz']:g} GHz | {d['material_name']}"
+                _vi(f"{self.source_name} | {d['antenna_type']} | {self.dim['frequency_ghz']:g} GHz | {d['material_name']}")
             )
         except Exception as exc:
             self.design = None
             self.preview()
-            self.status.setText(str(exc))
+            self.status.setText(_vi(str(exc)))
             return
         self.preview()
 
@@ -203,44 +206,44 @@ class SimulationDialog(QDialog):
                 else f"Ground → {target}  |  x={p.x:.6f}, y=0, z=0…{p.h:g} mm"
             )
             self.status.setText(
-                contact
+                _vi(contact
                 + (
                     ""
                     if self.win.is_connected()
                     else "\nOffline preview. Close, connect CST, then reopen setup."
-                )
+                ))
             )
             self.prepare_button.setEnabled(
                 self.win.is_connected() and self.run.state == "new"
             )
         except Exception as exc:
-            self.status.setText(str(exc))
+            self.status.setText(_vi(str(exc)))
 
     def prepare(self):
         policy = Settings(**self.controls.values())
         try:
             policy.validate()
         except ValueError as exc:
-            QMessageBox.warning(self, "Mesh", str(exc))
+            QMessageBox.warning(self, _vi("Mesh"), _vi(str(exc)))
             return
         default = "UAD_" + datetime.now().strftime("%Y%m%d_%H%M%S") + ".cst"
         path, _ = QFileDialog.getSaveFileName(
             self,
-            "New simulation project",
+            _vi("New simulation project"),
             str(self.win.project_dir / default),
-            "CST Project (*.cst)",
+            _vi("CST Project (*.cst)"),
         )
         if not path:
             return
         path = Path(path).with_suffix(".cst")
         if path.exists() or path.with_suffix(".setup.json").exists():
-            QMessageBox.warning(self, "File exists", "Choose another project name.")
+            QMessageBox.warning(self, _vi("File exists"), _vi("Choose another project name."))
             return
         if (
             QMessageBox.question(
                 self,
-                "Apply setup",
-                f"Save any work on the current project first. Switch to a new project?\n{path}",
+                _vi("Apply setup"),
+                _vi(f"Save any work on the current project first. Switch to a new project?\n{path}"),
                 QMessageBox.Yes | QMessageBox.No,
                 QMessageBox.No,
             )
@@ -269,7 +272,7 @@ class SimulationDialog(QDialog):
                 prepare_mesh(self.win.controller, folder, policy)
             self.check.setEnabled(True)
             self.status.setText(
-                f"History submitted. Review CST before solving.\n{path}"
+                _vi(f"History submitted. Review CST before solving.\n{path}")
             )
             self.win.log(self.status.text())
         except Exception as exc:
@@ -277,35 +280,34 @@ class SimulationDialog(QDialog):
         finally:
             current = getattr(self.win.controller, "project_path", None)
             if current:
-                self.win.active.setText(str(current))
+                self.win.active.setText(_vi(str(current)))
             self.win.update_controls()
 
     def report(self, step, exc):
         msg = f"{step}: {exc}\nCheck CST Messages and History List. Reopen Setup for a fresh attempt."
-        self.status.setText(msg)
+        self.status.setText(_vi(msg))
         self.win.log(msg)
-        QMessageBox.critical(self, "Simulation", msg)
+        QMessageBox.critical(self, _vi("Simulation"), _vi(msg))
 
     def display_acceleration(self, *_):
         enabled = self.gpu.isChecked()
-        self.mode.setText(
-            f"Batch • -withgpu={self.gpu_count.value()}"
-            if enabled
-            else "CST defaults • Python API"
-        )
-        self.start.setText("Run GPU Batch…" if enabled else "Run Solver…")
+        same = self.controls.gpu_mode.currentData() == "session"
+        self.mode.setText(f"GPU API cùng phiên • {self.gpu_count.value()} GPU yêu cầu (thử nghiệm)" if enabled and same
+                          else _vi(f"Batch • -withgpu={self.gpu_count.value()}" if enabled else "CST defaults • Python API"))
+        self.start.setText("Chạy GPU cùng phiên…" if enabled and same
+                           else _vi("Run GPU Batch…" if enabled else "Run Solver…"))
 
     def launch_batch(self):
         try:
             job = Batch(self.run, self.gpu_count.value())
         except Exception as exc:
-            QMessageBox.warning(self, "GPU preflight", str(exc))
+            QMessageBox.warning(self, _vi("GPU preflight"), _vi(str(exc)))
             return
         if (
             QMessageBox.question(
                 self,
-                "GPU batch • CST 2024",
-                f"Save and close this project, then launch CST Time Domain with {job.count} GPU(s)?\n{self.run.path}\n\nRequires supported hardware and license tokens. Keep this file closed until CST finishes. Closing this dialog does not cancel CST.",
+                _vi("GPU batch • CST 2024"),
+                _vi(f"Save and close this project, then launch CST Time Domain with {job.count} GPU(s)?\n{self.run.path}\n\nRequires supported hardware and license tokens. Keep this file closed until CST finishes. Keep this dialog open until the solver exits."),
                 QMessageBox.Yes | QMessageBox.No,
                 QMessageBox.No,
             )
@@ -326,7 +328,7 @@ class SimulationDialog(QDialog):
             self.report("GPU batch", exc)
         finally:
             if self.win.controller.project is None:
-                self.win.active.setText("Project released for GPU batch")
+                self.win.active.setText(_vi("Project released for GPU batch"))
             self.win.update_controls()
 
     def record_job(self, status, **data):
@@ -336,7 +338,7 @@ class SimulationDialog(QDialog):
             self.win.log(f"GPU log unavailable: {exc}")
 
     def batch_status(self, msg):
-        self.status.setText(msg)
+        self.status.setText(_vi(msg))
         self.win.log(msg)
 
     def poll_batch(self):
@@ -345,6 +347,7 @@ class SimulationDialog(QDialog):
             return
         self.poller.stop()
         self.run.state = "gpu process exited" if rc == 0 else "gpu error"
+        self.job.complete_telemetry(rc)
         self.record_job("process exited", exit_code=rc)
         self.batch_status(
             f"CST process exited ({rc}). Verify solver status, GPU use and S11 in CST before reopening the project."
@@ -355,14 +358,14 @@ class SimulationDialog(QDialog):
     def solve(self):
         if not self.check.isChecked():
             return
-        if self.gpu.isChecked():
+        if self.gpu.isChecked() and self.controls.gpu_mode.currentData() == "batch":
             self.launch_batch()
             return
         if (
             QMessageBox.question(
                 self,
-                "Run Solver",
-                f"Run the solver and save {self.run.path}?\nUAD may be busy until the API returns.",
+                _vi("Run Solver"),
+                _vi(f"Run the solver and save {self.run.path}?\nUAD may be busy until the API returns."),
                 QMessageBox.Yes | QMessageBox.No,
                 QMessageBox.No,
             )
@@ -372,12 +375,30 @@ class SimulationDialog(QDialog):
         self.start.setEnabled(False)
         self.check.setEnabled(False)
         self.accel.setEnabled(False)
-        self.status.setText("Calling CST solver…")
+        self.status.setText(_vi("Calling CST solver…"))
+        self.running_api = True
         QApplication.processEvents()
         try:
-            self.run.solve()
+            if self.gpu.isChecked():
+                self.run.solve(gpu_count=self.gpu_count.value())
+            else:
+                self.run.solve()
             msg = "Solver API returned. Check CST Messages, convergence and S1,1 in 1D Results."
-            self.status.setText(msg)
+            self.status.setText(_vi(msg))
             self.win.log(msg)
         except Exception as exc:
             self.report("Solver / save", exc)
+        finally:
+            self.running_api = False
+
+    def reject(self):
+        if self.poller.isActive() or self.running_api:
+            self.status.setText("Chờ CST kết thúc; không thể đóng khi GPU batch đang chạy.")
+            return
+        super().reject()
+
+    def closeEvent(self, event):
+        if self.poller.isActive() or self.running_api:
+            event.ignore()
+        else:
+            super().closeEvent(event)

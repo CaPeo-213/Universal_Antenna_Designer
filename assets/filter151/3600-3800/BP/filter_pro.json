@@ -1,0 +1,88 @@
+{
+  "format": "uad-rf-151",
+  "parameters": {
+    "kind": "BP",
+    "low": 3600,
+    "high": 3800,
+    "n": 3,
+    "z0": 50,
+    "family": "Butterworth",
+    "ripple": 0.5
+  },
+  "stages": [
+    [
+      "S",
+      39.788735772973716,
+      0.046536533067805794
+    ],
+    [
+      "P",
+      0.05817066633475723,
+      31.83098861837898
+    ],
+    [
+      "S",
+      39.788735772973716,
+      0.046536533067805794
+    ]
+  ],
+  "components": [
+    {
+      "kind": "L",
+      "model": "E24",
+      "value": 39.0,
+      "loss_mode": "Q",
+      "loss": 45,
+      "ref_mhz": 900.0,
+      "srf_mhz": 8000.0
+    },
+    {
+      "kind": "C",
+      "model": "E24",
+      "value": 0.047,
+      "loss_mode": "Q",
+      "loss": 300,
+      "ref_mhz": 900.0,
+      "srf_mhz": 10000.0
+    },
+    {
+      "kind": "L",
+      "model": "E24",
+      "value": 0.056,
+      "loss_mode": "Q",
+      "loss": 45,
+      "ref_mhz": 900.0,
+      "srf_mhz": 8000.0
+    },
+    {
+      "kind": "C",
+      "model": "E24",
+      "value": 33.0,
+      "loss_mode": "Q",
+      "loss": 300,
+      "ref_mhz": 900.0,
+      "srf_mhz": 10000.0
+    },
+    {
+      "kind": "L",
+      "model": "E24",
+      "value": 39.0,
+      "loss_mode": "Q",
+      "loss": 45,
+      "ref_mhz": 900.0,
+      "srf_mhz": 8000.0
+    },
+    {
+      "kind": "C",
+      "model": "E24",
+      "value": 0.047,
+      "loss_mode": "Q",
+      "loss": 300,
+      "ref_mhz": 900.0,
+      "srf_mhz": 10000.0
+    }
+  ],
+  "tolerance": 5,
+  "runs": 100,
+  "warnings": []
+}

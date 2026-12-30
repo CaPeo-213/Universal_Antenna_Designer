@@ -1,4 +1,6 @@
 """Page inspector for the offline extraction worker."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 import json
 import shutil
@@ -91,13 +93,13 @@ class Extraction(QWidget):
         self.stopped = False
         layout = QVBoxLayout(self)
         self.status = label()
-        self.status.setText("Extracting • " + path.name)
+        self.status.setText(_vi("Extracting • " + path.name))
         layout.addWidget(self.status)
         bar = QHBoxLayout()
         layout.addLayout(bar)
 
         def button(title, slot):
-            b = QPushButton(title)
+            b = QPushButton(_vi(title))
             b.clicked.connect(slot)
             bar.addWidget(b)
             return b
@@ -117,7 +119,7 @@ class Extraction(QWidget):
         layout.addWidget(self.tabs)
         self.text = QPlainTextEdit()
         self.text.setReadOnly(True)
-        self.tabs.addTab(self.text, "Text")
+        self.tabs.addTab(self.text, _vi("Text"))
         self.grid = QTableWidget()
         self.grid.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.image = QLabel()
@@ -132,44 +134,44 @@ class Extraction(QWidget):
         ]:
             panel = QWidget()
             box = QVBoxLayout(panel)
-            choices = QComboBox()
+            choices = _VN_QComboBox()
             cap = label()
             box.addWidget(choices)
             box.addWidget(cap)
             box.addWidget(body, 1)
             choices.currentIndexChanged.connect(method)
-            self.tabs.addTab(panel, title)
+            self.tabs.addTab(panel, _vi(title))
             if body is self.grid:
                 self.tables, self.table_cap = choices, cap
             else:
                 self.figures, self.figure_cap = choices, cap
         self.marks = QPlainTextEdit()
         self.marks.setReadOnly(True)
-        self.tabs.addTab(self.marks, "Sections && equations")
+        self.tabs.addTab(self.marks, _vi("Sections && equations"))
         self.recognition = RecognitionView(self.open_evidence)
-        self.tabs.addTab(self.recognition, "Antenna Type")
+        self.tabs.addTab(self.recognition, _vi("Antenna Type"))
         self.dielectrics = DielectricView(self.open_evidence, self.review_material)
-        self.tabs.addTab(self.dielectrics, "Materials")
+        self.tabs.addTab(self.dielectrics, _vi("Materials"))
         self.geometry_panel = GeometryView(self.open_evidence)
         self.geometry_panel.crop.clicked.connect(self.crop_pdf)
-        self.tabs.addTab(self.geometry_panel, "Geometry")
+        self.tabs.addTab(self.geometry_panel, _vi("Geometry"))
         self.dimension_panel = DimensionView(self.open_evidence)
-        self.tabs.addTab(self.dimension_panel, "Dimension Mapping")
+        self.tabs.addTab(self.dimension_panel, _vi("Dimension Mapping"))
         from .equation_view import EquationView
 
         self.eq_panel = EquationView(self)
         from .math_ocr_view import MathView
 
         self.math_panel = MathView(self)
-        self.tabs.addTab(self.math_panel, "Math OCR")
-        self.tabs.addTab(self.eq_panel, "Equation Analysis")
+        self.tabs.addTab(self.math_panel, _vi("Math OCR"))
+        self.tabs.addTab(self.eq_panel, _vi("Equation Analysis"))
         from .auto_mapping_view import AutoMappingView
 
         self.auto_panel = AutoMappingView(self)
-        self.tabs.addTab(self.auto_panel, "Auto Mapping")
+        self.tabs.addTab(self.auto_panel, _vi("Auto Mapping"))
         from .stage_view import StageView
         self.stage_panel = StageView(self)
-        self.tabs.addTab(self.stage_panel,"Antenna Variants")
+        self.tabs.addTab(self.stage_panel,_vi("Antenna Variants"))
         self.dimension_panel.reconstruct.clicked.connect(self.reconstruct)
         self.geometry_panel.choice.currentIndexChanged.connect(
             self.dimension_panel.figure.setCurrentIndex
@@ -199,14 +201,14 @@ class Extraction(QWidget):
 
     def failed(self, err):
         if not self.stopped:
-            self.status.setText(self.proc.errorString())
+            self.status.setText(_vi(self.proc.errorString()))
             self.cancel.setEnabled(False)
 
     def progress(self):
         while self.proc.canReadLine():
             line = bytes(self.proc.readLine()).decode(errors="replace").split()
             if len(line) == 3 and line[0] == "UAD_PROGRESS" and not self.stopped:
-                self.status.setText(f"Extracting • {line[1]} / {line[2]} pages")
+                self.status.setText(_vi(f"Extracting • {line[1]} / {line[2]} pages"))
 
     def finish(self, code, state):
         self.cancel.hide()
@@ -241,7 +243,7 @@ class Extraction(QWidget):
             self.page.setMaximum(len(pages))
             self.page.setSuffix(f" / {len(pages)}")
             self.status.setText(
-                "   •   ".join(
+                _vi("   •   ".join(
                     [
                         self.path.name,
                         (
@@ -254,13 +256,13 @@ class Extraction(QWidget):
                         f"{sum(len(p[k]) for p in pages)} {k}"
                         for k in ("tables", "figures", "warnings")
                     ]
-                )
+                ))
             )
             for w in self.controls:
                 w.setEnabled(True)
             self.show_page(1)
         except (OSError, ValueError) as e:
-            self.status.setText(str(e) + " • Close this tab to retry.")
+            self.status.setText(_vi(str(e) + " • Close this tab to retry."))
 
     def show_page(self, n):
         p = self.data["pages"][n - 1]
@@ -269,14 +271,14 @@ class Extraction(QWidget):
         self.next.setEnabled(n < self.page.maximum())
         self.text.setPlainText(p["text"])
         self.info.setText(
-            "  ".join(p["warnings"])
-            or "Verify detected items against the source PDF. Export before closing this tab."
+            _vi("  ".join(p["warnings"])
+            or "Verify detected items against the source PDF. Export before closing this tab.")
         )
         for i, (key, combo) in enumerate(
             [("tables", self.tables), ("figures", self.figures)], 1
         ):
             combo.clear()
-            self.tabs.setTabText(i, f"{key.title()} ({len(p[key])})")
+            self.tabs.setTabText(i, _vi(f"{key.title()} ({len(p[key])})"))
             combo.addItems(
                 [
                     f"{j} • {item['method']}  {item.get('category', '')}"
@@ -299,7 +301,7 @@ class Extraction(QWidget):
         if i < 0:
             return
         item = self.current["tables"][i]
-        self.table_cap.setText(item["caption"])
+        self.table_cap.setText(_vi(item["caption"]))
         rows = item["rows"]
         self.grid.setColumnCount(max(map(len, rows)))
         self.grid.setRowCount(len(rows))
@@ -314,7 +316,7 @@ class Extraction(QWidget):
         if i < 0:
             return
         item = self.current["figures"][i]
-        self.figure_cap.setText(item["caption"])
+        self.figure_cap.setText(_vi(item["caption"]))
         pix = QPixmap(str(self.out / item["png"]))
         self.image.setPixmap(
             pix.scaled(780, 500, Qt.KeepAspectRatio, Qt.SmoothTransformation)
@@ -332,25 +334,25 @@ class Extraction(QWidget):
             if reader:
                 reader.go(self.page.value() - 1)
         except (OSError, ValueError) as e:
-            self.info.setText(str(e))
+            self.info.setText(_vi(str(e)))
 
     def export(self):
         parent = QFileDialog.getExistingDirectory(
-            self, "Export all pages", str(self.path.parent)
+            self, _vi("Export all pages"), str(self.path.parent)
         )
         if parent:
             try:
                 self.info.setText(
-                    "Saved • "
-                    + str(export_bundle(self.out, parent, self.path.stem, self.data))
+                    _vi("Saved • "
+                    + str(export_bundle(self.out, parent, self.path.stem, self.data)))
                 )
             except (OSError, ValueError) as e:
-                self.info.setText(str(e))
+                self.info.setText(_vi(str(e)))
 
     def stop(self):
         self.stopped = True
         self.cancel.setEnabled(False)
-        self.status.setText("Cancelled. Close this tab to retry.")
+        self.status.setText(_vi("Cancelled. Close this tab to retry."))
         self.proc.kill()
 
     def release(self):
@@ -370,7 +372,7 @@ class Extraction(QWidget):
                 raise ValueError("Source has changed. Reopen extraction.")
             review(self, self.data, self.path, record)
         except (OSError, ValueError) as exc:
-            self.info.setText(str(exc))
+            self.info.setText(_vi(str(exc)))
 
     def crop_pdf(self):
         from .crop_view import CropDialog
@@ -392,7 +394,7 @@ class Extraction(QWidget):
                 self.show_page(num)
             dlg.deleteLater()
         except Exception as e:
-            QMessageBox.warning(self, "PDF", str(e))
+            QMessageBox.warning(self, _vi("PDF"), _vi(str(e)))
 
     def reconstruct(self):
         from .reconstruction_view import launch

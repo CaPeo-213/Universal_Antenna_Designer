@@ -16,7 +16,8 @@ from results.data import export, read_project
 from simulation.optimization import Settings, optimize, write_json
 from simulation.setup import Run, plan, model_history
 from simulation.mesh_budget import prepare_mesh
-from simulation.acceleration import Batch
+from simulation.acceleration import Batch, ensure_connected, shutdown_worker
+from simulation.performance import Profile, mode
 
 
 def gain_macro(path, frequency):
@@ -84,36 +85,47 @@ def make_plan(k, d, req, settings):
 
 
 def evaluate(controller, folder, design, req, settings=Settings(), sweep=False):
-    k = design["antenna_type"]
-    d, code = model_history(k, design["parameters"])
-    setup = make_plan(k, d, req, settings)
-    run = Run(controller)
-    path = folder / "antenna.cst"
-    print("CST • " + folder.name, flush=True)
-    run.prepare(path, code, setup, design)
-    prepare_mesh(controller, folder, settings)
-    if settings.gpu:
-        batch = Batch(run, settings.gpu_count)
-        pid = batch.launch()
-        print(f"GPU batch • PID {pid} • {settings.gpu_count} GPU requested", flush=True)
-        rc = batch.process.wait()
-        batch.event("exited", returncode=rc)
-        if rc:
-            raise RuntimeError(
-                f"CST GPU batch exited with code {rc}. Check solver log and license."
-            )
-        controller.open_project(path)
-        run.project = controller.project
-    else:
-        run.solve()
-    pts, _ = read_project(path)
-    export(folder / "s11.csv", pts)
-    if sweep:
-        from simulation.sweep import radiation
-        return pts, *radiation(run.project, folder, d["frequency_ghz"])
-    gain = read_gain(run.project, folder, d["frequency_ghz"])
-    controller.close_project(save=False)
-    return pts, gain
+    with Profile(folder, mode(settings), gpu_count=settings.gpu_count if settings.gpu else 0) as timing:
+        k = design["antenna_type"]
+        path = folder / "antenna.cst"
+        try:
+            with timing.phase("prepare"):
+                ensure_connected(controller)
+                d, code = model_history(k, design["parameters"])
+                setup = make_plan(k, d, req, settings)
+                run = Run(controller)
+                print("CST • " + folder.name, flush=True)
+                run.prepare(path, code, setup, design)
+            with timing.phase("mesh"):
+                prepare_mesh(controller, folder, settings)
+            if settings.gpu and settings.gpu_mode == "batch":
+                with timing.phase("handoff"):
+                    batch = Batch(run, settings.gpu_count)
+                    pid = batch.launch()
+                    print(f"GPU batch • PID {pid} • {settings.gpu_count} GPU requested", flush=True)
+                with timing.phase("solver_wall"):
+                    batch.wait()
+                with timing.phase("reopen_for_farfield"):
+                    ensure_connected(controller)
+                    controller.open_project(path)
+                    run.project = controller.project
+            else:
+                with timing.phase("solver_wall"):
+                    if settings.gpu:
+                        print(f"GPU API • cùng phiên CST • {settings.gpu_count} GPU requested", flush=True)
+                        run.solve(gpu_count=settings.gpu_count)
+                    else:
+                        run.solve()
+            with timing.phase("result_read"):
+                pts, _ = read_project(path)
+                export(folder / "s11.csv", pts)
+                if sweep:
+                    from simulation.sweep import radiation
+                    return pts, *radiation(run.project, folder, d["frequency_ghz"])
+                return pts, read_gain(run.project, folder, d["frequency_ghz"])
+        finally:
+            with timing.phase("close_project"):
+                controller.close_project(save=False)
 
 
 def main(folder):
@@ -137,7 +149,7 @@ def main(folder):
             lambda row: print("RESULT " + json.dumps(row), flush=True),
         )
     finally:
-        conn.disconnect()
+        shutdown_worker(ctrl)
 
 
 if __name__ == "__main__":

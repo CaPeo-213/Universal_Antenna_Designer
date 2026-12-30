@@ -33,6 +33,6 @@ Automatic dùng λ₀ tính bằng mm bằng 299,792458 chia cho tần số GHz.
 ## Kiểm tra CST 2024
 
 - Để chỉ dựng hình, kết nối CST, tạo project trống rồi mở Designer và chọn Generate Geometry in CST. Kiểm tra component UAD_Yagi rồi lưu. Mẫu 5 phần tử có 6 khối trụ vì DE gồm hai nhánh.
-- Để mô phỏng, lưu JSON, đóng Designer, kết nối CST, mở Design → Simulation Setup → Open Design JSON. Chọn tên mới khi tạo project. Setup tự tạo hình học, không cần dựng trước.
+- Để mô phỏng, lưu JSON, đóng Designer, kết nối CST, mở Thiết kế → Thiết lập mô phỏng → Open Design JSON. Chọn tên mới khi tạo project. Setup tự tạo hình học, không cần dựng trước.
 - Với mẫu mặc định, kiểm tra dải 1,96–2,94 GHz và monitor 2,45 GHz. Port 1 nối (0, 0, −0,5) đến (0, 0, +0,5) mm. Kiểm tra biên, lưới vùng khe và tiếp xúc trước khi chạy solver. Trở kháng tham chiếu 50 Ω không bảo đảm anten đã phối hợp.
 - Đọc S11, gain, hiệu suất và đồ thị bức xạ sau mô phỏng. So sánh +X với −X. Hệ số khởi tạo là lựa chọn cho mẫu thử, chưa tối ưu theo băng tần hoặc độ lợi.

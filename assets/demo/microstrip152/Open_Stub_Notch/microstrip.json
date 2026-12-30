@@ -1,0 +1,42 @@
+{
+  "format": "uad-ms-1",
+  "filter": {
+    "kind": "BP",
+    "low": 2400,
+    "high": 2485,
+    "z0": 50,
+    "n": 3,
+    "family": "Butterworth",
+    "ripple": 0.5
+  },
+  "pcb": {
+    "kind": "Open Stub Notch",
+    "material": "Rogers RO4003C",
+    "er": 3.55,
+    "loss": 0.0027,
+    "h": 0.508,
+    "t": 0.035,
+    "gap": 0.25,
+    "fold": 1.5,
+    "via": 0.3,
+    "margin": 3.0,
+    "feed": 5.0,
+    "high_z": 100.0,
+    "low_z": 22.0,
+    "line_z": 50.0,
+    "scale": 1.0,
+    "minimum": 0.12
+  },
+  "lc": null,
+  "bounds_mm": [
+    -5.0,
+    42.0955243460261,
+    -3.5487005,
+    21.33779458
+  ],
+  "f0_MHz": 2442.130217658346,
+  "notes": [
+    "Chuỗi stub λg/4 tại f₀. Dùng tần số và số nhánh từ mẫu gốc, không giữ nguyên hàm truyền LC."
+  ],
+  "targets": []
+}

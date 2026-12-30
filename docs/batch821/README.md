@@ -1,6 +1,6 @@
 # UAD v0.8.2.1 • Thử nghiệm nhiều bài báo
 
-Giải nén vào thư mục mới, dùng lại môi trường Python v0.8.2, chạy python main.py. Chọn **Research → Batch PDF…**, chọn nhiều PDF và chọn nơi lưu. UAD tạo thư mục mới, chạy xử lý riêng từng PDF và ghi summary.csv cùng thư mục đánh số. Dừng có thể để lại thư mục dở dang của tệp đang chạy. Dùng **Extract PDF → Auto Mapping → Bảng và chú thích** để đối chiếu trang gốc khi mở lại một bài. Với dòng Pair xem cả tên chi tiết trong cột chứng cứ. Các giá trị khác nhau của cùng ký hiệu có thể thuộc các lần quét tham số khác nhau.
+Giải nén vào thư mục mới, dùng lại môi trường Python v0.8.2, chạy python main.py. Chọn **Nghiên cứu → Batch PDF…**, chọn nhiều PDF và chọn nơi lưu. UAD tạo thư mục mới, chạy xử lý riêng từng PDF và ghi summary.csv cùng thư mục đánh số. Dừng có thể để lại thư mục dở dang của tệp đang chạy. Dùng **Extract PDF → Auto Mapping → Bảng và chú thích** để đối chiếu trang gốc khi mở lại một bài. Với dòng Pair xem cả tên chi tiết trong cột chứng cứ. Các giá trị khác nhau của cùng ký hiệu có thể thuộc các lần quét tham số khác nhau.
 
 Có thể xử lý cả thư mục và các thư mục con trong PowerShell, chạy từ nơi có main.py. Tên thư mục kết quả phải mới để tránh ghi đè.
 

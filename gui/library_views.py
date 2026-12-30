@@ -1,4 +1,6 @@
+from gui.vi_qt import toolbar as _toolbar
 """Consistent orthographic projections from the same element used by Array Pro."""
+from core.vi import vi as _vi
 
 import numpy as np
 from shapely import MultiPoint
@@ -21,9 +23,9 @@ def page(tabs, label):
     lay.setContentsMargins(0, 0, 0, 0)
     c = PreviewCanvas(Figure(figsize=(6, 5), facecolor=BG))
     c.enable_pointer_zoom()
-    lay.addWidget(NavigationToolbar2QT(c, w))
+    lay.addWidget(_toolbar(c, w))
     lay.addWidget(c)
-    tabs.addTab(w, label)
+    tabs.addTab(w, _vi(label))
     return c
 
 
@@ -73,7 +75,7 @@ def project(c, e, title, axes, depth, sign):
     fig.text(
         0.035,
         0.94,
-        title + "    /    " + e.key,
+        _vi(title + "    /    " + e.key),
         color="#153e54",
         weight="bold",
         fontsize=10,
@@ -81,9 +83,9 @@ def project(c, e, title, axes, depth, sign):
     fig.text(
         0.035,
         0.028,
-        " × ".join(f"{s:.3f}" for s in hi - lo)
+        _vi(" × ".join(f"{s:.3f}" for s in hi - lo)
         + " mm     •     "
-        + f"{e.frequency:g} GHz     •     {len(e.ports)} port(s)",
+        + f"{e.frequency:g} GHz     •     {len(e.ports)} port(s)"),
         fontsize=8,
         color="#406070",
     )
@@ -94,7 +96,7 @@ def display(l, e):
     v = l.preview
     v.solids = e.parts
     v.exaggerate_z.hide()
-    v.tabs.setTabText(0, "TOP")
+    v.tabs.setTabText(0, _vi("TOP"))
     project(v.canvas2d, e, "TOP", (0, 1), 2, 1)
     project(l.rear, e, "BOTTOM   ·   XY", (0, 1), 2, -1)
     project(l.side_view, e, "FRONT", (0, 2), 1, -1)

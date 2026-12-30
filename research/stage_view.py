@@ -1,4 +1,6 @@
 """Compare dimensions per variant and highlight the original OCR position."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap, QPainter, QPen, QColor
@@ -22,16 +24,16 @@ class StageView(QWidget):
         box = QVBoxLayout(self)
         bar = QHBoxLayout()
         box.addLayout(bar)
-        self.choice = QComboBox()
+        self.choice = _VN_QComboBox()
         bar.addWidget(self.choice, 1)
-        self.mode = QComboBox()
+        self.mode = _VN_QComboBox()
         self.mode.addItems(["Ảnh kích thước", "Hình học tách được", "Mặt sau"])
-        self.zoom = QComboBox()
+        self.zoom = _VN_QComboBox()
         self.zoom.addItems(["Vừa khung", "100%", "200%", "400%"])
         self.zoom.currentIndexChanged.connect(self.draw)
         bar.addWidget(self.zoom)
         bar.addWidget(self.mode)
-        go = QPushButton("Mở Dimension Mapping")
+        go = QPushButton(_vi("Mở Dimension Mapping"))
         go.clicked.connect(self.transfer)
         bar.addWidget(go)
         self.summary = QLabel()
@@ -68,7 +70,7 @@ class StageView(QWidget):
         self.setEnabled(self.choice.count() > 0)
         if not self.choice.count():
             self.summary.setText(
-                "Không có bộ kích thước phù hợp. Kiểm tra Auto Mapping hoặc Math OCR."
+                _vi("Không có bộ kích thước phù hợp. Kiểm tra Auto Mapping hoặc Math OCR.")
             )
 
     def select(self, *_):
@@ -103,9 +105,9 @@ class StageView(QWidget):
                     )
                 )
             self.summary.setText(
-                "Hình ứng viên • "
+                _vi("Hình ứng viên • "
                 + self.g.get("caption", "")
-                + " • Đối chiếu đơn vị và đường đo trong Auto Mapping."
+                + " • Đối chiếu đơn vị và đường đo trong Auto Mapping.")
             )
             populate(
                 self.table,
@@ -116,7 +118,7 @@ class StageView(QWidget):
         s = self.g["stage"]
         self.vals = self.host.data["dimensions"]["figures"][j]["variant"]["values"]
         self.summary.setText(
-            f'{s["caption"]}   •   {s["left"]:g} + {s["feed"]:g} + {s["right"]:g} = {s["size"]:g} mm. Kiểm tra nhãn và khe nhỏ trước khi dựng.'
+            _vi(f'{s["caption"]}   •   {s["left"]:g} + {s["feed"]:g} + {s["right"]:g} = {s["size"]:g} mm. Kiểm tra nhãn và khe nhỏ trước khi dựng.')
         )
         populate(
             self.table,
@@ -145,7 +147,7 @@ class StageView(QWidget):
                     and "optim" not in s["caption"].lower()
                 )
                 self.image.setText(
-                    "Mặt đất kín theo mô tả" if full else "Chưa ghép được mặt sau"
+                    _vi("Mặt đất kín theo mô tả" if full else "Chưa ghép được mặt sau")
                 )
                 self.image.adjustSize()
                 return

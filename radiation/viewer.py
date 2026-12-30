@@ -1,3 +1,6 @@
+from gui.vi_qt import toolbar as _toolbar
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 from pathlib import Path
 
 import numpy as np
@@ -29,7 +32,7 @@ COLORS = ("#49d7e2", "#ffb961")
 class PatternViewer(QDialog):
     def __init__(self, parent=None, project=None):
         super().__init__(parent)
-        self.setWindowTitle(f"UAD {VERSION} | Radiation Pattern")
+        self.setWindowTitle(_vi(f"UAD {VERSION} | Radiation Pattern"))
         self.resize(1120, 805)
         self.folder = Path(project).parent if project else Path.cwd()
         self.data = []
@@ -38,7 +41,7 @@ class PatternViewer(QDialog):
         layout.addLayout(row)
 
         def button(label, slot):
-            b = QPushButton(label)
+            b = QPushButton(_vi(label))
             b.setAutoDefault(False)
             b.clicked.connect(slot)
             row.addWidget(b)
@@ -46,11 +49,11 @@ class PatternViewer(QDialog):
 
         button("Open FFS…", self.choose)
         button("Demo", lambda: self.load([DEMO_DIR / "demo_pattern.ffs"]))
-        self.freq = QComboBox()
+        self.freq = _VN_QComboBox()
         self.freq.setMinimumWidth(120)
         row.addWidget(self.freq)
         row.addStretch()
-        self.view = QComboBox()
+        self.view = _VN_QComboBox()
         self.view.addItems(["2D Polar", "3D Surface"])
         row.addWidget(self.view)
         self.output = button("Export cuts CSV…", self.write)
@@ -59,22 +62,22 @@ class PatternViewer(QDialog):
         layout.addWidget(self.source)
         row = QHBoxLayout()
         layout.addLayout(row)
-        row.addWidget(QLabel("Plane A • φ"))
+        row.addWidget(QLabel(_vi("Plane A • φ")))
         self.phi = QDoubleSpinBox()
         self.phi.setRange(0, 359.99)
         self.phi.setKeyboardTracking(False)
         self.phi.setSuffix("°")
         row.addWidget(self.phi)
-        self.labels = QComboBox()
+        self.labels = _VN_QComboBox()
         self.labels.addItems(["A / B", "A = E, B = H", "A = H, B = E"])
         row.addWidget(self.labels)
         row.addStretch()
-        row.addWidget(QLabel("Display floor"))
-        self.floor = QComboBox()
+        row.addWidget(QLabel(_vi("Display floor")))
+        self.floor = _VN_QComboBox()
         self.floor.addItems(["−20 dB", "−30 dB", "−40 dB", "−60 dB"])
         self.floor.setCurrentIndex(1)
         row.addWidget(self.floor)
-        self.linear = QCheckBox("3D radius = linear power")
+        self.linear = QCheckBox(_vi("3D radius = linear power"))
         row.addWidget(self.linear)
         self.summary = QLabel()
         self.summary.setStyleSheet(
@@ -84,7 +87,7 @@ class PatternViewer(QDialog):
         layout.addWidget(self.summary)
         self.fig = Figure(facecolor=BG, constrained_layout=True)
         self.canvas = FigureCanvasQTAgg(self.fig)
-        self.nav = NavigationToolbar2QT(self.canvas, self)
+        self.nav = _toolbar(self.canvas, self)
         layout.addWidget(self.nav)
         layout.addWidget(self.canvas, 1)
         self.status = QLabel()
@@ -102,16 +105,16 @@ class PatternViewer(QDialog):
         self.output.setEnabled(False)
         self.fig.clear()
         self.canvas.draw_idle()
-        self.source.setText("Open full-sphere FFS 3.0 or click Demo.")
-        self.summary.setText("Relative total power • 0 dB = global peak")
+        self.source.setText(_vi("Open full-sphere FFS 3.0 or click Demo."))
+        self.summary.setText(_vi("Relative total power • 0 dB = global peak"))
         self.status.setText(
-            "Use Open FFS for the original fields, not the summary CSV."
+            _vi("Use Open FFS for the original fields, not the summary CSV.")
         )
         self.nav.update()
 
     def choose(self):
         files, _ = QFileDialog.getOpenFileNames(
-            self, "Farfield sources", str(self.folder), "Farfield Source (*.ffs)"
+            self, _vi("Farfield sources"), str(self.folder), _vi("Farfield Source (*.ffs)")
         )
         if files:
             self.folder = Path(files[0]).parent
@@ -135,7 +138,7 @@ class PatternViewer(QDialog):
         except Exception as exc:
             self.freq.blockSignals(False)
             self.clear()
-            self.status.setText(f"Could not open data: {exc}")
+            self.status.setText(_vi(f"Could not open data: {exc}"))
 
     def draw(self, *_):
         if not self.data or self.freq.currentIndex() < 0:
@@ -148,12 +151,12 @@ class PatternViewer(QDialog):
         self.linear.setEnabled(three)
         demo = "SYNTHETIC   •   " if path.name.startswith("demo_") else ""
         self.source.setText(
-            f"{demo}{path.name}    |    Δθ {s.Delta_theta_deg:g}°   Δφ {s.Delta_phi_deg:g}°    |    Local FFS axes"
+            _vi(f"{demo}{path.name}    |    Δθ {s.Delta_theta_deg:g}°   Δφ {s.Delta_phi_deg:g}°    |    Local FFS axes")
         )
-        self.source.setToolTip(str(path))
+        self.source.setToolTip(_vi(str(path)))
         ph = "undefined at pole" if s.Theta_deg in (0, 180) else f"{s.Phi_deg % 360:g}°"
         self.summary.setText(
-            f"Peak θ {s.Theta_deg:g}°   φ {ph}    |    D {s.D_peak_dBi:.3f} dBi    |    Gain {s.Gain_peak_dBi:.3f} dBi    |    Realized {s.Realized_peak_dBi:.3f} dBi"
+            _vi(f"Peak θ {s.Theta_deg:g}°   φ {ph}    |    D {s.D_peak_dBi:.3f} dBi    |    Gain {s.Gain_peak_dBi:.3f} dBi    |    Realized {s.Realized_peak_dBi:.3f} dBi")
         )
         self.fig.clear()
         self.nav.update()
@@ -171,7 +174,7 @@ class PatternViewer(QDialog):
             ax.spines["polar"].set_color("#6e8598")
             ax.grid(alpha=0.24)
             ax.set_title(
-                f"{p.GHz:g} GHz   •   Relative power (dB)   •   0° = +Z",
+                _vi(f"{p.GHz:g} GHz   •   Relative power (dB)   •   0° = +Z"),
                 color=FG,
                 pad=16,
             )
@@ -197,7 +200,7 @@ class PatternViewer(QDialog):
                     radius,
                     color=COLORS[i],
                     lw=2,
-                    label=name,
+                    label=_vi(name),
                     ls="--" if i else "-",
                 )
                 if l is not None:
@@ -215,8 +218,8 @@ class PatternViewer(QDialog):
                 loc="upper left", bbox_to_anchor=(1.08, 1), labelcolor=FG, frameon=False
             )
         self.status.setText(
-            "\n".join(descriptions)
-            + "\nHPBW uses half of each cut peak. First maximum on ties. N/A = no bounded lobe."
+            _vi("\n".join(descriptions)
+            + "\nHPBW uses half of each cut peak. First maximum on ties. N/A = no bounded lobe.")
         )
         self.canvas.draw_idle()
 
@@ -263,27 +266,27 @@ class PatternViewer(QDialog):
         ax.tick_params(colors=FG)
         ax.view_init(25, -55)
         ax.set_title(
-            f"{p.GHz:g} GHz   •   Radius: "
+            _vi(f"{p.GHz:g} GHz   •   Radius: "
             + ("linear power" if self.linear.isChecked() else "scaled dB")
-            + "   •   Red: peak overlay",
+            + "   •   Red: peak overlay"),
             color=FG,
         )
         cb = self.fig.colorbar(
             cm.ScalarMappable(norm=norm, cmap=cmap), ax=ax, shrink=0.7, pad=0.07
         )
         cb.ax.tick_params(colors=FG)
-        cb.set_label("Relative power (dB)", color=FG)
+        cb.set_label(_vi("Relative power (dB)"), color=FG)
 
     def write(self):
         p, path = self.data[self.freq.currentIndex()]
         dest, _ = QFileDialog.getSaveFileName(
             self,
-            "New cuts file",
+            _vi("New cuts file"),
             str(self.folder / f"{path.stem}_{p.GHz:g}GHz_cuts.csv"),
-            "CSV (*.csv)",
+            _vi("CSV (*.csv)"),
         )
         if dest:
             try:
                 export(Path(dest).with_suffix(".csv"), p, self.phi.value())
             except Exception as exc:
-                QMessageBox.warning(self, "Select a new filename", str(exc))
+                QMessageBox.warning(self, _vi("Select a new filename"), _vi(str(exc)))

@@ -2,7 +2,7 @@
 
 ## Thử với PDF có sẵn
 
-1. Mở Research → Open PDF → assets/demo/demo_materials.pdf.
+1. Mở Nghiên cứu → Open PDF → assets/demo/demo_materials.pdf.
 2. Chọn Extract PDF, chờ xử lý xong rồi mở tab Materials. Có thể dùng Extract PDF cho tài liệu đã chọn trong Paper Library.
 3. Chọn từng hàng để xem ngữ cảnh, số trang và vị trí trong bảng. Nhấp đúp hàng hoặc nhấn Open PDF page để mở bản gốc.
 4. Chọn Rogers RO4350B → Use in rectangular Patch… Kiểm tra εr, tan δ và độ dày. Nhấp đúp hai dòng Frequency và Copper thickness để điền 3,8 GHz và 0,035 mm. Có thể sửa tay. Chọn Preview and save draft… và đặt tên JSON mới.

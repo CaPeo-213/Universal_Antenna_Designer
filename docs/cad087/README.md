@@ -9,7 +9,7 @@ python main.py
 
 ## Thử bắt góc trên một cạnh
 
-1. Chọn **Research → Open reconstruction…**, mở `assets/demo/cad087/design.json` và nhấn **Chỉnh hình học…**. Đây là mẫu hình học nhân tạo, chưa thiết kế cho một dải tần cụ thể. Nếu dùng mẫu khác, chọn chế độ Vector rồi nhấn **Update preview**.
+1. Chọn **Nghiên cứu → Mở mô hình dựng lại…**, mở `assets/demo/cad087/design.json` và nhấn **Chỉnh hình học…**. Đây là mẫu hình học nhân tạo, chưa thiết kế cho một dải tần cụ thể. Nếu dùng mẫu khác, chọn chế độ Vector rồi nhấn **Update preview**.
 2. Đỉnh đỏ là tâm xoay. Đoạn xanh nối đỉnh này tới đỉnh kế tiếp là cạnh đang chọn. Kéo **hình thoi cam** giữa cạnh đầu tiên lên trên. Nét đứt cho thấy vị trí mới trước khi thả. Khi hiện **BẮT +90°**, thả chuột để xác nhận. Dùng Ctrl+Z và thử lại ở −90° hoặc ±180°. Khi cạnh quá ngắn để bấm vào hình thoi, hãy lăn chuột để phóng to hoặc chọn **Xoay cạnh** rồi kéo trong khung vẽ.
 3. Trong thanh bên, chọn **Góc theo trục +X** và nhập 37,5° hoặc 37.5° theo dấu thập phân trên máy, sau đó nhấn **Đặt góc**. Đỉnh đỏ và chiều dài cạnh giữ nguyên. Có thể nhập tới bốn chữ số thập phân. Giá trị nhập tay không bị bắt về mốc gần nhất.
 4. Chọn **Áp dụng**, kiểm tra 2D và 3D. Dùng **Export model…** để lưu lại design.json, DXF, OBJ và macro CST. Đóng cửa sổ dựng hình trước khi xuất sẽ mất thay đổi chưa lưu.

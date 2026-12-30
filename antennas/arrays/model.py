@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import math
 import numpy as np
+from simulation.backend import accelerated, tile_length
 
 LAYOUTS = ("Linear", "Rectangular", "Circular", "Conformal")
 TAPERS = ("Uniform", "Taylor", "Chebyshev")
@@ -79,19 +80,21 @@ class Array:
     weights: np.ndarray
     wavelength: float
 
-    def db(self, directions, channel=0):
-        w = self.weights[:, channel, :]
-        v = w[:, 0] * np.exp(1j * np.deg2rad(w[:, 1]))
+    @accelerated("Hệ số mảng anten")
+    def db(self, directions, channel=0, *, xp):
+        w = xp.asarray(self.weights[:, channel, :])
+        v = w[:, 0] * xp.exp(1j * xp.deg2rad(w[:, 1]))
         shape = directions.shape[:-1]
-        dirs = directions.reshape(-1, 3)
+        dirs = xp.asarray(directions.reshape(-1, 3))
         # Chunk to keep memory bounded. Avoid heavyweight BLAS for three columns.
-        coord = self.xyz * (2 * np.pi / self.wavelength)
-        levels = []
-        for i in range(0, len(dirs), 512):
-            ph = np.einsum("ij,kj->ik", dirs[i : i + 512], coord)
-            levels.append(abs(np.einsum("ij,j->i", np.exp(1j * ph), v)))
-        af = np.concatenate(levels).reshape(shape) / w[:, 0].sum()
-        return 20 * np.log10(np.maximum(af, 1e-8))
+        coord = xp.asarray(self.xyz) * (2 * np.pi / self.wavelength)
+        size = 512 if xp is np else tile_length(xp, len(dirs), len(coord) * 64)
+        levels = xp.empty(len(dirs), dtype=xp.float64)
+        for i in range(0, len(dirs), size):
+            ph = xp.einsum("ij,kj->ik", dirs[i : i + size], coord)
+            levels[i:i+size] = abs(xp.einsum("ij,j->i", xp.exp(1j * ph), v))
+        af = levels.reshape(shape) / w[:, 0].sum()
+        return 20 * xp.log10(xp.maximum(af, 1e-8))
 
 
 def build(raw, channels=1, weights=None):

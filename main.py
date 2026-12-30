@@ -16,17 +16,22 @@ def create_window(config=None, *, watch_files=True):
     cfg = load_yaml("cst_config.yaml") if config is None else config
     connection = CSTConnection(cfg["cst_install_dir"], cfg["python_api_paths"])
     controller = CSTController(connection)
+    project_dir = ensure_project_dir(cfg)
+    from simulation.telemetry import resource_dir
+    controller.resource_root = resource_dir(project_dir)
     return Dashboard(
         connection,
         controller,
         VBAEngine(controller),
-        ensure_project_dir(cfg),
+        project_dir,
         watch_files=watch_files,
     )
 
 
 def main():
     app = QApplication(sys.argv)
+    from gui.vi_qt import install
+    install(app)
     app.setApplicationName("Universal Antenna Designer")
     app.setApplicationVersion(VERSION)
     configure_logging(ROOT_DIR)

@@ -9,7 +9,7 @@ python main.py
 
 ## Thử tự gộp
 
-1. Vào **Research → Open reconstruction…** và mở `assets/demo/sketch088/design.json`. Đây là mẫu kiểm tra hình học có hai vùng đồng trên cùng một mặt.
+1. Vào **Nghiên cứu → Mở mô hình dựng lại…** và mở `assets/demo/sketch088/design.json`. Đây là mẫu kiểm tra hình học có hai vùng đồng trên cùng một mặt.
 2. Nhấn **Chỉnh hình học… → Kéo cả hình**. Giữ **Tự gộp khi chạm** ở trạng thái bật. Lăn chuột để phóng to tại vị trí con trỏ.
 3. Kéo từ bên trong thanh bên phải sang trái 8 mm. Khi viền xanh và **THẢ ĐỂ GỘP** xuất hiện, thả chuột. Kéo sâu hơn để thử chồng lấn. Thả ở vị trí còn khe hở để giữ hai vùng riêng.
 4. Kiểm tra cây TOP còn một vùng với một lỗ tròn. Nhấn Ctrl+Z để tách lại và Ctrl+Y để gộp lại. Để thử bằng số, chọn Vùng 2 sau khi hoàn tác, nhập ΔX = −8 và ΔY = 0 trong tab Sketch / Boolean rồi nhấn **Dịch A**.
@@ -23,7 +23,7 @@ python main.py
 
 ## Bắt đầu thiết kế mới
 
-Vào **Design → New CAD sketch…**, nhập chiều rộng, chiều cao bo và kích thước vùng đồng ban đầu. Mặc định bo 80 × 60 mm, vùng đồng 24 × 16 mm tại tâm, ground đặc mặt sau. Kiểm tra FR4, độ dày và tần số trước khi xuất. Nhấn **Chỉnh hình học… → Sketch / Boolean**. Chọn **Thay vùng A bằng B** nếu muốn thay hình chữ nhật ban đầu bằng hình mới. Mặt nạ dự phòng dùng lưới 800 × 800, kích thước chính xác lưu bằng tọa độ vector. Bỏ bản sửa sẽ dựng lại từ mặt nạ.
+Vào **Thiết kế → Phác thảo CAD mới…**, nhập chiều rộng, chiều cao bo và kích thước vùng đồng ban đầu. Mặc định bo 80 × 60 mm, vùng đồng 24 × 16 mm tại tâm, ground đặc mặt sau. Kiểm tra FR4, độ dày và tần số trước khi xuất. Nhấn **Chỉnh hình học… → Sketch / Boolean**. Chọn **Thay vùng A bằng B** nếu muốn thay hình chữ nhật ban đầu bằng hình mới. Mặt nạ dự phòng dùng lưới 800 × 800, kích thước chính xác lưu bằng tọa độ vector. Bỏ bản sửa sẽ dựng lại từ mặt nạ.
 
 ## Các công cụ
 

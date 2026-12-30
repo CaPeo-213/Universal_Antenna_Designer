@@ -17,7 +17,7 @@ Nếu lệnh đầu kiểm tra Python trả về None, bộ đọc văn bản PD
 
 ## Thử ngay với PDF có công thức dạng ảnh
 
-1. Vào **Research → Extract PDF**, chọn `assets/demo/demo_math_078.pdf`. Cần trích xuất lại nếu dùng tài liệu từ phiên bản cũ.
+1. Vào **Nghiên cứu → Extract PDF**, chọn `assets/demo/demo_math_078.pdf`. Cần trích xuất lại nếu dùng tài liệu từ phiên bản cũ.
 2. Chọn **Math OCR**. Hai công thức trong PDF thử là ảnh. Với W = 24 mm và W1 = 9 mm, kết quả mong đợi là L = W/2 = 12 mm và D = 2W − W1 = 39 mm. Bản vẽ có nhãn 24.00 và 12.0.
 3. Chọn dòng công thức để xem ảnh, chữ đọc thô và biểu thức đề xuất. Sửa ký hiệu nếu cần. Dùng dấu * cho phép nhân, / và ngoặc cho phân số, sqrt cho căn bậc hai. Xác nhận để đưa sang **Equation Analysis**. Nếu thiếu dữ kiện, nhập biến rồi bấm Tính lại. Biểu thức cùng tên đã có sẽ được hỏi trước khi thay thế.
 4. Với số đo, chọn đúng mặt anten trong **Geometry** rồi quay lại **Math OCR**. Khung cam định vị nhãn trên hình. Đối chiếu dấu thập phân, nhập lại nếu cần và chọn đơn vị. Chuyển sang **Dimension Mapping** sẽ điền giá trị quy đổi sang mm. Kiểm tra bộ phận và trục rồi mới bấm **Apply scale**. Tỷ lệ áp dụng cho cả hình. Không dùng bề rộng một patch để hiệu chuẩn hộp bao cả mảng.

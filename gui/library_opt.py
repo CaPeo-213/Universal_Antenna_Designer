@@ -1,4 +1,6 @@
+from gui.vi_qt import toolbar as _toolbar
 """Launch optimization from an editor or a saved design."""
+from core.vi import vi as _vi
 
 from gui.qt_canvas import PreviewCanvas
 
@@ -49,7 +51,7 @@ def launch(parent, seed, root):
         finally:
             dialog.deleteLater()
     except Exception as exc:
-        QMessageBox.warning(parent, "Optimize in CST", str(exc))
+        QMessageBox.warning(parent, _vi("Optimize in CST"), _vi(str(exc)))
 
 
 class FeedPicker(QDialog):
@@ -61,7 +63,7 @@ class FeedPicker(QDialog):
         from research.reconstruction_export import render
         from research.pdf_port import labels
 
-        self.setWindowTitle("UAD • Xác nhận cổng rời trước khi tối ưu")
+        self.setWindowTitle(_vi("UAD • Xác nhận cổng rời trước khi tối ưu"))
         self.resize(850, 660)
         self.params = dict(params)
         self.points = self.params.pop("feed_px", [])
@@ -75,12 +77,12 @@ class FeedPicker(QDialog):
         )
         if self.expected == 2 and self.mask.max() < 2:
             prompt = "Chỉ có một vùng dẫn. Nếu thiết kế có mặt đất phía sau, bật Add full metal ground trong Reconstruction rồi cập nhật hình."
-        hint = QLabel(prompt + " Lăn chuột tại điểm cần phóng to, sau đó nhấp trái để chọn.")
+        hint = QLabel(_vi(prompt + " Lăn chuột tại điểm cần phóng to, sau đó nhấp trái để chọn."))
         hint.setWordWrap(True)
         layout.addWidget(hint)
         self.canvas = PreviewCanvas(render(params))
         self.canvas.enable_pointer_zoom()
-        self.toolbar = NavigationToolbar2QT(self.canvas, self)
+        self.toolbar = _toolbar(self.canvas, self)
         layout.addWidget(self.toolbar)
         layout.addWidget(self.canvas, 1)
         self.ax = self.canvas.figure.axes[0]
@@ -91,9 +93,9 @@ class FeedPicker(QDialog):
         layout.addWidget(self.note)
         bar = QHBoxLayout()
         layout.addLayout(bar)
-        clear = QPushButton("Chọn lại")
+        clear = QPushButton(_vi("Chọn lại"))
         clear.clicked.connect(self.reset)
-        self.ok = QPushButton("Xác nhận cổng và mở tối ưu")
+        self.ok = QPushButton(_vi("Xác nhận cổng và mở tối ưu"))
         self.ok.clicked.connect(self.accept)
         bar.addWidget(clear)
         bar.addWidget(self.ok)
@@ -114,7 +116,7 @@ class FeedPicker(QDialog):
         try:
             contact(self.mask, point)
         except ValueError as exc:
-            self.note.setText(str(exc))
+            self.note.setText(_vi(str(exc)))
             return
         self.points = self.points + [point]
         self.redraw()
@@ -126,17 +128,17 @@ class FeedPicker(QDialog):
         self.record = None
         self.ok.setEnabled(False)
         points = [xy(self.params, x + 0.5, y + 0.5) for x, y in self.points]
-        self.note.setText(f"Điểm đã chọn {len(points)}/{self.expected}")
+        self.note.setText(_vi(f"Điểm đã chọn {len(points)}/{self.expected}"))
         if len(points) == self.expected:
             try:
                 self.record = design(dict(self.params, feed_px=self.points))
                 a, b = self.record["calculated_dimensions"]["pdf_port"]
                 self.note.setText(
-                    f"P1 {a} → P2 {b} mm • Kiểm tra vị trí đánh dấu đỏ trước khi xác nhận."
+                    _vi(f"P1 {a} → P2 {b} mm • Kiểm tra vị trí đánh dấu đỏ trước khi xác nhận.")
                 )
                 points = [a[:2], b[:2]]
                 self.ok.setEnabled(True)
             except ValueError as exc:
-                self.note.setText(str(exc))
+                self.note.setText(_vi(str(exc)))
         self.line.set_data([p[0] for p in points], [p[1] for p in points])
         self.canvas.draw_idle()

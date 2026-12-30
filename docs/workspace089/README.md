@@ -14,7 +14,7 @@ py -3.9 -m venv .venv
 
 ![Trang bắt đầu](start.png)
 
-- Chọn **Overview → Open CAD demo → Chỉnh hình học…** để mở mẫu bo 80 × 50 mm. Cũng có thể mở assets/demo/workspace089/design.json qua Research → Open reconstruction… Mẫu chỉ minh họa dựng hình và chưa có kết quả mô phỏng RF.
+- Chọn **Tổng quan → Mở mẫu CAD → Chỉnh hình học…** để mở mẫu bo 80 × 50 mm. Cũng có thể mở assets/demo/workspace089/design.json qua Nghiên cứu → Mở mô hình dựng lại… Mẫu chỉ minh họa dựng hình và chưa có kết quả mô phỏng RF.
 - Chọn **New CAD sketch…** để tạo bo. Chọn **BOTTOM chỉnh được** nếu cần cắt khe DGS trên mặt sau. Ground đặc cố định chỉ hỗ trợ hiển thị và xuất.
 - Chọn **Áp dụng** để trả hình học về màn hình trước. Dùng **Export model…** và chọn nơi xuất mới. Mở lại design.json vừa xuất để kiểm tra. Với thiết kế tham số, đọc cảnh báo trước khi xác nhận chuyển sang hình học chỉnh trực tiếp.
 

@@ -2,10 +2,10 @@
 
 ## Mở bộ tối ưu
 
-- **Design → Antenna Library → chọn mẫu → Optimize in CST…** mở trực tiếp mẫu mặc định với tùy chọn vật liệu dự án.
+- **Thiết kế → Thư viện anten → chọn mẫu → Optimize in CST…** mở trực tiếp mẫu mặc định với tùy chọn vật liệu dự án.
 - **Open Designer… → Optimize in CST…** dùng thông số vừa sửa. Chỉnh f₀, kích thước hoặc bậc fractal tại Designer trước khi tối ưu.
 - **Optimize design JSON / PDF…** đọc design.json hoặc best_design.json đã lưu. Nếu có bài báo PDF thô, dùng Research để nhận dạng, hiệu chuẩn và tái tạo hình học trước.
-- **Research → Open reconstruction… → Update preview → Optimize in CST…** dùng mô hình đang xem. Nút Generate in CST tiếp tục chỉ dựng hình học.
+- **Nghiên cứu → Mở mô hình dựng lại… → Update preview → Optimize in CST…** dùng mô hình đang xem. Nút Generate in CST tiếp tục chỉ dựng hình học.
 
 Màn hình Auto Design vẫn tự gợi ý năm họ cơ bản. Vào Antenna Library để chọn trực tiếp tất cả mẫu cho tối ưu.
 

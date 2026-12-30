@@ -1,4 +1,6 @@
 """Review extracted table cells and geometric evidence on the same screen."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap, QPainter, QPen, QColor
@@ -44,7 +46,7 @@ class AutoMappingView(QWidget):
             (self.cells, "Bảng và chú thích"),
             (self.links, "Liên kết hình học"),
         ]:
-            self.tabs.addTab(table, title)
+            self.tabs.addTab(table, _vi(title))
             table.currentCellChanged.connect(self.show_row)
         self.preview = QLabel()
         self.preview.setAlignment(Qt.AlignCenter)
@@ -57,18 +59,18 @@ class AutoMappingView(QWidget):
         layout.addWidget(self.note)
         bar = QHBoxLayout()
         layout.addLayout(bar)
-        self.units = QComboBox()
+        self.units = _VN_QComboBox()
         self.units.addItems(["mm", "cm", "mil", "μm"])
         bar.addWidget(self.units)
-        self.apply = QPushButton("Bổ sung đơn vị cho bảng / hình")
+        self.apply = QPushButton(_vi("Bổ sung đơn vị cho bảng / hình"))
         self.apply.clicked.connect(self.assign)
-        self.open = QPushButton("Xem trang PDF")
+        self.open = QPushButton(_vi("Xem trang PDF"))
         self.open.clicked.connect(
             lambda: self.host.open_evidence(self.selected()["page"])
         )
-        self.go = QPushButton("Dimension Mapping →")
+        self.go = QPushButton(_vi("Dimension Mapping →"))
         self.go.clicked.connect(self.transfer)
-        self.edit = QPushButton("Sửa ô OCR")
+        self.edit = QPushButton(_vi("Sửa ô OCR"))
         self.edit.clicked.connect(self.correct)
         for w in self.apply, self.edit, self.open, self.go:
             bar.addWidget(w)
@@ -81,7 +83,7 @@ class AutoMappingView(QWidget):
         links = [r for item in report["figures"] for r in item["auto_links"]]
         self.rows = [cells, links]
         self.summary.setText(
-            f'{len(cells)} số đo từ bảng và văn bản   •   {len(links)} liên kết   •   {len(report["unmapped_ocr"])} số OCR chưa ghép   •   Kiểm tra trước khi dựng CST'
+            _vi(f'{len(cells)} số đo từ bảng và văn bản   •   {len(links)} liên kết   •   {len(report["unmapped_ocr"])} số OCR chưa ghép   •   Kiểm tra trước khi dựng CST')
         )
         populate(
             self.cells,
@@ -136,14 +138,14 @@ class AutoMappingView(QWidget):
         self.go.setEnabled(bool(r and "index" in r))
         self.apply.setEnabled(bool(r and not r["mm"]))
         if not r:
-            self.note.setText("Chưa có dữ liệu phù hợp. Kiểm tra Geometry và Math OCR.")
+            self.note.setText(_vi("Chưa có dữ liệu phù hợp. Kiểm tra Geometry và Math OCR."))
             return
         if "index" not in r:
             self.note.setText(
-                f'{r["caption"]} • Hàng {r["row"]}, cột {r["column"]} • {r["evidence"]}'
+                _vi(f'{r["caption"]} • Hàng {r["row"]}, cột {r["column"]} • {r["evidence"]}')
             )
             if not r.get("image"):
-                self.preview.setText("Xem trang PDF để đối chiếu")
+                self.preview.setText(_vi("Xem trang PDF để đối chiếu"))
                 return
             pix = QPixmap(str(self.host.out / r["image"]))
         else:
@@ -155,12 +157,12 @@ class AutoMappingView(QWidget):
             if r.get("inferred"):
                 unit += " (suy luận)"
             self.note.setText(
-                f'{src} • {r["symbol"]} = {r["value"]:g} {unit} • {r["pixels"]:g} px • {r["status"]}'
+                _vi(f'{src} • {r["symbol"]} = {r["value"]:g} {unit} • {r["pixels"]:g} px • {r["status"]}'
                 + (
                     " • Chỉ đo một đoạn, không dùng làm kích thước toàn chi tiết."
                     if not r["whole"]
                     else ""
-                )
+                ))
             )
             pix = QPixmap(str(self.host.out / (g.get("overlay") or g["source"])))
             if not pix.isNull():
@@ -182,15 +184,15 @@ class AutoMappingView(QWidget):
         r = self.selected()
         text, ok = QInputDialog.getText(
             self,
-            "Đối chiếu bảng gốc",
-            "Ký hiệu = giá trị có đơn vị",
+            _vi("Đối chiếu bảng gốc"),
+            _vi("Ký hiệu = giá trị có đơn vị"),
             text=f'{r["symbol"]} = {r["value"]:g} {r["unit"]}',
         )
         if not ok:
             return
         values = read_table([text.split("=", 1)]) if "=" in text else []
         if len(values) != 1 or not values[0]["mm"]:
-            QMessageBox.warning(self, "Kiểm tra", "Nhập dạng Ws = 24 mm")
+            QMessageBox.warning(self, _vi("Kiểm tra"), _vi("Nhập dạng Ws = 24 mm"))
             return
         self.host.data["dimensions"].setdefault("corrections", {})[str(r["id"])] = {
             k: values[0][k] for k in ["symbol", "value", "mm", "unit"]
@@ -233,5 +235,5 @@ class AutoMappingView(QWidget):
         panel.reference.setCurrentIndex(0)
         panel.part.setCurrentIndex(panel.part.findData(r["part_id"]))
         panel.axis.setCurrentText(r["axis"])
-        panel.mm.setText(mm(r) if r["whole"] and r["mm"] else "")
+        panel.mm.setText(_vi(mm(r) if r["whole"] and r["mm"] else ""))
         self.host.tabs.setCurrentWidget(panel)

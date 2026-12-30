@@ -1,4 +1,5 @@
 """Longitudinal projection, gap detail and equal-scale Cartesian surface."""
+from core.vi import vi as _vi
 
 import numpy as np
 from matplotlib.patches import Rectangle
@@ -33,13 +34,13 @@ def draw(widget, d):
         ax.set_xlim(-extent, extent)
         ax.set_ylim(-3 * radius, 3 * radius)
         ax.plot([-gap / 2, gap / 2], [0, 0], "o-", color=accent, ms=4)
-        ax.set_xlabel(f"{axis} (mm)")
-        ax.set_ylabel("Radial (mm)")
-        ax.set_title(title, fontsize=11)
+        ax.set_xlabel(_vi(f"{axis} (mm)"))
+        ax.set_ylabel(_vi("Radial (mm)"))
+        ax.set_title(_vi(title), fontsize=11)
     detail.text(
         0.5,
         0.88,
-        "P1  →  P2   •   independent axis scales",
+        _vi("P1  →  P2   •   independent axis scales"),
         ha="center",
         color=accent,
         transform=detail.transAxes,
@@ -77,6 +78,6 @@ def draw(widget, d):
     ax.tick_params(colors=widget.TEXT_COLOR, labelsize=8)
     ax.view_init(elev=20, azim=-65 if axis != "Y" else -25)
     ax.set_title(
-        f"{d['material']}   /   {axis}   /   r = {radius:g} mm", color=widget.TEXT_COLOR
+        _vi(f"{d['material']}   /   {axis}   /   r = {radius:g} mm"), color=widget.TEXT_COLOR
     )
     widget.canvas3d.draw_idle()

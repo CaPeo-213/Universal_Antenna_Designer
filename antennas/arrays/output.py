@@ -15,7 +15,7 @@ from simulation.setup import AxialPlan
 def recipe(arr, e):
     return dict(
         format="uad-array-1",
-        version="1.5.0",
+        version="1.8.5",
         element=e.key,
         source=e.snapshot,
         settings=arr.settings,
@@ -72,6 +72,9 @@ def extrude(name, ring, origin, basis, height, medium):
 
 
 def guard(arr, e):
+    if e.key=="station183":
+        from .station import Station
+        Station(**e.snapshot).ground(arr,e)
     hit = overlap(arr, e)
     if hit:
         raise ValueError(
@@ -125,12 +128,25 @@ def project(arr, e):
                         + f'\nSolid.Subtract "UAD_Array:{name}", "UAD_Array:{tool}"',
                     )
                 )
+    if e.key=="station183":
+        from .station import Station, BANDS, SINGLE
+        from farfield.engine import Plan
+        for idx,part in enumerate(Station(**e.snapshot).ground(arr,e)):
+            name="Reflector_"+str(idx)
+            steps.append((name,extrude(name,orient(part.profile,sign=1).exterior,
+                [0,0,part.z],np.eye(3),part.height,metal)))
     for num, i, c, (a, b) in ports(arr, e):
         plan = AxialPlan("array", 0.8 * f, 1.2 * f, f, ohms, "Z", a, b, False)
         if num == 1:
             steps.extend(plan.blocks()[:3])
         code = plan.blocks()[3][1].replace('.PortNumber "1"', f'.PortNumber "{num}"')
         steps.append((f"Port {num} / E{i+1}", code))
+    if e.key=="station183":
+        bands=SINGLE if len(arr.xyz)==1 else BANDS
+        base=AxialPlan("station",3.2,5.2,4.2,ohms,"Z",a,b,False)
+        steps=[base.blocks()[1] if k=="Band GHz" else (k,v) for k,v in steps]
+        steps.extend(Plan(base,",".join(str((l+r)/2) for l,r in bands)).blocks()[4:])
+        steps.append(("All ports",'With Solver\n .CalculationType "TD-S"\n .StimulationPort "All"\n .StimulationMode "All"\nEnd With'))
     return BuildPlan(recipe(arr, e), steps, len(arr.xyz), 0, False)
 
 
@@ -223,6 +239,14 @@ def export(folder, arr, e):
                 indent=2,
             )
         )
+    if e.key=="station183":
+        from .station import sweep
+        with (root/"sweep.csv").open("w",newline="",encoding="utf8") as out:
+            writer=csv.writer(out)
+            writer.writerow(["pol","GHz","peak_deg","HPBW_deg","SLL_dB"])
+            for ch,label in enumerate(["P45","M45"]):
+                for freq,peak,hpbw,sll,_ in sweep(arr,ch)[1]:
+                    writer.writerow([label,freq,peak,hpbw,sll])
     notice = "CST geometry and independent ports only. Apply amplitude/phase from ports.csv separately. AF assumes isotropic elements and excludes coupling. No solver run."
     try:
         job = project(arr, e)

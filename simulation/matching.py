@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import numpy as np
+from simulation.backend import accelerated
 
 
 def synthesize(z, ref, f, kind="L", q=2.0):
@@ -54,12 +55,13 @@ def synthesize(z, ref, f, kind="L", q=2.0):
     return out
 
 
-def transform(freq, z, net):
-    f = np.asarray(freq, float)
-    if np.any(f <= 0) or not np.all(np.isfinite(f)):
+@accelerated("Phối hợp trở kháng")
+def transform(freq, z, net, *, xp):
+    f = xp.asarray(freq, float)
+    if xp.any(f <= 0) or not xp.all(xp.isfinite(f)):
         raise ValueError("Sai tần số")
-    v = np.broadcast_to(np.asarray(z, complex), f.shape).copy()
-    if not np.isfinite(v).all() or np.any(v.real <= 0):
+    v = xp.broadcast_to(xp.asarray(z, complex), f.shape).copy()
+    if not xp.isfinite(v).all() or xp.any(v.real <= 0):
         raise ValueError("Tải phải có R > 0")
     for mode, k, n in reversed(net):
         if (
@@ -71,7 +73,7 @@ def transform(freq, z, net):
             raise ValueError("L và C phải là số dương hữu hạn.")
         branch = 2j * np.pi * f * n if k == "L" else 1000 / (2j * np.pi * f * n)
         v = v + branch if mode == "S" else 1 / (1 / v + 1 / branch)
-    if not np.isfinite(v).all():
+    if not xp.isfinite(v).all():
         raise ValueError("Kết quả ngoài miền số.")
     return v
 

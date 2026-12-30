@@ -188,7 +188,7 @@ class ExtractionUiTests(unittest.TestCase):
         self.assertEqual(reader.index, 1)
         ui.tabs.setCurrentWidget(ui.recognition)
         panel = ui.recognition
-        self.assertEqual(panel.types.item(0, 0).text(), "Fractal Patch")
+        self.assertEqual(panel.types.item(0, 0).text(), "Vi dải fractal")
         row = next(i for i, h in enumerate(panel.hits) if h["page"] == 2)
         panel.sources.setCurrentCell(row, 0)
         panel.open_button.click()

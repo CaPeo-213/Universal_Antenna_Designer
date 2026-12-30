@@ -4,7 +4,7 @@
 
 Giải nén riêng, cài theo README.md. Chọn môi trường Python 64 bit có thể import cst.interface và cst.results của CST 2024. Kiểm tra hai đường dẫn trong config/cst_config.yaml. Bộ tối ưu mở DesignEnvironment trong tiến trình Python riêng, không dùng dự án đang mở trên Dashboard. Cần license solver và đủ dung lượng lưu từng dự án. Dùng đường dẫn ngắn nếu gặp lỗi đường dẫn trong CST.
 
-1. Trong **Design → Auto Design…**, nhập tần số, băng thông, gain tối thiểu, S11 tối đa và giới hạn kích thước. Chọn **Vật liệu → Kim loại**. Đế PCB chọn độc lập.
+1. Trong **Thiết kế → Auto Design…**, nhập tần số, băng thông, gain tối thiểu, S11 tối đa và giới hạn kích thước. Chọn **Vật liệu → Kim loại**. Đế PCB chọn độc lập.
 2. Bấm **Tính và chọn anten**. Chọn dòng hợp lệ. Có thể xem trước thiết kế gốc qua Simulation Setup để kiểm tra cổng. Các chỉnh sửa thủ công trong CST hoặc Simulation Setup không chuyển vào bộ tối ưu.
 3. Bấm **Optimize in CST…**. Lần đầu đặt số lượt tối đa bằng 1 rồi **Start Optimization** để kiểm tra tích hợp. Đối chiếu run_001/antenna.cst với bảng kết quả, đặc biệt đơn vị GHz, cổng 1, mặt kim loại và Gain (IEEE) dạng 3D, Abs, dBi tại f₀. Không chỉnh sửa dự án khi tiến trình đang chạy.
 4. Để tìm kích thước, chạy phiên mới với ví dụ 9 lượt, bước 3%, biên ±12%, VSWR tối đa 2. Mỗi phiên bắt đầu từ hình học Auto Design đang chọn. Dừng sau lượt này chờ lệnh CST đang thực hiện hoàn tất. Khi CST bị chặn ở hộp thoại hoặc solver không trả về, kiểm tra cửa sổ CST và Messages. Có thể dừng solver trong CST, kết quả lượt bị gián đoạn có thể không đủ để đánh giá.

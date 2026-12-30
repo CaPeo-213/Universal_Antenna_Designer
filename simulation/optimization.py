@@ -59,6 +59,7 @@ class Settings:
     minutes: int = 0
     gpu: bool = False
     gpu_count: int = 1
+    gpu_mode: str = "batch"
     update_mesh: bool = False
     port_ohm: float = 50
     feed_offset: float = 0.35
@@ -77,6 +78,7 @@ class Settings:
             or type(self.update_mesh) is not bool
             or type(self.gpu_count) is not int
             or not 1 <= self.gpu_count <= 16
+            or self.gpu_mode not in ("batch", "session")
         ):
             raise ValueError("Invalid GPU or mesh setting")
         for value, minimum, maximum in (

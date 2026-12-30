@@ -1,3 +1,5 @@
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 from gui.shared_settings import defaults_for, remember
 from materials.metals import METALS
 from pathlib import Path
@@ -32,7 +34,7 @@ class FractalDialog(ConductorDialog):
         super().__init__(window)
         self.host = window
         self.folder = Path(window.project_dir) / "antenna_designs"
-        self.setWindowTitle(f"UAD {VERSION}   /   Fractal Designer")
+        self.setWindowTitle(_vi(f"UAD {VERSION}   /   Fractal Designer"))
         self.resize(1140, 750)
         self.timer = QTimer(self)
         self.timer.setSingleShot(True)
@@ -47,31 +49,31 @@ class FractalDialog(ConductorDialog):
         scroll.setMinimumWidth(355)
         scroll.setMaximumWidth(410)
         root.addWidget(scroll)
-        side.addWidget(QLabel("<h2>Fractal Dipole   /   XY</h2>"))
+        side.addWidget(QLabel(_vi("<h2>Fractal Dipole   /   XY</h2>")))
         form = QFormLayout()
         side.addLayout(form)
         self.name = QLineEdit()
-        self.name.setPlaceholderText("Optional design name")
-        form.addRow("Name", self.name)
-        self.template = QComboBox(self)
+        self.name.setPlaceholderText(_vi("Optional design name"))
+        form.addRow(_vi("Name"), self.name)
+        self.template = _VN_QComboBox(self)
         for key, (title, _, _) in TEMPLATES.items():
             self.template.addItem(title, key)
-        form.addRow("Template", self.template)
+        form.addRow(_vi("Template"), self.template)
         self.boxes = {}
         for key, label, values in [
             ("geometry_mode", "Mode", ["automatic", "manual"]),
             ("material", "Conductor", list(METALS)),
         ]:
-            box = QComboBox()
+            box = _VN_QComboBox()
             box.addItems(values)
             self.boxes[key] = box
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
             box.currentTextChanged.connect(self.schedule)
         count = QSpinBox()
         count.setRange(0, 3)
         count.valueChanged.connect(self.schedule)
         self.boxes["order"] = count
-        form.addRow("Order", count)
+        form.addRow(_vi("Order"), count)
         labels = [
             "Frequency (GHz)",
             "Strip width (mm)",
@@ -87,13 +89,13 @@ class FractalDialog(ConductorDialog):
             box.setKeyboardTracking(False)
             box.valueChanged.connect(self.schedule)
             self.boxes[key] = box
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
         self.summary = QLabel()
         self.summary.setWordWrap(True)
         self.summary.setTextFormat(Qt.PlainText)
         side.addWidget(self.summary)
         note = QLabel(
-            "Free-space strips. Automatic sets the path length, not the resonance. Save JSON for port 1 in Simulation Setup. Generate creates geometry only."
+            _vi("Free-space strips. Automatic sets the path length, not the resonance. Save JSON for port 1 in Simulation Setup. Generate creates geometry only.")
         )
         note.setWordWrap(True)
         side.addWidget(note)
@@ -105,7 +107,7 @@ class FractalDialog(ConductorDialog):
             ("Generate Geometry in CST", self.submit, "generate_btn"),
             ("Close", self.reject, "close_btn"),
         ]:
-            button = QPushButton(label)
+            button = QPushButton(_vi(label))
             button.setAutoDefault(False)
             button.clicked.connect(fn)
             setattr(self, key, button)
@@ -114,7 +116,7 @@ class FractalDialog(ConductorDialog):
         root.addWidget(self.preview, 1)
         self.code = QPlainTextEdit()
         self.code.setReadOnly(True)
-        self.preview.tabs.addTab(self.code, "VBA")
+        self.preview.tabs.addTab(self.code, _vi("VBA"))
         self.template.currentIndexChanged.connect(self.reset)
         self.load(kind, defaults_for(self.host.project_dir,defaults(kind)), "")
 
@@ -160,13 +162,13 @@ class FractalDialog(ConductorDialog):
             self.preview.set_geometry(d)
             self.code.setPlainText(code)
             self.summary.setText(
-                f"{d['segments_per_arm']} segments per arm   /   {d['arm_length_mm']:.4f} mm\nFootprint {d['span_x_mm']:.4f} × {d['span_y_mm']:.4f} mm\nStep − width   {d['clearance_mm']:.4f} mm"
+                _vi(f"{d['segments_per_arm']} segments per arm   /   {d['arm_length_mm']:.4f} mm\nFootprint {d['span_x_mm']:.4f} × {d['span_y_mm']:.4f} mm\nStep − width   {d['clearance_mm']:.4f} mm")
             )
             self.save_btn.setEnabled(True)
             self.generate_btn.setEnabled(self.host.has_project())
             return record
         except Exception as exc:
-            self.summary.setText(str(exc))
+            self.summary.setText(_vi(str(exc)))
             self.preview.clear_preview("Check input parameters")
             self.code.clear()
             self.generate_btn.setEnabled(False)

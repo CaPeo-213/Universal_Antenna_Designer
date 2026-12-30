@@ -8,7 +8,7 @@
 
 1. Giải nén vào thư mục mới. Làm theo README.md để cài môi trường Python 3.9 x64. Kiểm tra cst_install_dir và python_api_paths trong config/cst_config.yaml với vị trí cài CST Studio Suite 2024 trên máy.
 2. Chạy main.py. Nếu muốn chẩn đoán trước, chọn CST → Detect API rồi Connect CST. Nút Generate in CST cũng tự kết nối khi chưa có kết nối.
-3. Chọn **Research → Open reconstruction…** và mở **assets/demo/reconstructed_068/design.json**. Đây là mẫu lưu từ phiên bản trước. Mẫu có 9 vùng khoét và bật lớp ground mặt sau.
+3. Chọn **Nghiên cứu → Mở mô hình dựng lại…** và mở **assets/demo/reconstructed_068/design.json**. Đây là mẫu lưu từ phiên bản trước. Mẫu có 9 vùng khoét và bật lớp ground mặt sau.
 4. Kiểm tra vật liệu, εr, tan δ, độ dày nền, PEC, lề nền và mặt kim loại. Sau khi sửa thông số, nhấn **Update preview** để mở khóa nút gửi.
 5. Giữ tùy chọn **Merge edge-connected PEC in CST** nếu muốn hợp nhất các khối liền nhau. Mở 3D stack rồi nhấn **Generate in CST** ở góc dưới bên phải.
 6. Chọn tên dự án mới, ví dụ D:\Universal_Antenna_Designer\projects\Sierpinski_069.cst. Kiểm tra bảng tóm tắt và nhấn Yes. CST có thể mất thời gian khởi động hoặc xử lý phép hợp khối. Đợi thông báo hoàn tất.
@@ -16,7 +16,7 @@
 
 ## Dựng từ bài báo của bạn
 
-Mở Research → Open PDF… → Extract PDF → Geometry. Kiểm tra Region mask, sau đó vào Dimension Mapping. Chọn đúng hình, xác nhận tỷ lệ hoặc nhập mốc chuẩn nếu cần. Bấm Reconstruct 2D / 3D… → Update preview → Generate in CST. Dùng assets/demo/demo_dimensions.pdf trang 1 để thử quy trình này. Tỷ lệ chưa xác định hoặc đang mâu thuẫn sẽ khóa bước dựng hình. Không dùng hình không đúng tỷ lệ để suy ra kích thước chế tạo.
+Mở Nghiên cứu → Open PDF… → Extract PDF → Geometry. Kiểm tra Region mask, sau đó vào Dimension Mapping. Chọn đúng hình, xác nhận tỷ lệ hoặc nhập mốc chuẩn nếu cần. Bấm Reconstruct 2D / 3D… → Update preview → Generate in CST. Dùng assets/demo/demo_dimensions.pdf trang 1 để thử quy trình này. Tỷ lệ chưa xác định hoặc đang mâu thuẫn sẽ khóa bước dựng hình. Không dùng hình không đúng tỷ lệ để suy ra kích thước chế tạo.
 
 ## UAD gửi và lưu gì?
 

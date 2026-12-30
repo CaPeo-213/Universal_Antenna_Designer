@@ -1,4 +1,6 @@
 """Review source, calculations and overrides before staging any scale."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
@@ -28,7 +30,7 @@ class EquationView(QWidget):
         self.summary = QLabel()
         self.summary.setWordWrap(True)
         layout.addWidget(self.summary)
-        self.sources = QComboBox()
+        self.sources = _VN_QComboBox()
         self.sources.setMinimumContentsLength(26)
         self.sources.setSizeAdjustPolicy(
             QComboBox.AdjustToMinimumContentsLengthWithIcon
@@ -36,7 +38,7 @@ class EquationView(QWidget):
         top = QHBoxLayout()
         layout.addLayout(top)
         top.addWidget(self.sources, 1)
-        go = QPushButton("Mở trang gốc")
+        go = QPushButton(_vi("Mở trang gốc"))
         go.clicked.connect(self.jump)
         top.addWidget(go)
         split = QSplitter()
@@ -60,18 +62,18 @@ class EquationView(QWidget):
         split.setSizes([660, 330])
         self.edit = QLineEdit()
         self.edit.setPlaceholderText(
-            "Nhập bổ sung, ví dụ   Z0=50; Redge=250; W1=9.5   •   mm, GHz, Ω"
+            _vi("Nhập bổ sung, ví dụ   Z0=50; Redge=250; W1=9.5   •   mm, GHz, Ω")
         )
         bar = QHBoxLayout()
         layout.addLayout(bar)
         bar.addWidget(self.edit, 1)
-        btn = QPushButton("Tính lại")
+        btn = QPushButton(_vi("Tính lại"))
         btn.clicked.connect(self.recalc)
         bar.addWidget(btn)
-        reset = QPushButton("Đặt lại")
+        reset = QPushButton(_vi("Đặt lại"))
         reset.clicked.connect(self.reset)
         bar.addWidget(reset)
-        self.stage = QPushButton("Đưa sang Dimension Mapping")
+        self.stage = QPushButton(_vi("Đưa sang Dimension Mapping"))
         self.stage.clicked.connect(self.transfer)
         bar.addWidget(self.stage)
         self.edit.returnPressed.connect(self.recalc)
@@ -79,7 +81,7 @@ class EquationView(QWidget):
         self.sources.currentIndexChanged.connect(self.show_source)
         self.table.currentCellChanged.connect(self.pick)
         note = QLabel(
-            "Đối chiếu OCR và công thức mẫu với trang gốc. Khi chuyển kích thước, kiểm tra hình, chi tiết và trục trước khi bấm Apply scale."
+            _vi("Đối chiếu OCR và công thức mẫu với trang gốc. Khi chuyển kích thước, kiểm tra hình, chi tiết và trục trước khi bấm Apply scale.")
         )
         note.setWordWrap(True)
         layout.addWidget(note)
@@ -146,7 +148,7 @@ class EquationView(QWidget):
                 for x in self.report["facts"]
                 if x["key"] == k
             )
-        self.details.setPlainText(desc)
+        self.details.setPlainText(_vi(desc))
 
     def reset(self):
         self.edit.clear()
@@ -163,13 +165,13 @@ class EquationView(QWidget):
             self.applied = self.edit.text()
             self.refresh()
         except (ValueError, ArithmeticError) as exc:
-            QMessageBox.warning(self, "Kiểm tra biến", str(exc))
+            QMessageBox.warning(self, _vi("Kiểm tra biến"), _vi(str(exc)))
 
     def refresh(self):
         report = self.report
         r = report["solution"]
         self.summary.setText(
-            f'{len(report["formulas"])} công thức hỗ trợ   •   {len(r["calculated"])} kết quả   •   {len(r["conflicts"])} biến có nhiều giá trị. Dữ liệu nhập tay được ưu tiên, sau đó đến số liệu bài báo.'
+            _vi(f'{len(report["formulas"])} công thức hỗ trợ   •   {len(r["calculated"])} kết quả   •   {len(r["conflicts"])} biến có nhiều giá trị. Dữ liệu nhập tay được ưu tiên, sau đó đến số liệu bài báo.')
         )
         self.keys = sorted(set(r["selected"]) | set(r["errors"]) | set(r["conflicts"]))
         rows = []
@@ -212,7 +214,7 @@ class EquationView(QWidget):
             self.sources.setCurrentIndex(index)
         else:
             self.sources.setCurrentIndex(-1)
-            self.details.setPlainText(self.report["solution"]["notes"].get(k, ""))
+            self.details.setPlainText(_vi(self.report["solution"]["notes"].get(k, "")))
         self.stage.setEnabled(
             self.edit.text() == self.applied
             and UNITS.get(k, "mm") == "mm"
@@ -224,11 +226,11 @@ class EquationView(QWidget):
         if not panel.item or not panel.item["parts"]:
             QMessageBox.information(
                 self,
-                "Dimension Mapping",
-                "Chọn một hình đã phân vùng ở Geometry trước.",
+                _vi("Dimension Mapping"),
+                _vi("Chọn một hình đã phân vùng ở Geometry trước."),
             )
             return
         k = self.keys[self.table.currentRow()]
         panel.reference.setCurrentIndex(0)
-        panel.mm.setText(f'{self.report["solution"]["selected"][k]:.12g}')
+        panel.mm.setText(_vi(f'{self.report["solution"]["selected"][k]:.12g}'))
         self.host.tabs.setCurrentWidget(panel)

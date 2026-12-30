@@ -79,15 +79,15 @@ class StabilityTests(unittest.TestCase):
                     for i in range(w.groups.count())
                 }
                 self.assertEqual(
-                    [b.text() for b in groups["Design"]],
-                    ["Antenna Library", "Matching Network…", "Sweep JSON…", "RF Filters…", "Auto Design…", "New CAD sketch…", "Material Manager", "Simulation Setup"],
+                    [b.text() for b in groups["Thiết kế"]],
+                    ["Thư viện anten", "Phối hợp trở kháng…", "Quét từ JSON…", "Bộ lọc RF…", "Thiết kế tự động…", "Phác thảo CAD mới…", "Quản lý vật liệu", "Thiết lập mô phỏng"],
                 )
                 self.assertIn(w.btn_patch, groups["VBA"])
                 self.assertFalse(w.btn_patch.isEnabled())
-                groups["Design"][0].click()
+                groups["Thiết kế"][0].click()
                 self.assertEqual(w.tabs.currentWidget().kind, "library")
                 self.assertEqual(w.show_library().items.count(), len(REGISTRY.search()) + len(EXTRA))
-                groups["Design"][0].click()
+                groups["Thiết kế"][0].click()
                 self.assertEqual(w.tabs.count(), 2)
             finally:
                 dispose_window(w)

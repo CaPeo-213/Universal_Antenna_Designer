@@ -8,7 +8,7 @@ python -m unittest tests.test_stages -v
 python main.py
 ```
 
-1. Chọn **Research → Extract PDF**, trích xuất lại PPEECS_24041_OF.pdf.
+1. Chọn **Nghiên cứu → Extract PDF**, trích xuất lại PPEECS_24041_OF.pdf.
 2. Mở **Antenna Variants**, chọn từng mẫu trong danh sách. Chọn dòng số đo để xem khung xanh quanh nhãn gốc. Đổi sang **Hình học tách được** để kiểm tra biên kim loại. Các dòng công thức không có khung ảnh riêng.
 3. **Mở Dimension Mapping** chuyển sang đúng mẫu để xem hiệu chuẩn hoặc tạo bản dựng thử. Kiểm tra đơn vị, tỷ lệ và vị trí đường cấp trước khi dùng. Số đo trên hình có thể khác kích thước mô hình do làm tròn pixel.
 4. **Export all…** xuất cả antenna_variants.csv. Cột box dùng tọa độ pixel trái, trên, phải, dưới của ảnh nhãn riêng. Số hình CSV là thứ tự vùng đã tách trên trang. Tra chú thích để biết số hình trong bài.

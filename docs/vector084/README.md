@@ -8,7 +8,7 @@ python -m unittest tests.test_vector83 tests.test_vector84 -v
 python main.py
 ```
 
-1. Chọn **Research → Open reconstruction…** rồi mở `assets/demo/vector083/Antenna-1-d/design.json`.
+1. Chọn **Nghiên cứu → Mở mô hình dựng lại…** rồi mở `assets/demo/vector083/Antenna-1-d/design.json`.
 2. Nếu dùng thiết kế dạng khối, chọn Vector ở mục CST. Sau khi sửa thông số, nhấn **Update preview** để mở lại nút **So sánh vector…**.
 3. Đặt ngưỡng và chọn tiêu chí. **Ít đỉnh nhất** phù hợp khi cần giảm kích thước đường bao. **Ít cạnh xiên khi giảm đỉnh** dùng cho hình nhiều góc vuông. Chế độ này xét các mức giảm được số đỉnh so với 0 px khi có thể, rồi ưu tiên ít cạnh xiên. Tránh dùng tiêu chí này nếu mẫu có nhiều cạnh nghiêng chủ ý.
 4. Chọn từng dòng, dùng kính lúp xem kỹ vùng cấp nguồn và khe hẹp. Màu xanh lục chỉ phần kim loại thêm vào, đỏ chỉ phần mất đi. Nút **Áp dụng dòng đang chọn** sử dụng dòng bạn chọn, kể cả khi vượt ngưỡng gợi ý. **Hủy** giữ nguyên thiết kế.

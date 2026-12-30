@@ -149,7 +149,7 @@ class Matching(unittest.TestCase):
                     tabs = l.preview.tabs
                     self.assertEqual(
                         [tabs.tabText(i) for i in range(tabs.count())],
-                        ["TOP", "3D Model", "BOTTOM", "FRONT", "Dimensions", "VBA"],
+                        ["Mặt trên", "Mô hình 3D", "Mặt dưới", "Mặt trước", "Kích thước", "VBA"],
                     )
                     self.assertTrue(l.preview.figure2d.axes[0].patches)
                     with patch.object(w, "open_matching") as fn:

@@ -1,3 +1,5 @@
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 from materials.metals import METALS
 import math
 from pathlib import Path
@@ -77,7 +79,7 @@ class PatchDialog(QDialog):
             / "antenna_designs"
         )
 
-        self.setWindowTitle(f"UAD v{VERSION} - Parameter & Design Manager")
+        self.setWindowTitle(_vi(f"UAD v{VERSION} - Parameter & Design Manager"))
 
         self.resize(1350, 850)
 
@@ -111,18 +113,18 @@ class PatchDialog(QDialog):
 
         toolbar = QHBoxLayout()
 
-        self.name_edit = QLineEdit("Untitled Patch")
+        self.name_edit = QLineEdit("Anten vi dải chưa đặt tên")
 
-        self.btn_open = QPushButton("Open Design")
+        self.btn_open = QPushButton(_vi("Open Design"))
 
-        self.btn_save = QPushButton("Save Design")
+        self.btn_save = QPushButton(_vi("Save Design"))
 
-        toolbar.addWidget(QLabel("Design Name:"))
+        toolbar.addWidget(QLabel(_vi("Design Name:")))
 
         toolbar.addWidget(self.name_edit, 1)
         toolbar.addWidget(self.btn_open)
         toolbar.addWidget(self.btn_save)
-        self.optimize_btn = QPushButton("Optimize in CST…")
+        self.optimize_btn = QPushButton(_vi("Optimize in CST…"))
         self.optimize_btn.setAutoDefault(False)
         self.optimize_btn.clicked.connect(self.optimize)
         toolbar.addWidget(self.optimize_btn)
@@ -138,11 +140,11 @@ class PatchDialog(QDialog):
         left = QWidget()
         left_layout = QVBoxLayout(left)
 
-        parameter_group = QGroupBox("Antenna Parameters")
+        parameter_group = QGroupBox(_vi("Antenna Parameters"))
 
         form = QFormLayout(parameter_group)
 
-        self.antenna_type = QComboBox()
+        self.antenna_type = _VN_QComboBox()
 
         for name in PatchRegistry.available_types():
             if name not in GEOMETRY_FIELDS:
@@ -158,15 +160,15 @@ class PatchDialog(QDialog):
 
             self.antenna_type.setCurrentIndex(index)
 
-        self.material = QComboBox()
+        self.material = _VN_QComboBox()
 
-        form.addRow("Antenna Type:", self.antenna_type)
+        form.addRow(_vi("Antenna Type:"), self.antenna_type)
 
-        form.addRow("Substrate Material:", self.material)
+        form.addRow(_vi("Substrate Material:"), self.material)
 
-        self.metal = QComboBox()
+        self.metal = _VN_QComboBox()
         self.metal.addItems(list(METALS))
-        form.addRow("Conductor:", self.metal)
+        form.addRow(_vi("Conductor:"), self.metal)
         self.base_boxes = {}
 
         for key, label, value, minimum, maximum, decimals in self.BASE_FIELDS:
@@ -174,16 +176,16 @@ class PatchDialog(QDialog):
 
             self.base_boxes[key] = spin
 
-            form.addRow(label + ":", spin)
+            form.addRow(_vi(label + ":"), spin)
 
         left_layout.addWidget(parameter_group)
 
         # GEOMETRY MODE
-        geometry_group = QGroupBox("Geometry Parameters (mm)")
+        geometry_group = QGroupBox(_vi("Geometry Parameters (mm)"))
 
         geometry_layout = QVBoxLayout(geometry_group)
 
-        self.mode = QComboBox()
+        self.mode = _VN_QComboBox()
 
         self.mode.addItem("Automatic Design", "automatic")
 
@@ -207,7 +209,7 @@ class PatchDialog(QDialog):
 
                 spin.setSingleStep(0.1)
 
-                geometry_form.addRow(self.GEOMETRY_LABELS[key] + ":", spin)
+                geometry_form.addRow(_vi(self.GEOMETRY_LABELS[key] + ":"), spin)
 
                 boxes[key] = spin
 
@@ -225,7 +227,7 @@ class PatchDialog(QDialog):
 
         left_layout.addWidget(self.material_info)
 
-        result_group = QGroupBox("Calculated / Resolved Dimensions")
+        result_group = QGroupBox(_vi("Calculated / Resolved Dimensions"))
 
         result_layout = QVBoxLayout(result_group)
 
@@ -247,7 +249,7 @@ class PatchDialog(QDialog):
 
         right_layout.addWidget(self.preview_widget, 1)
 
-        self.preview_status = QLabel("Calculating geometry...")
+        self.preview_status = QLabel(_vi("Calculating geometry..."))
 
         self.preview_status.setWordWrap(True)
 
@@ -271,7 +273,7 @@ class PatchDialog(QDialog):
 
             self.generate_button = buttons.button(QDialogButtonBox.StandardButton.Ok)
 
-            self.generate_button.setText("Generate in CST")
+            self.generate_button.setText(_vi("Generate in CST"))
 
             buttons.accepted.connect(self.accept)
 
@@ -279,7 +281,7 @@ class PatchDialog(QDialog):
             buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
 
             root.addWidget(
-                QLabel("Offline design mode. Save the design before closing.")
+                QLabel(_vi("Offline design mode. Save the design before closing."))
             )
 
         buttons.rejected.connect(self.reject)
@@ -369,7 +371,7 @@ class PatchDialog(QDialog):
         else:
             message = f"Substrate: {self.material.currentText()}"
 
-        self.material_info.setText(message + "\nMetal: " + self.metal.currentText())
+        self.material_info.setText(_vi(message + "\nMetal: " + self.metal.currentText()))
 
     # =====================================================
     # EVENTS
@@ -427,9 +429,9 @@ class PatchDialog(QDialog):
             except Exception as error:
                 QMessageBox.warning(
                     self,
-                    "Manual Geometry",
-                    "Could not initialize from the automatic "
-                    f"design. Enter valid dimensions.\n\n{error}",
+                    _vi("Manual Geometry"),
+                    _vi("Could not initialize from the automatic "
+                    f"design. Enter valid dimensions.\n\n{error}"),
                 )
 
         self.update_mode_controls()
@@ -463,7 +465,7 @@ class PatchDialog(QDialog):
         if self.generate_button is not None:
             self.generate_button.setEnabled(False)
 
-        self.preview_status.setText("Updating preview...")
+        self.preview_status.setText(_vi("Updating preview..."))
 
         self.timer.start()
 
@@ -477,7 +479,7 @@ class PatchDialog(QDialog):
 
     def get_design_name(self):
 
-        return self.name_edit.text().strip() or "Untitled Patch"
+        return self.name_edit.text().strip() or "Anten vi dải chưa đặt tên"
 
     def get_material_name(self):
 
@@ -553,15 +555,16 @@ class PatchDialog(QDialog):
                     if isinstance(value, (int, float))
                     else f"{key}: {value}"
                 )
-                for key, value in dimensions.items()
+                for raw, value in dimensions.items()
+                for key in [raw.replace("_", " ")]
             ]
 
-            self.result_view.setPlainText("\n".join(lines))
+            self.result_view.setPlainText(_vi("\n".join(lines)))
 
             self.preview_status.setText(
-                f"{dimensions['geometry_mode'].title()} mode"
+                _vi(f"{dimensions['geometry_mode'].title()} mode"
                 f" | {len(solids)} objects"
-                " | Preview ready"
+                " | Preview ready")
             )
 
             self.preview_status.setStyleSheet("color: #4DE09A;")
@@ -578,9 +581,9 @@ class PatchDialog(QDialog):
 
             self.preview_widget.clear_preview("Invalid geometry")
 
-            self.result_view.setPlainText(str(error))
+            self.result_view.setPlainText(_vi(str(error)))
 
-            self.preview_status.setText(f"Geometry error: {error}")
+            self.preview_status.setText(_vi(f"Geometry error: {error}"))
 
             self.preview_status.setStyleSheet("color: #FF6666;")
 
@@ -621,7 +624,7 @@ class PatchDialog(QDialog):
             default_path = self.loaded_path or self.design_dir / "patch_design.json"
 
             path, _ = QFileDialog.getSaveFileName(
-                self, "Save Antenna Design", str(default_path), "UAD Design (*.json)"
+                self, _vi("Save Antenna Design"), str(default_path), _vi("UAD Design (*.json)")
             )
 
             if not path:
@@ -634,8 +637,8 @@ class PatchDialog(QDialog):
             if overwrite:
                 confirm = QMessageBox.question(
                     self,
-                    "Overwrite Design",
-                    f"Replace existing design?\n{path}",
+                    _vi("Overwrite Design"),
+                    _vi(f"Replace existing design?\n{path}"),
                     QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                     QMessageBox.StandardButton.No,
                 )
@@ -656,11 +659,11 @@ class PatchDialog(QDialog):
             )
 
             QMessageBox.information(
-                self, "Design Manager", f"Design saved:\n{self.loaded_path}"
+                self, _vi("Design Manager"), _vi(f"Design saved:\n{self.loaded_path}")
             )
 
         except Exception as error:
-            QMessageBox.critical(self, "Save Design Error", str(error))
+            QMessageBox.critical(self, _vi("Save Design Error"), _vi(str(error)))
 
     # =====================================================
     # OPEN DESIGN
@@ -752,7 +755,7 @@ class PatchDialog(QDialog):
     def open_design(self):
 
         path, _ = QFileDialog.getOpenFileName(
-            self, "Open Antenna Design", str(self.design_dir), "UAD Design (*.json)"
+            self, _vi("Open Antenna Design"), str(self.design_dir), _vi("UAD Design (*.json)")
         )
 
         if not path:
@@ -766,12 +769,12 @@ class PatchDialog(QDialog):
 
                 QMessageBox.information(
                     self,
-                    "Design Manager",
-                    "Design loaded successfully.\nGeometry has been recalculated.",
+                    _vi("Design Manager"),
+                    _vi("Design loaded successfully.\nGeometry has been recalculated."),
                 )
 
         except Exception as error:
-            QMessageBox.critical(self, "Open Design Error", str(error))
+            QMessageBox.critical(self, _vi("Open Design Error"), _vi(str(error)))
 
     # =====================================================
     # GENERATE CST MODEL

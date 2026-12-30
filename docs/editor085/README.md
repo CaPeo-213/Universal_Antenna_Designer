@@ -10,7 +10,7 @@ python main.py
 
 ## Thử với khe U
 
-1. Mở **Research → Open reconstruction…** và chọn `assets/demo/vector083/shapes/design.json`. Với bản dựng từ PDF khác, chọn chế độ **Vector** trong mục **CST** rồi nhấn **Update preview**.
+1. Mở **Nghiên cứu → Mở mô hình dựng lại…** và chọn `assets/demo/vector083/shapes/design.json`. Với bản dựng từ PDF khác, chọn chế độ **Vector** trong mục **CST** rồi nhấn **Update preview**.
 2. Nhấn **Chỉnh hình học…** và chọn **TOP • Vùng 1 • Khe 1**. Chỉnh W thành 7,5 mm và H thành 13 mm, rồi nhấn **Đổi kích thước khe quanh tâm**. Dùng dấu thập phân theo cài đặt Windows.
 3. Nhấn **Áp dụng**. Xem lại thẻ 2D và 3D. Nhấn **Export model…** để lưu thiết kế. Đóng cửa sổ dựng hình trước khi xuất sẽ mất thay đổi chưa lưu.
 4. Mở lại design.json trong thư mục vừa xuất. Có thể đối chiếu với `assets/demo/editor085/design.json` đã chỉnh sẵn. Dùng bản 0.8.5 để mở các bản sửa vì bản cũ có thể bỏ qua trường edited_mm.

@@ -10,7 +10,7 @@ py -3.9 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-Chọn **Design → Antenna Library** hoặc **Ctrl+L**, rồi nhấn **Fractal Pro…** ở bên phải bộ lọc nhóm. 61 mẫu của thư viện cũ vẫn nằm trong danh sách. Công cụ mới có bộ tham số riêng.
+Chọn **Thiết kế → Thư viện anten** hoặc **Ctrl+L**, rồi nhấn **Fractal Pro…** ở bên phải bộ lọc nhóm. 61 mẫu của thư viện cũ vẫn nằm trong danh sách. Công cụ mới có bộ tham số riêng.
 
 ![Cửa sổ thiết kế](designer.png)
 
@@ -45,7 +45,7 @@ Các mẫu dùng đồng TOP, một lớp điện môi và ground đặc. P1 là
 
 - **Generate in CST…** sử dụng kết nối CST có sẵn của UAD. Chọn đường dẫn project .cst mới và xác nhận. UAD gửi vật liệu, hình học, cổng, cấu hình Time Domain, dải 0,8 f₀ đến 1,2 f₀ và biên mở. Không tự chạy solver.
 - **geometry.bas** chỉ dựng hình. **fractal_setup.bas** đã bao gồm hình học và phần thiết lập CST. Chọn một macro cho mỗi project 3D trống để tránh tạo trùng.
-- **design.json** lưu hình học UAD. Mở trong Research → Open reconstruction… nếu cần chỉnh trực tiếp. Khi chỉnh, giữ điểm cấp trên đồng. Nếu đã sửa đường bao thủ công, mở lại bằng Open reconstruction… để giữ các thay đổi. Mở cấu hình trong Fractal Pro sẽ dựng lại từ quy tắc gốc.
+- **design.json** lưu hình học UAD. Mở trong Nghiên cứu → Mở mô hình dựng lại… nếu cần chỉnh trực tiếp. Khi chỉnh, giữ điểm cấp trên đồng. Nếu đã sửa đường bao thủ công, mở lại bằng Open reconstruction… để giữ các thay đổi. Mở cấu hình trong Fractal Pro sẽ dựng lại từ quy tắc gốc.
 - **fractal.json** lưu cấu hình sinh hình. OBJ, DXF và PNG dùng để đối chiếu mô hình.
 - Các ví dụ ở assets/demo/fractal120. Sierpinski, Custom và Peano có đầy đủ gói xuất. Năm thư mục còn lại có cấu hình để dựng lại.
 

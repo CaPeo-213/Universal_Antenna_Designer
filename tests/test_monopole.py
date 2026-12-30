@@ -219,7 +219,7 @@ class UiTests(unittest.TestCase):
         ui.load(record["antenna_type"], record["parameters"], record["name"])
         sim = Setup(self.w)
         sim.load_file(path)
-        self.assertIn("Monopole Z", sim.status.text())
+        self.assertIn("Đơn cực Z", sim.status.text())
         self.assertIn("With DiscretePort", sim.code.toPlainText())
         self.assertFalse(sim.prepare_button.isEnabled())
 

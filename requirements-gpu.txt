@@ -1,0 +1,3 @@
+# Optional CUDA 12.x (Python 3.9–3.13, Windows x64). Install CUDA Toolkit/runtime 12.x + compatible NVIDIA driver first.
+# Do not install with cupy or cupy-cuda11x in the same environment.
+cupy-cuda12x==13.4.0

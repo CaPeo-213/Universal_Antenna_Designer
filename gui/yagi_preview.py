@@ -1,4 +1,5 @@
 """XZ projection and a rotatable model. Colours identify the rod roles."""
+from core.vi import vi as _vi
 
 import numpy as np
 from matplotlib.patches import Rectangle
@@ -29,7 +30,7 @@ def draw(widget, d):
         top.add_patch(Rectangle((x - r, a), 2 * r, b - a, fc=color, ec=color))
         if name != "Driven_N":
             label = "R" if x < 0 else "DE" if x == 0 else "D" + str(int(name[-2:]))
-            top.text(x, b + height * 0.06, label, ha="center", color=color, fontsize=8)
+            top.text(x, b + height * 0.06, _vi(label), ha="center", color=color, fontsize=8)
         if x == 0:
             detail.add_patch(Rectangle((a, -r), b - a, 2 * r, color=color))
         rings = [
@@ -77,7 +78,7 @@ def draw(widget, d):
     ax.set_yticks([0])
     ax.view_init(elev=22, azim=-65)
     ax.set_title(
-        f"Yagi-Uda   /   {d['element_count']} elements   /   {d['material']}",
+        _vi(f"Yagi-Uda   /   {d['element_count']} elements   /   {d['material']}"),
         color=widget.TEXT_COLOR,
     )
     widget.canvas3d.draw_idle()

@@ -3,6 +3,7 @@
 import csv, json, math
 from pathlib import Path
 import numpy as np
+from simulation.backend import accelerated
 
 BANDS = (
     (758, 788),
@@ -81,9 +82,10 @@ def grid(kind, low, high, **_):
     return np.unique(np.r_[np.geomspace(cutoff / 10, cutoff * 10, 1801), cutoff])
 
 
-def response(mhz, stages, z0):
-    w = 2 * np.pi * np.asarray(mhz) * 1e6
-    if not np.isfinite(w).all() or np.any(w <= 0) or not 1 <= z0 <= 1000:
+@accelerated("Bộ lọc LC lý tưởng")
+def response(mhz, stages, z0, *, xp):
+    w = 2 * np.pi * xp.asarray(mhz, dtype=xp.float64) * 1e6
+    if not xp.isfinite(w).all() or xp.any(w <= 0) or not 1 <= z0 <= 1000:
         raise ValueError("Sai tần số hoặc Z₀")
     a, b, c, d = 1.0, 0.0, 0.0, 1.0
     for mode, l, cap in stages:
@@ -102,7 +104,7 @@ def response(mhz, stages, z0):
             a, c = a + b * y, c + d * y
     den = a + b / z0 + c * z0 + d
     out = ((a + b / z0 - c * z0 - d) / den, 2 / den, (-a + b / z0 - c * z0 + d) / den)
-    if not np.isfinite(out).all():
+    if not all(bool(xp.isfinite(x).all()) for x in out):
         raise ValueError("Ngoài miền tính toán")
     return out
 

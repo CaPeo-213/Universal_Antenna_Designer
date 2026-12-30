@@ -13,7 +13,7 @@ Bảng có văn bản đọc được trực tiếp bằng PyMuPDF. Để xử l
 
 ## Thử với dữ liệu mẫu
 
-1. Chọn **Research → Extract PDF** và mở lại PDF cần đọc. Thử trước với **assets/demo/demo_mapping_079.pdf**.
+1. Chọn **Nghiên cứu → Extract PDF** và mở lại PDF cần đọc. Thử trước với **assets/demo/demo_mapping_079.pdf**.
 2. Vào **Auto Mapping → Bảng kích thước**. Mẫu có Wsub 60 mm, Lsub 40 mm và Wf 3,2 mm. Bảng dọc, hàng ký hiệu trên hàng giá trị và các cặp ký hiệu cạnh giá trị đều được hỗ trợ. Ưu tiên ô PDF có đơn vị. Một ô có thể chưa ghép nếu chưa phân tách được chi tiết.
 3. Trong **Liên kết hình học**, chọn một dòng. Vạch hồng biểu thị khoảng đo trên hình đã phân đoạn. Mẫu ghép hai trục đế và cho xấp xỉ 12,5 px/mm. Chọn **Xem trang PDF** để kiểm tra chú thích. Số hình ở đây là thứ tự ảnh được tách trong trang.
 4. **Sửa ô OCR** cho phép nhập lại dạng Ws = 24 mm khi nhận nhầm ký hiệu hoặc dấu thập phân. OCR* chỉ ô đã sửa. Chứng cứ gốc vẫn được giữ. Nếu thiếu đơn vị, chỉ bổ sung khi có căn cứ cho cả bảng hoặc hình. Đơn vị đã in sẵn được giữ nguyên. Trường hợp suy luận mm dựa trên ít nhất hai giá trị khớp ở hai trục được đánh dấu trong mô tả.

@@ -21,7 +21,7 @@ Hàng thông số giữ nguyên vị trí. Với 42 mẫu phẳng Pro, sửa gi�
 
 ## Phối hợp trở kháng
 
-Vào **Design → Matching Network…** hoặc chọn **Matching…** trong thư viện để lấy f₀ của mẫu. Hình học không tự cung cấp trở kháng. Giá trị 25 − j15 Ω khi mở là ví dụ. Nhập Z tải tại mặt phẳng nối anten hoặc nạp S11 phức từ CST/VNA đã quy chiếu về mặt phẳng đó.
+Vào **Thiết kế → Phối hợp trở kháng…** hoặc chọn **Matching…** trong thư viện để lấy f₀ của mẫu. Hình học không tự cung cấp trở kháng. Giá trị 25 − j15 Ω khi mở là ví dụ. Nhập Z tải tại mặt phẳng nối anten hoặc nạp S11 phức từ CST/VNA đã quy chiếu về mặt phẳng đó.
 
 1. Chọn f₀ (GHz), trở kháng nguồn thực Z₀ (Ω), kiểu L, π hoặc T. Với tải nhập tay, R và X giữ cố định trong dải quét. Quét ±30% tương ứng 0,7–1,3 lần f₀.
 2. Nhấn **Tính mạng phối hợp**, chọn nghiệm, xem S11, Smith Chart và Sơ đồ mạch. Các nhánh đi từ nguồn đến anten. Nhánh song song nối xuống mass. L dùng nH, C dùng pF. Nhánh có điện kháng hoặc điện nạp yêu cầu bằng 0 được lược bỏ.

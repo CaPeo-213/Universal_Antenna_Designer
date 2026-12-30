@@ -4,6 +4,7 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
+from core.model_contract import validate_record, validate_history
 
 from antennas.dipole.model import TEMPLATES, endpoints
 from antennas.fractal.model import TEMPLATES as FRACTALS
@@ -172,6 +173,19 @@ class Run:
         self.step = ""
         self.path = None
 
+    @classmethod
+    def adopt(cls, controller):
+        """Use the current saved project; caller must review solver/ports first."""
+        run = cls(controller)
+        if controller.project is None or not controller.project_path:
+            raise RuntimeError("Cần mở dự án CST đã lưu.")
+        run.path = Path(controller.project_path).resolve()
+        if not run.path.is_file() or run.path.suffix.lower() != ".cst":
+            raise FileNotFoundError(str(run.path))
+        run.project = controller.project
+        run.state = "submitted"
+        return run
+
     def prepare(self, path, geometry, simulation, record):
         if self.state != "new":
             raise RuntimeError("Use a fresh project for each attempt")
@@ -205,6 +219,8 @@ class Run:
                 )
             ]
         ) + simulation.blocks()
+        validate_record(record)
+        validate_history(commands)
         data = dict(
             design=record,
             simulation=vars(simulation),
@@ -239,7 +255,7 @@ class Run:
                 json.dump(data, f, ensure_ascii=False, indent=2, allow_nan=False)
             temp.replace(log)
 
-    def solve(self):
+    def solve(self, gpu_count=0):
         if self.state != "submitted" or self.controller.project is not self.project:
             raise RuntimeError("Prepare and review the same project first")
         model = getattr(self.project, "model3d", None)
@@ -248,14 +264,32 @@ class Run:
         method = getattr(model, "run_solver", None)
         if not callable(method):
             raise RuntimeError("run_solver unavailable. Start the solver in CST.")
+        if type(gpu_count) is not int or not 0 <= gpu_count <= 16:
+            raise ValueError("Số GPU không hợp lệ")
         self.state = "running"
         try:
-            if method() is False:
-                raise RuntimeError("Solver returned False. Check CST Messages.")
-            self.state = "returned"
-            self.controller.save_project()
-        except Exception:
+            from simulation.telemetry import measured
+            if gpu_count:
+                from simulation.acceleration import configure_session_gpu, append_event
+                log = self.path.with_suffix(".gpu.jsonl")
+                append_event(log, "requested", method="api-session", gpu_count=gpu_count, gpu_verified=False)
+                configure_session_gpu(self.controller, gpu_count)
+                self.controller.save_project()
+            with measured(self.controller, "CST Simulation", self.path,
+                          "api-gpu-request" if gpu_count else "api-default", gpu_count):
+                if method() is False:
+                    raise RuntimeError("Solver returned False. Check CST Messages.")
+                self.state = "returned"
+                self.controller.save_project()
+            if gpu_count:
+                append_event(log, "returned", method="api-session", gpu_count=gpu_count, gpu_verified=False)
+        except Exception as exc:
             self.state = "solver error"
+            if gpu_count:
+                try:
+                    append_event(self.path.with_suffix(".gpu.jsonl"), "error", method="api-session", detail=str(exc), gpu_verified=False)
+                except OSError:
+                    pass
             raise
 
 

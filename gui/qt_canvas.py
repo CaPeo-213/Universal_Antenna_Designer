@@ -1,4 +1,5 @@
 """Keep the Qt owner alive during deferred Matplotlib rendering."""
+from core.vi import vi as _vi
 
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from shiboken6 import isValid
@@ -26,7 +27,7 @@ class PreviewCanvas(FigureCanvasQTAgg):
             return
         self._pan_anchor = None
         self.setToolTip(
-            "Lăn chuột để zoom tại con trỏ • Kéo nút giữa để dịch • Nhấp đúp nút giữa để đặt lại"
+            _vi("Lăn chuột để zoom tại con trỏ • Kéo nút giữa để dịch • Nhấp đúp nút giữa để đặt lại")
         )
         self.mpl_connect("draw_event", self._init_navigation)
         self.mpl_connect("scroll_event", self._wheel)

@@ -1,4 +1,7 @@
+from gui.vi_qt import toolbar as _toolbar
 """Parameter and constraint authoring for reconstructed copper."""
+from core.vi import vi as _vi, labels as _labels
+from gui.vi_qt import Choice as _VN_QComboBox
 
 import csv
 from copy import deepcopy
@@ -59,11 +62,11 @@ def dimension(ax, data, r):
             ax.plot(*zip(c, d), color="#92400e", lw=2)
     mid = (np.asarray(a) + b) / 2
     ax.annotate(
-        "", xy=a, xytext=b, arrowprops=dict(arrowstyle="<->", color="#6d28d9", lw=1.6)
+        _vi(""), xy=a, xytext=b, arrowprops=dict(arrowstyle="<->", color="#6d28d9", lw=1.6)
     )
     vertical = abs(a[1] - b[1]) > abs(a[0] - b[0])
     ax.annotate(
-        text,
+        _vi(text),
         mid,
         xytext=(10, 0) if vertical else (0, 10),
         textcoords="offset points",
@@ -88,7 +91,7 @@ def spin():
 class ParameterDialog(QDialog):
     def __init__(self, parent, p):
         super().__init__(parent)
-        self.setWindowTitle("UAD • Tham số hình học")
+        self.setWindowTitle(_vi("UAD • Tham số hình học"))
         self.resize(1160, 735)
         self.p = dict(p)
         self.spec = deepcopy(
@@ -106,12 +109,12 @@ class ParameterDialog(QDialog):
         self.canvas = PreviewCanvas(Figure(figsize=(6, 5)))
         self.canvas.enable_pointer_zoom()
         self.ax = self.canvas.figure.add_subplot()
-        self.toolbar = NavigationToolbar2QT(self.canvas, self)
+        self.toolbar = _toolbar(self.canvas, self)
         main.addWidget(self.toolbar)
         main.addWidget(self.canvas, 1)
         main.addWidget(
             QLabel(
-                "Chọn đỉnh bằng chuột trái • Lăn để zoom • Kéo nút giữa để dịch • Nhấp đúp nút giữa để đặt lại"
+                _vi("Chọn đỉnh bằng chuột trái • Lăn để zoom • Kéo nút giữa để dịch • Nhấp đúp nút giữa để đặt lại")
             )
         )
         scroll = QScrollArea()
@@ -123,44 +126,44 @@ class ParameterDialog(QDialog):
         side = QVBoxLayout(panel)
         form = QFormLayout()
         side.addLayout(form)
-        self.ring = QComboBox()
+        self.ring = _VN_QComboBox()
         for i, q in enumerate(self.data):
             for j, xy in enumerate(q["rings"]):
                 self.ring.addItem(
                     f"{q['layer'].upper()} • Vùng {i+1}" + (f" • Khe {j}" if j else ""),
                     [i, j],
                 )
-        form.addRow("Đường bao", self.ring)
+        form.addRow(_vi("Đường bao"), self.ring)
         self.vertex = QSpinBox()
         self.vertex.setMinimum(1)
-        form.addRow("Đỉnh đầu", self.vertex)
-        self.kind = QComboBox()
+        form.addRow(_vi("Đỉnh đầu"), self.vertex)
+        self.kind = _VN_QComboBox()
         for t, label in TYPES.items():
             self.kind.addItem(label, t)
-        form.addRow("Ràng buộc", self.kind)
+        form.addRow(_vi("Ràng buộc"), self.kind)
         self.name = QLineEdit("W")
         self.value = spin()
-        form.addRow("Tên biến", self.name)
-        form.addRow("Giá trị (mm)", self.value)
+        form.addRow(_vi("Tên biến"), self.name)
+        form.addRow(_vi("Giá trị (mm)"), self.value)
 
         def buttons(layout, *items):
             line = QHBoxLayout()
             layout.addLayout(line)
             out = []
             for text, callback in items:
-                btn = QPushButton(text)
+                btn = QPushButton(_vi(text))
                 btn.setAutoDefault(False)
                 btn.clicked.connect(lambda checked=False, fn=callback: fn())
                 line.addWidget(btn)
                 out.append(btn)
             return out
 
-        self.ref_label = QLabel("Chưa chọn mốc")
+        self.ref_label = QLabel(_vi("Chưa chọn mốc"))
         side.addWidget(self.ref_label)
         buttons(side, ("Lấy mốc tại đỉnh này", self.mark), ("Thêm ràng buộc", self.add))
-        side.addWidget(QLabel("Chọn dòng rồi đổi giá trị để cập nhật ngay"))
+        side.addWidget(QLabel(_vi("Chọn dòng rồi đổi giá trị để cập nhật ngay")))
         self.table = QTableWidget(0, 3)
-        self.table.setHorizontalHeaderLabels(["Biến", "Loại", "mm"])
+        self.table.setHorizontalHeaderLabels(_labels(["Biến", "Loại", "mm"]))
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
         self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
@@ -170,7 +173,7 @@ class ParameterDialog(QDialog):
         self.control = spin()
         side.addWidget(self.control)
         buttons(side, ("Xóa dòng", self.remove), ("Khôi phục khi mở", self.reset))
-        side.addWidget(QLabel("Quét hình học • Từ / Đến (mm) / Số mẫu"))
+        side.addWidget(QLabel(_vi("Quét hình học • Từ / Đến (mm) / Số mẫu")))
         sweepbar = QHBoxLayout()
         side.addLayout(sweepbar)
         self.start, self.end, self.count = spin(), spin(), QSpinBox()
@@ -231,7 +234,7 @@ class ParameterDialog(QDialog):
     def mark(self):
         self.ref = self.key()
         self.ref_label.setText(
-            f"Mốc • {self.ring.currentText()} • Đỉnh {self.ref[2]+1}"
+            _vi(f"Mốc • {self.ring.currentText()} • Đỉnh {self.ref[2]+1}")
         )
         self.pick()
 
@@ -296,8 +299,8 @@ class ParameterDialog(QDialog):
         for r in self.spec["rules"]:
             if self.data[r["at"][0]]["layer"] == side:
                 dimension(ax, self.data, r)
-        ax.set_xlabel("X (mm)")
-        ax.set_ylabel("Y (mm)")
+        ax.set_xlabel(_vi("X (mm)"))
+        ax.set_ylabel(_vi("Y (mm)"))
         if reset:
             w, h = extents(self.p)
             pad = self.p["padding_mm"]
@@ -357,9 +360,9 @@ class ParameterDialog(QDialog):
                 p.pop("parametric", None)
             model(p)
         except ValueError as e:
-            self.status.setText(str(e))
+            self.status.setText(_vi(str(e)))
             return False
-        self.status.setText("Đã cập nhật hình học • Kích thước tính bằng mm")
+        self.status.setText(_vi("Đã cập nhật hình học • Kích thước tính bằng mm"))
         self.current = p
         self.spec = spec
         self.data = p["edited_mm"]
@@ -370,7 +373,7 @@ class ParameterDialog(QDialog):
         r = dict(type=t, at=self.key())
         if t not in SINGLE:
             if self.ref is None:
-                self.status.setText("Chọn đỉnh hoặc cạnh chuẩn rồi nhấn Lấy mốc.")
+                self.status.setText(_vi("Chọn đỉnh hoặc cạnh chuẩn rồi nhấn Lấy mốc."))
                 return
             r["ref"] = self.ref
         if t in DIMS:
@@ -413,7 +416,7 @@ class ParameterDialog(QDialog):
     def export_sweep(self):
         name = self.spec["rules"][self.active]["name"]
         path, _ = QFileDialog.getSaveFileName(
-            self, "Quét kích thước", name + ".csv", "CSV (*.csv)"
+            self, _vi("Quét kích thước"), name + ".csv", _vi("CSV (*.csv)")
         )
         if not path:
             return
@@ -432,15 +435,15 @@ class ParameterDialog(QDialog):
                 w.writerow(["variable", "mm", "status", "holes", "pattern_mm2"])
                 w.writerows(rows)
             self.status.setText(
-                f"{sum(row[2]=='OK' for row in rows)}/{len(rows)} mẫu hợp lệ • {path}"
+                _vi(f"{sum(row[2]=='OK' for row in rows)}/{len(rows)} mẫu hợp lệ • {path}")
             )
         except (OSError, ValueError) as e:
-            self.status.setText(str(e))
+            self.status.setText(_vi(str(e)))
 
     def commit(self):
         try:
             scene(self.current)
         except ValueError as e:
-            self.status.setText(str(e))
+            self.status.setText(_vi(str(e)))
             return
         self.accept()

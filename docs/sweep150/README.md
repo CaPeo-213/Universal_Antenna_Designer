@@ -15,7 +15,7 @@ python main.py
 
 ## Quét tham số anten
 
-1. Nhấn Ctrl+L, chọn Rectangular Patch và bấm **Sweep…** cạnh Optimize in CST. Hoặc vào **Design → Sweep JSON…** và chọn assets/demo/v150/design.json. Muốn giữ kích thước đã chỉnh trong Designer, hãy dùng file thiết kế vừa lưu.
+1. Nhấn Ctrl+L, chọn Rectangular Patch và bấm **Sweep…** cạnh Optimize in CST. Hoặc vào **Thiết kế → Quét tham số JSON…** và chọn assets/demo/v150/design.json. Muốn giữ kích thước đã chỉnh trong Designer, hãy dùng file thiết kế vừa lưu.
 2. Đánh dấu patch_length_mm với đầu 18, cuối 19, bước 0,5. Chọn thêm patch_width_mm với đầu 23, cuối 25, bước 1. Bỏ chọn feed_width_mm. Kết quả là chín tổ hợp. Dùng đơn vị mm cho biến có đuôi _mm và số không thứ nguyên cho pattern_ratio. Giá trị cuối chỉ được lấy khi nằm đúng bước. Tối đa 256 tổ hợp mỗi đợt.
 3. Chọn **Kiểm tra ngoại tuyến**. Xem trạng thái planned ở chín hàng. Nhấp đúp để mở thư mục của từng lượt. Đối chiếu với chín thư mục case_001 đến case_009 trong assets/demo/v150. Chế độ này dựng và kiểm tra dữ liệu hình học, cổng, lệnh và thiết lập mô phỏng. Nó không gọi solver, không đánh giá mesh thực và không tạo kết quả RF.
 4. Trên máy có CST 2024, kiểm tra config/cst_config.yaml và thử Detect API. Nên thử một lượt với đầu bằng cuối trước. Đặt BW theo MHz đối xứng quanh f₀, trở kháng cổng, mục tiêu S11, VSWR và Gain. Feed x/R của patch tròn mặc định 0,35. GPU dùng luồng batch sẵn có và phụ thuộc giấy phép cùng cấu hình CST. Xem solver log để xác nhận.
@@ -34,7 +34,7 @@ Thư mục dự án chứa sweeps/plan_* hoặc sweeps/cst_*. seed.json giữ th
 
 ## Thư viện lọc LC
 
-Vào **Design → RF Filters…**. Chọn một dải, đổi loại lọc và xem bảng L (nH), C (pF), S21, S11 và sơ đồ. BP dùng cả hai biên. HP dùng biên dưới. LP dùng biên trên. Với HP và LP, ô không sử dụng bị khóa. Có thể nhập tần số tùy chỉnh. Hai dải cuối giữ nguyên phần giao nhau theo yêu cầu.
+Vào **Thiết kế → Bộ lọc RF…**. Chọn một dải, đổi loại lọc và xem bảng L (nH), C (pF), S21, S11 và sơ đồ. BP dùng cả hai biên. HP dùng biên dưới. LP dùng biên trên. Với HP và LP, ô không sử dụng bị khóa. Có thể nhập tần số tùy chỉnh. Hai dải cuối giữ nguyên phần giao nhau theo yêu cầu.
 
 | Thư mục trong assets/demo/v150 | HP, MHz | LP, MHz | BP, MHz |
 |---|---:|---:|---|

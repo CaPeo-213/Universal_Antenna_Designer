@@ -1,3 +1,6 @@
+from gui.vi_qt import toolbar as _toolbar
+from core.vi import vi as _vi, labels as _labels
+from gui.vi_qt import Choice as _VN_QComboBox
 import math
 from pathlib import Path
 
@@ -34,7 +37,7 @@ def fmt(v):
 class Viewer(QDialog):
     def __init__(self, parent, active=None):
         super().__init__(parent)
-        self.setWindowTitle(f"UAD {VERSION} • Result Viewer")
+        self.setWindowTitle(_vi(f"UAD {VERSION} • Result Viewer"))
         self.resize(1060, 780)
         self.active = active
         self.folder = Path(getattr(parent, "project_dir", Path.cwd()))
@@ -45,7 +48,7 @@ class Viewer(QDialog):
         main.addLayout(bar)
 
         def button(text, slot):
-            b = QPushButton(text)
+            b = QPushButton(_vi(text))
             b.setAutoDefault(False)
             b.clicked.connect(slot)
             bar.addWidget(b)
@@ -57,8 +60,8 @@ class Viewer(QDialog):
         button("Open CST / CSV…", self.choose)
         self.reload = button("Reload", lambda: self.load(self.path))
         bar.addStretch()
-        bar.addWidget(QLabel("CST x unit"))
-        self.unit = QComboBox()
+        bar.addWidget(QLabel(_vi("CST x unit")))
+        self.unit = _VN_QComboBox()
         self.unit.addItems(list(UNITS))
         self.unit.currentTextChanged.connect(self.change_unit)
         bar.addWidget(self.unit)
@@ -74,17 +77,17 @@ class Viewer(QDialog):
         main.addWidget(self.summary)
         self.figure = Figure(facecolor="#141f2d", constrained_layout=True)
         self.canvas = FigureCanvasQTAgg(self.figure)
-        main.addWidget(NavigationToolbar2QT(self.canvas, self))
+        main.addWidget(_toolbar(self.canvas, self))
         main.addWidget(self.canvas, 1)
         self.table = QTableWidget(0, 5)
         self.table.setHorizontalHeaderLabels(
-            [
+            _labels([
                 "Low (GHz)",
                 "High (GHz)",
                 "BW −10 dB (MHz)",
                 "Min at (GHz)",
                 "S11 min (dB)",
-            ]
+            ])
         )
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
@@ -106,11 +109,11 @@ class Viewer(QDialog):
         self.canvas.draw_idle()
         self.summary.clear()
         self.note.clear()
-        self.source.setText("Choose a saved CST project or UAD CSV.")
+        self.source.setText(_vi("Choose a saved CST project or UAD CSV."))
 
     def choose(self):
         path, _ = QFileDialog.getOpenFileName(
-            self, "Open results", str(self.folder), "Results (*.cst *.csv)"
+            self, _vi("Open results"), str(self.folder), _vi("Results (*.cst *.csv)")
         )
         if path:
             self.load(path)
@@ -134,20 +137,20 @@ class Viewer(QDialog):
                 pts, name = read_project(self.path, self.unit.currentText())
             self.draw(pts)
             self.pts = pts
-            self.source.setText(f"{self.path}   |   {name}   |   {len(pts)} samples")
+            self.source.setText(_vi(f"{self.path}   |   {name}   |   {len(pts)} samples"))
             self.save.setEnabled(True)
         except Exception as exc:
             self.clear()
-            self.source.setText(str(self.path))
+            self.source.setText(_vi(str(self.path)))
             self.note.setText(
-                f"Could not read results. {exc}  Save CST project and Reload, or open a UAD CSV."
+                _vi(f"Could not read results. {exc}  Save CST project and Reload, or open a UAD CSV.")
             )
 
     def draw(self, pts):
         best = min(pts, key=lambda p: abs(p.s))
         intervals = bands(pts)
         self.summary.setText(
-            f"S11 min  {fmt(best.db)} dB    •    {fmt(best.f)} GHz    •    VSWR  {fmt(best.vswr)}"
+            _vi(f"S11 min  {fmt(best.db)} dB    •    {fmt(best.f)} GHz    •    VSWR  {fmt(best.vswr)}")
         )
         a, b = self.figure.subplots(
             2, 1, sharex=True, gridspec_kw={"height_ratios": [2, 1]}
@@ -156,7 +159,7 @@ class Viewer(QDialog):
         db = [p.db if p.s else -160 for p in pts]
         for ax, label in ((a, "S11 (dB)"), (b, "VSWR")):
             ax.set_facecolor("#141f2d")
-            ax.set_ylabel(label, color="white")
+            ax.set_ylabel(_vi(label), color="white")
             ax.tick_params(colors="#ceddea")
             ax.grid(alpha=0.15)
             ax.set_xlim(x[0], x[-1])
@@ -171,7 +174,7 @@ class Viewer(QDialog):
             [p.vswr if math.isfinite(p.vswr) else math.nan for p in pts],
             color="#5cdab1",
         )
-        b.set_xlabel("Frequency (GHz)", color="white")
+        b.set_xlabel(_vi("Frequency (GHz)"), color="white")
         self.table.setRowCount(len(intervals))
         for i, (l, r, m) in enumerate(intervals):
             a.axvspan(
@@ -200,8 +203,8 @@ class Viewer(QDialog):
                 "VSWR omitted on plot for |S11| ≥ 1. Check data and normalization."
             )
         self.note.setText(
-            "  ".join(notes)
-            or "Shading marks S11 ≤ −10 dB. Edges interpolated between samples."
+            _vi("  ".join(notes)
+            or "Shading marks S11 ≤ −10 dB. Edges interpolated between samples.")
         )
         self.canvas.draw_idle()
 
@@ -209,14 +212,14 @@ class Viewer(QDialog):
         if not self.pts:
             return
         dest, _ = QFileDialog.getSaveFileName(
-            self, "New CSV", str(self.path.with_suffix(".S11.csv")), "CSV (*.csv)"
+            self, _vi("New CSV"), str(self.path.with_suffix(".S11.csv")), _vi("CSV (*.csv)")
         )
         if dest:
             try:
                 export(Path(dest).with_suffix(".csv"), self.pts)
             except FileExistsError:
                 QMessageBox.warning(
-                    self, "CSV", "Choose a new filename. Existing files are protected."
+                    self, _vi("CSV"), _vi("Choose a new filename. Existing files are protected.")
                 )
             except Exception as exc:
-                QMessageBox.critical(self, "CSV", str(exc))
+                QMessageBox.critical(self, _vi("CSV"), _vi(str(exc)))

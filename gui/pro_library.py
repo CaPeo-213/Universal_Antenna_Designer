@@ -1,4 +1,6 @@
 """Parameter strip shared by the new library entries. No CST calls on selection."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from PySide6.QtWidgets import (
     QWidget,
@@ -21,7 +23,7 @@ class ProControls(QWidget):
         row.setContentsMargins(0, 0, 0, 0)
 
         def field(label, lo, hi, value, step):
-            row.addWidget(QLabel(label))
+            row.addWidget(QLabel(_vi(label)))
             box = QDoubleSpinBox()
             box.setDecimals(4)
             box.setRange(lo, hi)
@@ -32,7 +34,7 @@ class ProControls(QWidget):
             return box
 
         self.frequency = field("GHz", 0.1, 60, 3.8, 0.05)
-        self.material = QComboBox()
+        self.material = _VN_QComboBox()
         for m in MaterialDatabase().list_materials("dielectric"):
             if 1.05 <= m["epsilon_r"] <= 25:
                 self.material.addItem(m["name"], m)
@@ -40,7 +42,7 @@ class ProControls(QWidget):
         row.addWidget(self.material)
         self.h = field("h (mm)", 0.01, 10, 1.6, 0.1)
         self.scale = field("Tỷ lệ", 0.5, 2, 1, 0.05)
-        self.refresh = QPushButton("Tính lại")
+        self.refresh = QPushButton(_vi("Tính lại"))
         row.addWidget(self.refresh)
         row.addStretch()
         self.refresh.clicked.connect(

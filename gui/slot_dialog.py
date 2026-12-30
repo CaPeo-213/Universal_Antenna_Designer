@@ -1,3 +1,5 @@
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 from gui.shared_settings import defaults_for, remember
 from materials.metals import METALS
 from pathlib import Path
@@ -34,7 +36,7 @@ class SlotDialog(ConductorDialog):
         super().__init__(window)
         self.host = window
         self.folder = Path(window.project_dir) / "antenna_designs"
-        self.setWindowTitle(f"UAD {VERSION}   /   Fractal Patch Designer")
+        self.setWindowTitle(_vi(f"UAD {VERSION}   /   Fractal Patch Designer"))
         self.resize(1140, 750)
         self.timer = QTimer(self)
         self.timer.setSingleShot(True)
@@ -54,16 +56,16 @@ class SlotDialog(ConductorDialog):
         actions.setContentsMargins(0, 0, 0, 0)
         actions.addWidget(scroll, 1)
         root.addWidget(panel)
-        side.addWidget(QLabel("<h2>Fractal Patch</h2>"))
+        side.addWidget(QLabel(_vi("<h2>Fractal Patch</h2>")))
         form = self.form = QFormLayout()
         side.addLayout(form)
         self.name = QLineEdit()
-        self.name.setPlaceholderText("Optional design name")
-        form.addRow("Name", self.name)
-        self.template = QComboBox(self)
+        self.name.setPlaceholderText(_vi("Optional design name"))
+        form.addRow(_vi("Name"), self.name)
+        self.template = _VN_QComboBox(self)
         for key, (title, _, _) in TEMPLATES.items():
             self.template.addItem(title, key)
-        form.addRow("Template", self.template)
+        form.addRow(_vi("Template"), self.template)
         self.boxes = {}
         for key, label in (
             ("iterations", "Fractal order"),
@@ -79,18 +81,18 @@ class SlotDialog(ConductorDialog):
                 b.setSingleStep(0.02)
             b.valueChanged.connect(self.schedule)
             self.boxes[key] = b
-            form.addRow(label, b)
-        metal = QComboBox()
+            form.addRow(_vi(label), b)
+        metal = _VN_QComboBox()
         metal.addItems(list(METALS))
-        form.addRow("Conductor", metal)
+        form.addRow(_vi("Conductor"), metal)
         self.boxes["material"] = metal
         metal.currentTextChanged.connect(self.schedule)
-        sub = QComboBox()
+        sub = _VN_QComboBox()
         sub.addItem("Custom")
         for m in MaterialDatabase().list_materials("dielectric"):
             sub.addItem(m["name"], m)
         self.boxes["substrate"] = sub
-        form.addRow("Dielectric", sub)
+        form.addRow(_vi("Dielectric"), sub)
         sub.currentIndexChanged.connect(self.select_material)
         for key, (label, _, lo, hi) in FIELDS.items():
             box = QDoubleSpinBox()
@@ -102,13 +104,13 @@ class SlotDialog(ConductorDialog):
             box.setKeyboardTracking(False)
             box.valueChanged.connect(self.schedule)
             self.boxes[key] = box
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
         self.summary = QLabel()
         self.summary.setWordWrap(True)
         self.summary.setTextFormat(Qt.PlainText)
         actions.addWidget(self.summary)
         note = QLabel(
-            "Manual dimensions. Target sets the simulation band. Save JSON for port 1 in Simulation Setup."
+            _vi("Manual dimensions. Target sets the simulation band. Save JSON for port 1 in Simulation Setup.")
         )
         note.setWordWrap(True)
         side.addWidget(note)
@@ -120,7 +122,7 @@ class SlotDialog(ConductorDialog):
             ("Generate Geometry in CST", self.submit, "generate_btn"),
             ("Close", self.reject, "close_btn"),
         ]:
-            button = QPushButton(label)
+            button = QPushButton(_vi(label))
             button.setAutoDefault(False)
             button.clicked.connect(fn)
             setattr(self, key, button)
@@ -129,7 +131,7 @@ class SlotDialog(ConductorDialog):
         root.addWidget(self.preview, 1)
         self.code = QPlainTextEdit()
         self.code.setReadOnly(True)
-        self.preview.tabs.addTab(self.code, "VBA")
+        self.preview.tabs.addTab(self.code, _vi("VBA"))
         self.template.currentIndexChanged.connect(self.reset)
         self.load(kind, defaults_for(self.host.project_dir,defaults(kind)), "")
 
@@ -204,13 +206,13 @@ class SlotDialog(ConductorDialog):
             self.preview.set_geometry(solids(d))
             self.code.setPlainText(code)
             self.summary.setText(
-                f"Feed {d['feed_length_mm']:g} mm   /   side gap {d['feed_clearance_mm']:g} mm\nPort 1 at x = {-d['ground_length_mm'] / 2:g} mm, y = 0"
+                _vi(f"Feed {d['feed_length_mm']:g} mm   /   side gap {d['feed_clearance_mm']:g} mm\nPort 1 at x = {-d['ground_length_mm'] / 2:g} mm, y = 0")
             )
             self.save_btn.setEnabled(True)
             self.generate_btn.setEnabled(self.host.has_project())
             return record
         except Exception as exc:
-            self.summary.setText(str(exc))
+            self.summary.setText(_vi(str(exc)))
             self.preview.clear_preview("Check input parameters")
             self.code.clear()
             self.generate_btn.setEnabled(False)

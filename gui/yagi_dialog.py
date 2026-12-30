@@ -1,3 +1,5 @@
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 from gui.shared_settings import defaults_for, remember
 from materials.metals import METALS
 from pathlib import Path
@@ -32,7 +34,7 @@ class YagiDialog(ConductorDialog):
         super().__init__(window)
         self.host = window
         self.folder = Path(window.project_dir) / "antenna_designs"
-        self.setWindowTitle(f"UAD {VERSION}   /   Yagi-Uda Designer")
+        self.setWindowTitle(_vi(f"UAD {VERSION}   /   Yagi-Uda Designer"))
         self.resize(1140, 750)
         self.timer = QTimer(self)
         self.timer.setSingleShot(True)
@@ -47,13 +49,13 @@ class YagiDialog(ConductorDialog):
         scroll.setMinimumWidth(355)
         scroll.setMaximumWidth(410)
         root.addWidget(scroll)
-        side.addWidget(QLabel("<h2>Yagi-Uda   /   +X</h2>"))
+        side.addWidget(QLabel(_vi("<h2>Yagi-Uda   /   +X</h2>")))
         form = QFormLayout()
         side.addLayout(form)
         self.name = QLineEdit()
-        self.name.setPlaceholderText("Optional design name")
-        form.addRow("Name", self.name)
-        self.template = QComboBox(self)
+        self.name.setPlaceholderText(_vi("Optional design name"))
+        form.addRow(_vi("Name"), self.name)
+        self.template = _VN_QComboBox(self)
         for key, (title, _, _) in TEMPLATES.items():
             self.template.addItem(title, key)
         self.template.hide()
@@ -62,16 +64,16 @@ class YagiDialog(ConductorDialog):
             ("geometry_mode", "Mode", ["automatic", "manual"]),
             ("material", "Conductor", list(METALS)),
         ]:
-            box = QComboBox()
+            box = _VN_QComboBox()
             box.addItems(values)
             self.boxes[key] = box
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
             box.currentTextChanged.connect(self.schedule)
         count = QSpinBox()
         count.setRange(1, 12)
         count.valueChanged.connect(self.schedule)
         self.boxes["directors"] = count
-        form.addRow("Directors", count)
+        form.addRow(_vi("Directors"), count)
         labels = [
             "Frequency (GHz)",
             "Radius (mm)",
@@ -91,13 +93,13 @@ class YagiDialog(ConductorDialog):
             box.setKeyboardTracking(False)
             box.valueChanged.connect(self.schedule)
             self.boxes[key] = box
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
         self.summary = QLabel()
         self.summary.setWordWrap(True)
         self.summary.setTextFormat(Qt.PlainText)
         side.addWidget(self.summary)
         note = QLabel(
-            "Equal directors along +X. Rods parallel to Z. No boom. Save JSON for Simulation Setup and port 1. Generate creates geometry only."
+            _vi("Equal directors along +X. Rods parallel to Z. No boom. Save JSON for Simulation Setup and port 1. Generate creates geometry only.")
         )
         note.setWordWrap(True)
         side.addWidget(note)
@@ -109,7 +111,7 @@ class YagiDialog(ConductorDialog):
             ("Generate Geometry in CST", self.submit, "generate_btn"),
             ("Close", self.reject, "close_btn"),
         ]:
-            button = QPushButton(label)
+            button = QPushButton(_vi(label))
             button.setAutoDefault(False)
             button.clicked.connect(fn)
             setattr(self, key, button)
@@ -118,7 +120,7 @@ class YagiDialog(ConductorDialog):
         root.addWidget(self.preview, 1)
         self.code = QPlainTextEdit()
         self.code.setReadOnly(True)
-        self.preview.tabs.addTab(self.code, "VBA")
+        self.preview.tabs.addTab(self.code, _vi("VBA"))
         self.template.currentIndexChanged.connect(self.reset)
         self.load(kind, defaults_for(self.host.project_dir,defaults(kind)), "")
 
@@ -166,13 +168,13 @@ class YagiDialog(ConductorDialog):
             self.preview.set_geometry(d)
             self.code.setPlainText(code)
             self.summary.setText(
-                f"{d['element_count']} elements   •   span {d['array_span_mm']:.3f} mm\nλ₀ {d['wavelength_mm']:.3f} mm   •   arm {d['arm_length_mm']:.3f} mm"
+                _vi(f"{d['element_count']} elements   •   span {d['array_span_mm']:.3f} mm\nλ₀ {d['wavelength_mm']:.3f} mm   •   arm {d['arm_length_mm']:.3f} mm")
             )
             self.save_btn.setEnabled(True)
             self.generate_btn.setEnabled(self.host.has_project())
             return record
         except Exception as exc:
-            self.summary.setText(str(exc))
+            self.summary.setText(_vi(str(exc)))
             self.preview.clear_preview("Check input parameters")
             self.code.clear()
             self.generate_btn.setEnabled(False)

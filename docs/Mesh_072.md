@@ -2,7 +2,7 @@
 
 ## Chạy thử trên CST 2024
 
-1. Vào **Design → Auto Design…**. Tính anten, chọn phương án hợp lệ rồi bấm **Optimize in CST…**.
+1. Vào **Thiết kế → Auto Design…**. Tính anten, chọn phương án hợp lệ rồi bấm **Optimize in CST…**.
 2. Thử **Số lượt tối đa** bằng 1, **Ô / bước sóng** bằng 15, **Mesh cells tối đa** bằng 500000. Đây là ví dụ thử giao diện, không phải mức khuyến nghị chung cho mọi anten.
 3. Bấm **Start Optimization**. Theo dõi các cột Mesh cells, Ô/λ và Giây/lượt. Kiểm tra kích thước lưới và kết quả trong run_001/antenna.cst. Đối chiếu với run_001/mesh.json trước khi chạy nhiều lượt.
 4. Chọn số lượt và số phút theo nhu cầu. Ví dụ đặt 20 phút để chương trình không bắt đầu lượt tiếp theo sau mốc đó. Đồng hồ bắt đầu khi vào vòng tối ưu, sau bước kết nối CST. Bao gồm tạo mô hình, chia lưới, chạy solver và đọc kết quả. Lượt đang chạy vẫn hoàn tất nên tổng thời gian có thể vượt mốc. Nhập 0 để bỏ giới hạn phút.

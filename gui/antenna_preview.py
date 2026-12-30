@@ -1,3 +1,5 @@
+from gui.vi_qt import toolbar as _toolbar
+from core.vi import vi as _vi
 import math
 
 from gui.qt_canvas import PreviewCanvas
@@ -51,7 +53,7 @@ class AntennaPreviewWidget(QWidget):
         self.tab2d = QWidget()
         layout2d = QVBoxLayout(self.tab2d)
 
-        self.toolbar2d = NavigationToolbar2QT(self.canvas2d, self.tab2d)
+        self.toolbar2d = _toolbar(self.canvas2d, self.tab2d)
 
         layout2d.addWidget(self.toolbar2d)
         layout2d.addWidget(self.canvas2d)
@@ -67,9 +69,9 @@ class AntennaPreviewWidget(QWidget):
         self.tab3d = QWidget()
         layout3d = QVBoxLayout(self.tab3d)
 
-        self.toolbar3d = NavigationToolbar2QT(self.canvas3d, self.tab3d)
+        self.toolbar3d = _toolbar(self.canvas3d, self.tab3d)
 
-        self.exaggerate_z = QCheckBox("Exaggerate Z x5 (display only)")
+        self.exaggerate_z = QCheckBox(_vi("Exaggerate Z x5 (display only)"))
 
         self.exaggerate_z.toggled.connect(self.redraw_3d)
 
@@ -77,9 +79,9 @@ class AntennaPreviewWidget(QWidget):
         layout3d.addWidget(self.exaggerate_z)
         layout3d.addWidget(self.canvas3d)
 
-        self.tabs.addTab(self.tab2d, "2D Top / Section")
+        self.tabs.addTab(self.tab2d, _vi("2D Top / Section"))
 
-        self.tabs.addTab(self.tab3d, "3D Model")
+        self.tabs.addTab(self.tab3d, _vi("3D Model"))
 
         root.addWidget(self.tabs)
 
@@ -103,10 +105,10 @@ class AntennaPreviewWidget(QWidget):
 
             self.solids = []
             self.exaggerate_z.hide()
-            self.tabs.setTabText(0, "2D / Feed gap")
+            self.tabs.setTabText(0, _vi("2D / Feed gap"))
             draw(self, solids)
             return
-        self.tabs.setTabText(0, "2D Top / Section")
+        self.tabs.setTabText(0, _vi("2D Top / Section"))
         self.exaggerate_z.show()
         self.solids = list(solids)
 
@@ -131,7 +133,7 @@ class AntennaPreviewWidget(QWidget):
             figure.text(
                 0.5,
                 0.5,
-                message,
+                _vi(message),
                 ha="center",
                 va="center",
                 color=self.TEXT_COLOR,
@@ -258,9 +260,9 @@ class AntennaPreviewWidget(QWidget):
 
         top.set_aspect("equal", adjustable="box")
 
-        top.set_title("TOP VIEW")
-        top.set_xlabel("X (mm)")
-        top.set_ylabel("Y (mm)")
+        top.set_title(_vi("TOP VIEW"))
+        top.set_xlabel(_vi("X (mm)"))
+        top.set_ylabel(_vi("Y (mm)"))
 
         legend = top.legend(
             loc="center left" if wide else "upper right",
@@ -279,10 +281,10 @@ class AntennaPreviewWidget(QWidget):
 
         section.set_aspect("auto")
 
-        section.set_title("X-Z SECTION AT Y=0\nIndependent axis scales", fontsize=9)
+        section.set_title(_vi("X-Z SECTION AT Y=0\nIndependent axis scales"), fontsize=9)
 
-        section.set_xlabel("X (mm)")
-        section.set_ylabel("Z (mm)")
+        section.set_xlabel(_vi("X (mm)"))
+        section.set_ylabel(_vi("Z (mm)"))
 
         self.canvas2d.draw_idle()
 
@@ -413,14 +415,14 @@ class AntennaPreviewWidget(QWidget):
 
         ax.set_box_aspect((dx + 2 * mx, dy + 2 * my, (dz + 2 * mz) * z_factor))
 
-        ax.set_xlabel("X (mm)", color=self.TEXT_COLOR)
+        ax.set_xlabel(_vi("X (mm)"), color=self.TEXT_COLOR)
 
-        ax.set_ylabel("Y (mm)", color=self.TEXT_COLOR)
+        ax.set_ylabel(_vi("Y (mm)"), color=self.TEXT_COLOR)
 
         thin = (dz + 2 * mz) * z_factor < max(dx, dy) * 0.16
         ax.set_zticks([] if thin else [zmin, zmax])
         ax.set_zlabel(
-            f"Z span {dz:.3g} mm" if thin else "Z (mm)", color=self.TEXT_COLOR
+            _vi(f"Z span {dz:.3g} mm" if thin else "Z (mm)"), color=self.TEXT_COLOR
         )
 
         ax.tick_params(colors=self.TEXT_COLOR, labelsize=8)
@@ -433,7 +435,7 @@ class AntennaPreviewWidget(QWidget):
         if z_factor != 1:
             title += "\nDisplay Z x5"
 
-        ax.set_title(title, color=self.TEXT_COLOR)
+        ax.set_title(_vi(title), color=self.TEXT_COLOR)
 
         ax.view_init(elev=elev, azim=azim)
 

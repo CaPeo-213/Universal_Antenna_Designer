@@ -1,3 +1,5 @@
+from gui.vi_qt import toolbar as _toolbar
+from core.vi import vi as _vi, labels as _labels
 from pathlib import Path
 
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
@@ -23,7 +25,7 @@ from .engine import export, read_ffs
 class Viewer(QDialog):
     def __init__(self, parent, project=None):
         super().__init__(parent)
-        self.setWindowTitle(f"UAD {VERSION} | Farfield • Gain & Efficiency")
+        self.setWindowTitle(_vi(f"UAD {VERSION} | Farfield • Gain & Efficiency"))
         self.resize(1130, 750)
         self.folder = Path(project).parent if project else Path.cwd()
         self.files = []
@@ -33,7 +35,7 @@ class Viewer(QDialog):
         root.addLayout(bar)
 
         def button(title, fn):
-            item = QPushButton(title)
+            item = QPushButton(_vi(title))
             item.setAutoDefault(False)
             item.clicked.connect(fn)
             bar.addWidget(item)
@@ -54,7 +56,7 @@ class Viewer(QDialog):
         root.addWidget(self.summary)
         self.figure = Figure(facecolor="#142132", constrained_layout=True)
         self.canvas = FigureCanvasQTAgg(self.figure)
-        root.addWidget(NavigationToolbar2QT(self.canvas, self))
+        root.addWidget(_toolbar(self.canvas, self))
         root.addWidget(self.canvas, 1)
         cols = [
             "GHz",
@@ -72,7 +74,7 @@ class Viewer(QDialog):
             "Δφ°",
         ]
         self.table = QTableWidget(0, len(cols))
-        self.table.setHorizontalHeaderLabels(cols)
+        self.table.setHorizontalHeaderLabels(_labels(cols))
         self.table.setMaximumHeight(155)
         self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
@@ -84,9 +86,9 @@ class Viewer(QDialog):
         self.clear()
         if project:
             self.source.setText(
-                "CST project: "
+                _vi("CST project: "
                 + str(project)
-                + "  •  Select the matching exported .ffs file(s)."
+                + "  •  Select the matching exported .ffs file(s).")
             )
 
     def clear(self):
@@ -95,18 +97,18 @@ class Viewer(QDialog):
         self.figure.clear()
         self.canvas.draw_idle()
         self.source.setText(
-            "Open full-sphere CST Farfield Source files from the same one-port simulation."
+            _vi("Open full-sphere CST Farfield Source files from the same one-port simulation.")
         )
-        self.summary.setText("One row per monitor frequency")
+        self.summary.setText(_vi("One row per monitor frequency"))
         self.note.setText(
-            "S11 alone cannot provide radiation efficiency. Export Farfield Source (.ffs) in CST."
+            _vi("S11 alone cannot provide radiation efficiency. Export Farfield Source (.ffs) in CST.")
         )
         self.save.setEnabled(False)
         self.reload.setEnabled(bool(self.files))
 
     def choose(self):
         files, _ = QFileDialog.getOpenFileNames(
-            self, "CST farfield sources", str(self.folder), "Farfield Source (*.ffs)"
+            self, _vi("CST farfield sources"), str(self.folder), _vi("Farfield Source (*.ffs)")
         )
         if files:
             self.load(files)
@@ -124,8 +126,8 @@ class Viewer(QDialog):
                     "Duplicate frequencies. Select only one simulation and excitation."
                 )
             self.results = rows
-            self.source.setText("  •  ".join(p.name for p in self.files))
-            self.source.setToolTip("\n".join(map(str, self.files)))
+            self.source.setText(_vi("  •  ".join(p.name for p in self.files)))
+            self.source.setToolTip(_vi("\n".join(map(str, self.files))))
             self.table.setRowCount(len(rows))
             for i, row in enumerate(rows):
                 for j, v in enumerate(vars(row).values()):
@@ -137,23 +139,23 @@ class Viewer(QDialog):
             self.save.setEnabled(True)
             coarse = any(max(r.Delta_theta_deg, r.Delta_phi_deg) > 5 for r in rows)
             self.note.setText(
-                (
+                _vi((
                     "DEMO • Synthetic data. "
                     if any(p.name == "demo_gain.ffs" for p in self.files)
                     else ""
                 )
                 + ("Coarse angular grid. " if coarse else "")
-                + "Peaks sampled on the FFS grid. Angles use local axes. Lines connect monitor samples only."
+                + "Peaks sampled on the FFS grid. Angles use local axes. Lines connect monitor samples only.")
             )
         except Exception as e:
             self.clear()
-            self.note.setText(f"Cannot load {path.name}: {e}")
+            self.note.setText(_vi(f"Cannot load {path.name}: {e}"))
 
     def select(self, i, *args):
         if 0 <= i < len(self.results):
             r = self.results[i]
             self.summary.setText(
-                f"{r.GHz:g} GHz    |    Gain {r.Gain_peak_dBi:.3f} dBi    |    Realized {r.Realized_peak_dBi:.3f} dBi    |    Radiation {r.Radiation_pct:.2f}%    |    Total {r.Total_pct:.2f}%"
+                _vi(f"{r.GHz:g} GHz    |    Gain {r.Gain_peak_dBi:.3f} dBi    |    Realized {r.Realized_peak_dBi:.3f} dBi    |    Radiation {r.Radiation_pct:.2f}%    |    Total {r.Total_pct:.2f}%")
             )
 
     def draw(self):
@@ -176,7 +178,7 @@ class Viewer(QDialog):
             ),
         ]:
             ax.set_facecolor("#142132")
-            ax.set_ylabel(ylabel, color="white")
+            ax.set_ylabel(_vi(ylabel), color="white")
             ax.tick_params(colors="white")
             ax.grid(alpha=0.16)
             ax.ticklabel_format(useOffset=False, axis="x")
@@ -186,7 +188,7 @@ class Viewer(QDialog):
                     [getattr(r, key) for r in self.results],
                     "o-",
                     color=color,
-                    label=label,
+                    label=_vi(label),
                 )
             ax.legend(
                 loc="lower left",
@@ -197,7 +199,7 @@ class Viewer(QDialog):
                 fontsize=9,
             )
         b.set_ylim(-2, 105)
-        b.set_xlabel("Monitor frequency (GHz)", color="white")
+        b.set_xlabel(_vi("Monitor frequency (GHz)"), color="white")
         if len(x) == 1:
             b.set_xticks(x)
         self.canvas.draw_idle()
@@ -205,12 +207,12 @@ class Viewer(QDialog):
     def write(self):
         path, _ = QFileDialog.getSaveFileName(
             self,
-            "New summary",
+            _vi("New summary"),
             str(self.folder / "farfield_summary.csv"),
-            "CSV (*.csv)",
+            _vi("CSV (*.csv)"),
         )
         if path:
             try:
                 export(Path(path).with_suffix(".csv"), self.results)
             except Exception as exc:
-                QMessageBox.warning(self, "Choose a new, writable filename", str(exc))
+                QMessageBox.warning(self, _vi("Choose a new, writable filename"), _vi(str(exc)))

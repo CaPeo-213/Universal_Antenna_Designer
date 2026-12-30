@@ -1,4 +1,6 @@
+from gui.vi_qt import toolbar as _toolbar
 """Review automatic feature proposals before allocating solver runs."""
+from core.vi import vi as _vi, labels as _labels
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
@@ -26,13 +28,13 @@ class FeatureDialog(QDialog):
     def __init__(self, parent, p, features, selected, bound):
         super().__init__(parent)
         self.features = features
-        self.setWindowTitle("UAD  •  Chi tiết hình học PDF")
+        self.setWindowTitle(_vi("UAD  •  Chi tiết hình học PDF"))
         self.resize(1120, 590)
         layout = QVBoxLayout(self)
         sx, sy = pitch(p)
         layout.addWidget(
             QLabel(
-                f"<b>{len(features)} chi tiết đề xuất</b>　 •　 X {sx:.4g} mm/px　 Y {sy:.4g} mm/px　 •　 Dấu + là tiếp điểm cổng"
+                _vi(f"<b>{len(features)} chi tiết đề xuất</b>　 •　 X {sx:.4g} mm/px　 Y {sy:.4g} mm/px　 •　 Dấu + là tiếp điểm cổng")
             )
         )
         split = QSplitter()
@@ -43,7 +45,7 @@ class FeatureDialog(QDialog):
         fig = Figure()
         self.canvas = PreviewCanvas(fig)
         self.canvas.enable_pointer_zoom()
-        left.addWidget(NavigationToolbar2QT(self.canvas, self))
+        left.addWidget(_toolbar(self.canvas, self))
         left.addWidget(self.canvas, 1)
         split.addWidget(panel)
         ax = fig.add_axes([0.02, 0.02, 0.96, 0.96])
@@ -70,7 +72,7 @@ class FeatureDialog(QDialog):
             label = ax.text(
                 (l + r) / 2,
                 (t + b) / 2,
-                f["id"],
+                _vi(f["id"]),
                 color="white",
                 ha="center",
                 va="center",
@@ -82,7 +84,7 @@ class FeatureDialog(QDialog):
             ax.plot(x + 0.5, y + 0.5, "+", color="#ffca28", markersize=12, mew=2)
         self.table = table = QTableWidget(len(features), 6)
         table.setHorizontalHeaderLabels(
-            ["Mã", "Loại", "X (mm)", "Y (mm)", "Tối ưu X", "Tối ưu Y"]
+            _labels(["Mã", "Loại", "X (mm)", "Y (mm)", "Tối ưu X", "Tối ưu Y"])
         )
         table.verticalHeader().hide()
         table.setSelectionBehavior(QAbstractItemView.SelectRows)
@@ -99,7 +101,7 @@ class FeatureDialog(QDialog):
             for j, key in enumerate(keys(f)):
                 n = f["box"][j + 2] - f["box"][j]
                 item = QTableWidgetItem(f"{100/n:.2f}%")
-                item.setToolTip(f"{key} • {n} px • cần ít nhất {100/n:.4g}%")
+                item.setToolTip(_vi(f"{key} • {n} px • cần ít nhất {100/n:.4g}%"))
                 item.setCheckState(Qt.Checked if key in selected else Qt.Unchecked)
                 if 100 / n > bound + 1e-9 and key not in selected:
                     item.setFlags(Qt.NoItemFlags)
@@ -111,7 +113,7 @@ class FeatureDialog(QDialog):
             table.setCurrentCell(0, 0)
         layout.addWidget(
             QLabel(
-                f"Chọn dòng để định vị. % trong bảng là bước 1 pixel. Ô mờ vượt giới hạn ±{bound:g}%. Bỏ hết để quay lại tối ưu toàn hình."
+                _vi(f"Chọn dòng để định vị. % trong bảng là bước 1 pixel. Ô mờ vượt giới hạn ±{bound:g}%. Bỏ hết để quay lại tối ưu toàn hình.")
             )
         )
         bar = QHBoxLayout()
@@ -126,7 +128,7 @@ class FeatureDialog(QDialog):
             ("Hủy", self.reject),
             ("Áp dụng", self.accept),
         ]:
-            btn = QPushButton(title)
+            btn = QPushButton(_vi(title))
             btn.clicked.connect(fn)
             bar.addWidget(btn)
 
@@ -164,5 +166,5 @@ class FeatureDialog(QDialog):
     def summary(self, *_):
         n = len(self.selected())
         self.note.setText(
-            f"{n} biến  •  Một vòng hai hướng dự kiến tối đa {1+2*n} lượt kể cả mẫu gốc."
+            _vi(f"{n} biến  •  Một vòng hai hướng dự kiến tối đa {1+2*n} lượt kể cả mẫu gốc.")
         )

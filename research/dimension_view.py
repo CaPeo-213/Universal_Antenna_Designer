@@ -1,4 +1,6 @@
 """Review proposed links and override a single figure's calibration."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 from PySide6.QtCore import Qt, QRectF
 from PySide6.QtGui import QPixmap, QPainter, QPen, QColor
 from PySide6.QtWidgets import (
@@ -11,7 +13,7 @@ from .recognition_view import grid, populate
 
 
 def choice():
-    widget = QComboBox()
+    widget = _VN_QComboBox()
     widget.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
     widget.setMinimumContentsLength(14)
     return widget
@@ -36,9 +38,9 @@ class DimensionView(QWidget):
         layout.addLayout(bar)
         self.figure = choice()
         bar.addWidget(self.figure, 1)
-        self.open = QPushButton("Open drawing")
+        self.open = QPushButton(_vi("Open drawing"))
         bar.addWidget(self.open)
-        self.reconstruct = QPushButton("Reconstruct 2D / 3D…")
+        self.reconstruct = QPushButton(_vi("Reconstruct 2D / 3D…"))
         bar.addWidget(self.reconstruct)
         self.status = note()
         layout.addWidget(self.status)
@@ -53,29 +55,29 @@ class DimensionView(QWidget):
         tabs = QTabWidget()
         self.links = grid(["Symbol", "Part", "Axis", "PDF mm", "Pixels", "Error px"])
         self.sizes = grid(["ID", "Part", "X px", "Y px", "X mm", "Y mm"])
-        tabs.addTab(self.links, "Paper references")
-        tabs.addTab(self.sizes, "Estimated sizes")
+        tabs.addTab(self.links, _vi("Paper references"))
+        tabs.addTab(self.sizes, _vi("Estimated sizes"))
         split.addWidget(tabs)
         split.setSizes([410, 495])
         self.source = note()
         layout.addWidget(self.source)
         source_bar = QHBoxLayout()
         layout.addLayout(source_bar)
-        source_bar.addWidget(QLabel("Reference"))
+        source_bar.addWidget(QLabel(_vi("Reference")))
         self.reference = choice()
         source_bar.addWidget(self.reference, 1)
-        self.open_source = QPushButton("Open reference")
+        self.open_source = QPushButton(_vi("Open reference"))
         source_bar.addWidget(self.open_source)
         manual = QHBoxLayout()
         layout.addLayout(manual)
         self.part = choice()
-        self.axis = QComboBox()
+        self.axis = _VN_QComboBox()
         self.axis.addItems(["X", "Y", "Radius", "Diameter"])
         self.mm = QLineEdit()
-        self.mm.setPlaceholderText("Known mm")
+        self.mm.setPlaceholderText(_vi("Known mm"))
         self.mm.setMaximumWidth(110)
-        self.use = QPushButton("Apply scale")
-        self.undo = QPushButton("Reset to auto")
+        self.use = QPushButton(_vi("Apply scale"))
+        self.undo = QPushButton(_vi("Reset to auto"))
         manual.addWidget(self.part, 1)
         for widget in self.axis, self.mm, self.use, self.undo:
             manual.addWidget(widget)
@@ -110,7 +112,7 @@ class DimensionView(QWidget):
         self.reference.clear()
         self.part.clear()
         if not self.item:
-            self.status.setText("No extracted drawing.")
+            self.status.setText(_vi("No extracted drawing."))
             self.setEnabled(False)
             return
         self.setEnabled(True)
@@ -130,10 +132,10 @@ class DimensionView(QWidget):
             caption += f"   •   {scale:.5f} px/mm   •   {1/scale:.6f} mm/px"
         if f["width_axis"]:
             caption += "   •   W → " + f["width_axis"] + (" (proposed)" if not scale else "")
-        self.status.setText(caption)
+        self.status.setText(_vi(caption))
         self.undo.setEnabled(bool(f["manual"]))
         self.reconstruct.setEnabled(bool(scale and f["parts"]))
-        self.reconstruct.setToolTip("Calibrate the figure first" if not scale else "Review and export a planar model")
+        self.reconstruct.setToolTip(_vi("Calibrate the figure first" if not scale else "Review and export a planar model"))
         rows = []
         for p in f["parts"]:
             sizes = [f"{n:.3f}" for n in p["size_mm"]] if scale else ["—", "—"]
@@ -147,8 +149,8 @@ class DimensionView(QWidget):
         populate(self.links, rows)
         if f["manual"]:
             self.fill(f["manual"])
-        self.hint.setText(" ".join(f["notes"] + [
-            "Verify part, axis and units. Apply scale overrides this figure only. Export all… saves the result."]))
+        self.hint.setText(_vi(" ".join(f["notes"] + [
+            "Verify part, axis and units. Apply scale overrides this figure only. Export all… saves the result."])))
         self.draw()
 
     def pick_part(self, row, *_):
@@ -169,8 +171,8 @@ class DimensionView(QWidget):
         h = self.hits.get(self.reference.currentData())
         self.open_source.setEnabled(bool(h))
         self.mm.setText(f'{h["mm"]:.12g}' if h else "")
-        self.source.setText((f'P{h["page"]} • {h["location"]} • ' + h["evidence"][:210])
-                            if h else "Choose a PDF value or enter a known dimension in mm.")
+        self.source.setText(_vi((f'P{h["page"]} • {h["location"]} • ' + h["evidence"][:210])
+                            if h else "Choose a PDF value or enter a known dimension in mm."))
 
     def draw(self, *_):
         if not self.item:
@@ -200,7 +202,7 @@ class DimensionView(QWidget):
             manual_scale(self.item, self.part.currentData(), self.axis.currentText(),
                          mm, self.hits.get(self.reference.currentData()))
         except ValueError as exc:
-            QMessageBox.warning(self, "Check reference", str(exc))
+            QMessageBox.warning(self, _vi("Check reference"), _vi(str(exc)))
             return
         self.refresh()
 

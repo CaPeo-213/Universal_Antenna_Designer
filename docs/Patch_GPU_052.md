@@ -38,7 +38,7 @@ Nhấn Ctrl+L → Fractal Patch. Hai mẫu Cross-Slot cũ vẫn đứng đầu. 
 ![Simulation Setup](GPU_052.png)
 
 1. Kiểm tra model GPU, driver và quyền dùng GPU trong giấy phép theo hướng dẫn CST 2024 bên dưới. Có thể đối chiếu trong CST ở Setup Solver → Acceleration. UAD không tự dò GPU hay token khả dụng.
-2. Connect CST → Design → Simulation Setup → Open Design JSON. Đặt dải tần, trở kháng, monitor. Tính năng GPU áp dụng cho các mẫu dùng HF Time Domain hiện có.
+2. Connect CST → Thiết kế → Thiết lập mô phỏng → Open Design JSON. Đặt dải tần, trở kháng, monitor. Tính năng GPU áp dụng cho các mẫu dùng HF Time Domain hiện có.
 3. Bỏ chọn Hardware acceleration để dùng run_solver qua API theo thiết lập CST hiện tại. Chế độ này không ép tắt GPU. Muốn chạy đối chứng CPU, tắt Hardware acceleration trong CST trước khi chạy qua API.
 4. Để yêu cầu GPU, chọn Hardware acceleration (GPU) và đặt Devices bằng 1 khi thử lần đầu. Con số là số thiết bị cần dùng, không phải mã GPU. Giới hạn giao diện là 16. Số có thể sử dụng phụ thuộc máy và giấy phép.
 5. Nhấn Create NEW CST project and apply setup. Dùng tên mới. Kiểm tra History List, lưới, cổng và monitor trong CST. Đánh dấu đã kiểm tra rồi chọn Run GPU Batch. Hộp xác nhận cho phép hủy trước khi lưu và đóng project. Không đổi project khi đang thao tác.

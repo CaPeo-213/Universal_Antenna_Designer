@@ -2,13 +2,13 @@
 
 ## Mở mô hình có sẵn
 
-Chọn **Research → Open reconstruction…** rồi mở **assets/demo/reconstructed_068/design.json**. Mô hình minh họa lấy từ trang 1 của demo_research.pdf, có 9 vùng khoét. Mẫu lưu sẵn đã bật ground kín ở mặt sau để minh họa. Khi tạo mới từ PDF, tùy chọn này mặc định tắt.
+Chọn **Nghiên cứu → Mở mô hình dựng lại…** rồi mở **assets/demo/reconstructed_068/design.json**. Mô hình minh họa lấy từ trang 1 của demo_research.pdf, có 9 vùng khoét. Mẫu lưu sẵn đã bật ground kín ở mặt sau để minh họa. Khi tạo mới từ PDF, tùy chọn này mặc định tắt.
 
 ![Cửa sổ dựng hình với mô hình từ PDF](Reconstruction_068.png)
 
 ## Dựng từ bài báo
 
-1. Chọn Research → Open PDF… → assets/demo/demo_dimensions.pdf. Nhấn Extract PDF rồi chuyển tới Dimension Mapping.
+1. Chọn Nghiên cứu → Open PDF… → assets/demo/demo_dimensions.pdf. Nhấn Extract PDF rồi chuyển tới Dimension Mapping.
 2. Chọn P1, so sánh Wp, Lp, Wf và Lf. Kiểm tra mặt nạ trong Geometry → Region mask. Vùng bị nhận dạng sai sẽ đi vào mô hình.
 3. Nhấn Reconstruct 2D / 3D… Nếu chưa có tỷ lệ, kiểm tra lại hình, vùng và mốc chuẩn trước khi dùng Apply scale. Không dùng hình ghi rõ sai tỷ lệ.
 4. Kiểm tra nguồn vật liệu và các ô có giá trị mặc định. Khi có một bản ghi điện môi phù hợp trên cùng trang, UAD gợi ý các giá trị đọc được. Tần số và độ dày kim loại được gợi ý khi chỉ có một giá trị tương ứng trên trang. Chọn hàng PDF khác sẽ thay nhóm thông số nền và để trống trường thiếu.
@@ -20,7 +20,7 @@ Chọn **Research → Open reconstruction…** rồi mở **assets/demo/reconstr
 
 | Tệp | Cách sử dụng |
 |---|---|
-| design.json | Bản nháp UAD loại pdf_planar. Mở lại qua Research → Open reconstruction… mà không cần PDF gốc. |
+| design.json | Bản nháp UAD loại pdf_planar. Mở lại qua Nghiên cứu → Mở mô hình dựng lại… mà không cần PDF gốc. |
 | model.obj | Hình học 3D gồm các khối hộp riêng. Chọn mm khi nhập vào phần mềm khác. |
 | top_view.png hoặc bottom_view.png | Hình chiếu vùng kim loại theo hướng ảnh gốc, trục Y hướng lên. |
 | stack_3d.png | Hình xem trước các lớp. |

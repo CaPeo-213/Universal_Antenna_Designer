@@ -5,7 +5,7 @@
 ## Chạy thử
 
 1. Cài theo README.md trong thư mục riêng. Không cần thư viện mới so với 0.7.4.
-2. Vào **Design → Antenna Library → Optimize design JSON / PDF…**, mở `assets/demo/pdf_feed_074.json`. Với bài báo mới, hiệu chuẩn kích thước rồi dùng **Research → Open reconstruction… → Update preview → Optimize in CST…**.
+2. Vào **Thiết kế → Thư viện anten → Optimize design JSON / PDF…**, mở `assets/demo/pdf_feed_074.json`. Với bài báo mới, hiệu chuẩn kích thước rồi dùng **Nghiên cứu → Mở mô hình dựng lại… → Update preview → Optimize in CST…**.
 3. Kiểm tra mặt kim loại và mặt đất. Xác nhận tiếp điểm trên đường cấp. Mẫu có ground đầy đủ, chọn một điểm giữa dải hẹp bên trái gần đầu ngoài. Cổng khe cần hai điểm trên hai vùng dẫn tách rời.
 4. Đặt **Giới hạn ± (%)** trước khi mở **Chi tiết PDF…**. Trên mẫu, chọn 25% để thử cả hai rãnh 5 px. Mỗi ô ghi thay đổi tối thiểu cho 1 px. Tại giới hạn mặc định 12%, có thể thử F01 theo Y và S01 theo X. Chọn dòng để tô viền vàng. Dùng kính lúp để kiểm tra. Ô mờ có bước vượt giới hạn.
 5. Bấm **Áp dụng**. Các trục toàn hình bị khóa khi có biến cục bộ. **Bỏ hết → Áp dụng** để quay lại toàn hình. Có thể chạy hai phiên nối tiếp bằng cách mở lại best_design.json. Mã chi tiết được nhận dạng lại theo hình mới.

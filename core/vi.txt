@@ -1,0 +1,1021 @@
+# Nhãn giao diện UAD và bản dịch tiếng Việt
+Antenna workspace|Không gian thiết kế anten
+Research Dashboard|Tổng quan nghiên cứu
+Paper Library|Thư viện bài báo
+PDF Extraction|Trích xuất PDF
+PDF Reader|Trình đọc PDF
+Antenna Library Pro|Thư viện anten nâng cao
+Antenna Library|Thư viện anten
+Result Viewer|Xem kết quả
+Gain & Efficiency|Độ lợi và hiệu suất
+Radiation Pattern|Đồ thị bức xạ
+Automatic Report Generator|Tạo báo cáo tự động
+Automatic Report|Báo cáo tự động
+Design JSON|Thiết kế JSON
+Reports|Báo cáo
+Report from tab|Báo cáo từ thẻ hiện tại
+Overview|Tổng quan
+Open demo|Mở ví dụ
+Double-click a file in Project Tree to inspect it. Open CST projects for editing via CST → Open Project.|Nhấp đúp vào tệp trong cây dự án để xem. Để chỉnh sửa dự án CST, chọn CST → Mở dự án.
+View|Hiển thị
+Project Tree|Cây dự án
+Properties|Thuộc tính
+Console|Nhật ký
+Reset layout|Khôi phục bố cục
+Ribbon|Thanh công cụ
+Home|Trang chủ
+Design|Thiết kế
+Results|Kết quả
+Research|Nghiên cứu
+Extract|Trích xuất
+Pattern|Giản đồ
+Open data|Mở dữ liệu
+Extract PDF|Trích xuất PDF
+Open reconstructed model|Mở mô hình dựng lại
+Open research paper|Mở bài báo
+PDF documents|Tài liệu PDF
+Ready|Sẵn sàng
+New CAD sketch|Phác thảo CAD mới
+Open CAD demo|Mở mẫu CAD
+Open PDF|Mở PDF
+Library|Thư viện
+Close tab|Đóng thẻ
+Report|Báo cáo
+CST project|Dự án CST
+Load data first|Hãy nạp dữ liệu trước
+Open a PDF first or use Paper Library → Import PDFs.|Hãy mở PDF trước hoặc chọn Thư viện bài báo → Nhập PDF.
+Synthetic data|Dữ liệu giả lập
+Opening|Đang mở
+Browse folder|Chọn thư mục
+Project folder|Thư mục dự án
+Detect API|Kiểm tra API
+Connect CST|Kết nối CST
+New Project|Tạo dự án
+Open Project|Mở dự án
+Save Project|Lưu dự án
+Test VBA|Thử VBA
+Configure Units|Đặt đơn vị
+Create Demo Brick|Tạo khối hộp mẫu
+Quick Rectangular Test|Thử anten chữ nhật
+Matching Network Designer|Thiết kế mạch phối hợp trở kháng
+Matching Network|Phối hợp trở kháng
+Sweep JSON|Quét từ JSON
+RF Filters|Bộ lọc RF
+Auto Design|Thiết kế tự động
+Material Manager|Quản lý vật liệu
+Simulation Setup|Thiết lập mô phỏng
+Add current PDF|Thêm PDF hiện tại
+Batch PDF|Xử lý nhiều PDF
+Open reconstruction|Mở mô hình dựng lại
+Sample paper|Bài báo mẫu
+Browsing|Đang duyệt
+Opened|Đã mở
+Browse antenna templates and open a designer (Ctrl+L)|Duyệt mẫu anten và mở trình thiết kế (Ctrl+L)
+No saved project selected|Chưa chọn dự án đã lưu
+WORKSPACE|KHÔNG GIAN LÀM VIỆC
+Cannot open|Không thể mở
+Qt PDF unavailable. Run python -m pip install -r requirements.txt in .venv.|Thiếu Qt PDF. Hãy chạy python -m pip install -r requirements.txt trong .venv.
+Search by name, ID or keyword|Tìm theo tên, mã hoặc từ khóa
+All families|Tất cả các nhóm
+Fractal Pro|Fractal nâng cao
+Array Pro|Mảng nâng cao
+Open Designer|Mở trình thiết kế
+Optimize in CST|Tối ưu trong CST
+Sweep|Quét tham số
+Optimize design JSON / PDF|Tối ưu thiết kế JSON / PDF
+TOP|Mặt trên
+BOTTOM|Mặt dưới
+FRONT|Mặt trước
+Matching|Phối hợp trở kháng
+Dimensions|Kích thước
+Parameter|Tham số
+Value|Giá trị
+No matching templates|Không tìm thấy mẫu phù hợp
+Preview unavailable|Không thể xem trước
+Optimize|Tối ưu
+No geometry preview for this family|Nhóm này chưa hỗ trợ xem trước hình học
+templates|mẫu
+No valid geometry|Hình học không hợp lệ
+3D ANTENNA MODEL|MÔ HÌNH ANTEN 3D
+Exaggerate Z x5 (display only)|Phóng đại trục Z 5 lần (chỉ khi hiển thị)
+2D Top / Section|Mặt trên và mặt cắt 2D
+3D Model|Mô hình 3D
+No geometry|Chưa có hình học
+Top view|Nhìn từ trên
+X-Z SECTION AT Y=0|MẶT CẮT X-Z TẠI Y=0
+Independent axis scales|Tỉ lệ các trục độc lập
+Display Z x5|Phóng đại trục Z 5 lần
+Feed gap|Khe cấp nguồn
+Z span|Khoảng theo Z
+Array Antenna Designer Pro|Thiết kế mảng anten nâng cao
+Export model|Xuất mô hình
+Export|Xuất
+Generate in CST|Dựng trong CST
+Array Factor|Hệ số mảng
+Port|Cổng
+Circular|Tròn
+Uniform|Đồng đều
+Rectangular|Chữ nhật
+Conformal|Đồng dạng bề mặt
+Linear|Tuyến tính
+Array|Mảng
+Recalculate|Tính lại
+Automatic Antenna Design|Thiết kế anten tự động
+Invalid geometry|Hình học không hợp lệ
+Automatic Design|Thiết kế tự động
+Broadside|Vuông góc trục mảng
+End-fire|Dọc trục mảng
+Custom|Tùy chỉnh
+Confirm the active CST project is empty. Add antenna geometry without a port?|Hãy đảm bảo dự án CST đang mở còn trống. Dựng anten chưa có cổng cấp nguồn?
+Geometry submitted, JSON save failed|Đã gửi hình học nhưng không lưu được JSON
+Geometry submitted to CST|Đã gửi hình học sang CST
+Geometry submitted|Đã gửi hình học
+Design saved|Đã lưu thiết kế
+Generate|Tạo
+CST geometry|Hình học CST
+Check geometry in CST and save the project.|Kiểm tra hình học trong CST và lưu dự án.
+Open design|Mở thiết kế
+Saved|Đã lưu
+Save design|Lưu thiết kế
+Optional design name|Tên thiết kế (không bắt buộc)
+Name|Tên
+Template|Mẫu
+Frequency|Tần số
+Radius|Bán kính
+Length factor|Hệ số chiều dài
+One arm|Một nhánh
+Dipole Designer|Thiết kế anten lưỡng cực
+Centre-fed dipole|Anten lưỡng cực cấp nguồn giữa
+Mode|Chế độ
+Axis|Trục
+Conductor|Vật dẫn
+Open Design JSON|Mở thiết kế JSON
+Save Design JSON|Lưu thiết kế JSON
+Generate Geometry in CST|Dựng hình trong CST
+Close|Đóng
+Choose a dipole design JSON.|Chọn thiết kế anten lưỡng cực dạng JSON.
+Arm|Nhánh
+Tip to tip|Khoảng cách hai đầu
+Check input parameters|Kiểm tra tham số đầu vào
+Radial|Hướng kính
+RF Filter Designer Pro|Thiết kế bộ lọc RF nâng cao
+CST Filter Optimizer|Tối ưu bộ lọc trên CST
+S11 max|S11 lớn nhất
+S21 min|S21 nhỏ nhất
+S11 min|S11 nhỏ nhất
+VSWR max|VSWR lớn nhất
+Gain min|Độ lợi tối thiểu
+Filter|Bộ lọc
+Ripple|Độ gợn
+Order|Bậc
+Strip width|Độ rộng dải
+Thickness|Độ dày
+Grid step|Bước lưới
+Free-space strips. Automatic sets the path length, not the resonance. Save JSON for port 1 in Simulation Setup. Generate creates geometry only.|Dải dẫn trong không gian tự do. Chế độ tự động đặt chiều dài đường dẫn. Hãy kiểm tra cộng hưởng trong CST. Lưu JSON để tạo cổng 1 trong Thiết lập mô phỏng. Nút Tạo chỉ dựng hình.
+Fractal Designer|Thiết kế anten fractal
+Fractal Dipole|Lưỡng cực fractal
+Choose a fractal design JSON.|Chọn thiết kế fractal dạng JSON.
+segments per arm|đoạn mỗi nhánh
+Step − width|Bước trừ bề rộng
+Left|Trái
+Right|Phải
+gap|khe
+detail|chi tiết
+Fractal Antenna Designer Pro|Thiết kế anten fractal nâng cao
+CST Setup|Thiết lập CST
+Polygon|Đa giác
+Create CST Project|Tạo dự án CST
+Open CST Project|Mở dự án CST
+VBA Test|Kiểm tra VBA
+Confirm Antenna Design|Xác nhận thiết kế anten
+Patch Generator|Tạo anten vi dải
+Connect CST and create or open a project first.|Hãy kết nối CST và tạo hoặc mở dự án trước.
+CST CONNECTED|ĐÃ KẾT NỐI CST
+CST DISCONNECTED|CHƯA KẾT NỐI CST
+CST Python API detected.|Đã tìm thấy API Python của CST.
+CST DesignEnvironment initialized.|Đã khởi tạo môi trường thiết kế CST.
+New CST project created.|Đã tạo dự án CST mới.
+Existing CST project opened.|Đã mở dự án CST có sẵn.
+Check UAD_TestBrick in CST 3D Model.|Kiểm tra UAD_TestBrick trong mô hình 3D của CST.
+Generate in a new empty CST project?|Dựng hình trong dự án CST trống mới?
+Verify the geometry in CST.|Kiểm tra hình học trong CST.
+Design record|Hồ sơ thiết kế
+Geometry command submitted.|Đã gửi lệnh dựng hình.
+Verify and save the CST project.|Kiểm tra và lưu dự án CST.
+API Detection|Kiểm tra API
+CST Connection|Kết nối CST
+Project opened|Đã mở dự án
+Project saved|Đã lưu dự án
+Project|Dự án
+command submitted|đã gửi lệnh
+materials in library|vật liệu trong thư viện
+Patch Designer|Thiết kế anten vi dải
+Design Save Error|Lỗi lưu thiết kế
+Geometry was already submitted to CST.|Hình học đã được gửi sang CST.
+JSON could not be saved|Không lưu được JSON
+Data|Dữ liệu
+Smith chart|Đồ thị Smith
+Material Name|Tên vật liệu
+Material Type|Loại vật liệu
+Relative Permittivity|Hằng số điện môi tương đối
+Loss Tangent|Tang tổn hao
+Conductivity|Độ dẫn điện
+New Material|Tạo vật liệu
+Save Material|Lưu vật liệu
+Delete material|Xóa vật liệu
+Delete|Xóa
+Built-in material (read only).|Vật liệu có sẵn (chỉ đọc).
+Custom material. Click Save to store changes.|Vật liệu tùy chỉnh. Nhấn Lưu để lưu thay đổi.
+Material saved successfully.|Đã lưu vật liệu.
+Material Error|Lỗi vật liệu
+Microstrip Filter Designer|Thiết kế bộ lọc vi dải
+Stepped Impedance LP|Thông thấp trở kháng bậc
+Open Stub LP|Thông thấp nhánh hở
+Open Stub Notch|Chặn dải nhánh hở
+Short Stub|Nhánh ngắn mạch
+Hairpin|Cộng hưởng chữ U
+Interdigital|Răng lược xen kẽ
+Parallel Coupled|Ghép song song
+Microstrip|Vi dải
+Rod + ground|Thanh và mặt đất
+Rod length|Chiều dài thanh
+Rod radius|Bán kính thanh
+Shape|Hình dạng
+Length|Chiều dài
+Width|Chiều rộng
+Automatic uses k × λ₀ / 4 for the rod alone. Verify resonance in CST. For a port, load the saved JSON in Simulation Setup.|Chế độ tự động đặt chiều dài thanh bằng k × λ₀ / 4. Kiểm tra cộng hưởng trong CST. Để tạo cổng, mở JSON đã lưu trong Thiết lập mô phỏng.
+Monopole Designer|Thiết kế anten đơn cực
+Vertical monopole|Anten đơn cực thẳng đứng
+Ground plane|Mặt đất
+Choose a Monopole design JSON.|Chọn thiết kế đơn cực dạng JSON.
+Rod|Thanh
+Tip above ground|Độ cao đầu thanh so với mặt đất
+Port gap|Khe cổng
+Automatic Antenna Optimization|Tối ưu anten tự động
+Start Optimization|Bắt đầu tối ưu
+Mesh cells|Số ô lưới
+Patch Length|Chiều dài miếng bức xạ
+Patch Width|Chiều rộng miếng bức xạ
+Ground Length|Chiều dài mặt đất
+Ground Width|Chiều rộng mặt đất
+Feed Width|Chiều rộng đường cấp
+Patch Radius|Bán kính miếng bức xạ
+Ground Radius|Bán kính mặt đất
+Substrate Height|Độ dày lớp nền
+Metal Thickness|Độ dày kim loại
+Auto Ground Margin|Lề mặt đất tự động
+Untitled Patch|Anten vi dải chưa đặt tên
+Antenna Parameters|Tham số anten
+Antenna Type|Loại anten
+Substrate Material|Vật liệu nền
+Geometry Parameters|Tham số hình học
+Manual Geometry|Chỉnh hình học thủ công
+Calculated / Resolved Dimensions|Kích thước tính toán
+Calculating geometry|Đang tính hình học
+Updating preview|Đang cập nhật hình xem trước
+Open Antenna Design|Mở thiết kế anten
+UAD Design|Thiết kế UAD
+Parameter & Design Manager|Quản lý tham số và thiết kế
+Design Name|Tên thiết kế
+Material snapshot|Vật liệu đã lưu
+Saved dielectric properties retained.|Giữ nguyên đặc tính điện môi đã lưu.
+Save Antenna Design|Lưu thiết kế anten
+Design Manager|Quản lý thiết kế
+Offline design mode. Save the design before closing.|Thiết kế ngoại tuyến. Hãy lưu thiết kế trước khi đóng.
+objects|đối tượng
+Preview ready|Đã có hình xem trước
+Overwrite Design|Ghi đè thiết kế
+Save Design Error|Lỗi lưu thiết kế
+is outside the editor range|nằm ngoài phạm vi chỉnh sửa
+Unsupported design type|Chưa hỗ trợ loại thiết kế
+Design loaded successfully.|Đã mở thiết kế.
+Geometry has been recalculated.|Đã tính lại hình học.
+Open Design Error|Lỗi mở thiết kế
+Unsupported antenna|Chưa hỗ trợ anten
+Geometry error|Lỗi hình học
+Replace existing design?|Ghi đè thiết kế hiện có?
+Could not initialize from the automatic design. Enter valid dimensions.|Không khởi tạo được từ thiết kế tự động. Hãy nhập kích thước hợp lệ.
+Manual dimensions. Target sets the simulation band. Save JSON for port 1 in Simulation Setup.|Nhập kích thước thủ công. Tần số mục tiêu xác định dải mô phỏng. Lưu JSON để thiết lập cổng 1 trong Thiết lập mô phỏng.
+Fractal Patch Designer|Thiết kế anten vi dải fractal
+Fractal order|Bậc fractal
+Pattern / side|Họa tiết mỗi cạnh
+Choose a fractal patch design.|Chọn thiết kế anten vi dải fractal.
+side gap|khe bên
+at x|tại x
+inset feed from −X|cấp nguồn khoét lõm từ −X
+port 1 in red|cổng 1 màu đỏ
+independent scales|tỉ lệ độc lập
+Automatic Parameter Sweep|Quét tham số tự động
+Directors|Thanh dẫn hướng
+Reflector|Thanh phản xạ
+Driven incl. gap|Chấn tử kể cả khe
+Director pitch|Bước thanh dẫn hướng
+Director|Thanh dẫn hướng
+Reflector to feed|Khoảng cách từ thanh phản xạ đến điểm cấp
+Feed to D1|Điểm cấp đến D1
+Equal directors along +X. Rods parallel to Z. No boom. Save JSON for Simulation Setup and port 1. Generate creates geometry only.|Các thanh dẫn hướng bằng nhau dọc +X, song song trục Z, không có giá đỡ. Lưu JSON để tạo cổng 1 trong Thiết lập mô phỏng. Nút Tạo chỉ dựng hình.
+Yagi-Uda Designer|Thiết kế anten Yagi-Uda
+Choose a yagi design JSON.|Chọn thiết kế Yagi dạng JSON.
+elements|phần tử
+span|khoảng
+Driven|Chấn tử cấp nguồn
+Open FFS|Mở FFS
+Reload|Tải lại
+Demo|Ví dụ
+Realized|Thực tế
+Rad.|Bức xạ
+Total|Tổng
+Open full-sphere CST Farfield Source files from the same one-port simulation.|Mở các tệp trường xa toàn cầu từ cùng một lần mô phỏng CST một cổng.
+One row per monitor frequency|Mỗi hàng ứng với một tần số theo dõi
+S11 alone cannot provide radiation efficiency. Export Farfield Source (.ffs) in CST.|Cần thêm dữ liệu để tính hiệu suất bức xạ. Hãy xuất Farfield Source (.ffs) trong CST.
+CST farfield sources|Nguồn trường xa CST
+Farfield Source|Nguồn trường xa
+Monitor frequency|Tần số theo dõi
+New summary|Bảng tổng hợp mới
+Farfield|Trường xa
+Peak|Đỉnh
+Efficiency|Hiệu suất
+Select the matching exported .ffs file(s).|Chọn các tệp .ffs tương ứng đã xuất.
+Duplicate frequencies. Select only one simulation and excitation.|Trùng tần số. Chỉ chọn một lần mô phỏng và một nguồn kích thích.
+Peaks sampled on the FFS grid. Angles use local axes. Lines connect monitor samples only.|Giá trị đỉnh lấy trên lưới FFS. Góc theo hệ trục cục bộ. Đường nối chỉ thể hiện các điểm lấy mẫu.
+Radiation|Bức xạ
+Cannot load|Không thể tải
+Directivity|Độ định hướng
+Gain|Độ lợi
+Realized gain|Độ lợi thực tế
+Choose a new, writable filename|Chọn tên tệp mới tại vị trí có quyền ghi
+Coarse angular grid.|Lưới góc còn thưa.
+cuts CSV|CSV các mặt cắt
+3D radius = linear power|Bán kính 3D theo công suất tuyến tính
+Open full-sphere FFS 3.0 or click Demo.|Mở FFS 3.0 toàn mặt cầu hoặc nhấn Ví dụ.
+Relative total power • 0 dB = global peak|Tổng công suất tương đối • 0 dB ứng với cực đại toàn cục
+Use Open FFS for the original fields, not the summary CSV.|Dùng Mở FFS để lấy dữ liệu trường gốc thay cho CSV tổng hợp.
+Farfield sources|Nguồn trường xa
+SYNTHETIC|GIẢ LẬP
+undefined at pole|không xác định tại cực
+Relative power|Công suất tương đối
+New cuts file|Tệp mặt cắt mới
+2D Polar|Đồ thị cực 2D
+3D Surface|Bề mặt 3D
+Plane A|Mặt phẳng A
+Display floor|Ngưỡng hiển thị
+Local FFS axes|Hệ trục FFS cục bộ
+HPBW uses half of each cut peak. First maximum on ties. N/A = no bounded lobe.|HPBW dùng nửa công suất đỉnh từng mặt cắt. Nếu có nhiều đỉnh bằng nhau, lấy đỉnh đầu tiên. N/A khi không xác định được hai biên búp sóng.
+Red: peak overlay|Màu đỏ đánh dấu đỉnh
+Select distinct monitor frequencies.|Chọn các tần số theo dõi khác nhau.
+Could not open data|Không mở được dữ liệu
+cut peak|đỉnh mặt cắt
+linear power|công suất tuyến tính
+scaled dB|thang dB
+Select a new filename|Chọn tên tệp mới
+Load Demo|Nạp ví dụ
+Generate Report|Tạo báo cáo
+Open Folder|Mở thư mục
+Clear Inputs|Xóa dữ liệu nhập
+Design / Setup JSON|JSON thiết kế và thiết lập
+Output|Đầu ra
+Input|Đầu vào
+Mesh|Lưới
+Monitor|Theo dõi
+Trace CST|Đường dữ liệu CST
+Dimension Mapping|Ánh xạ kích thước
+Failed|Thất bại
+Geometry|Hình học
+Board|Bo mạch
+Slot|Khe
+Read antenna papers|Đọc bài báo về anten
+Open a local PDF or drop one here. Your original file stays in place.|Mở PDF trên máy hoặc thả tệp vào đây. Tệp gốc vẫn ở vị trí cũ.
+Clear history|Xóa lịch sử
+Document|Tài liệu
+Page|Trang
+Folder|Thư mục
+No recent papers. Open the sample to try the reader.|Chưa có bài báo gần đây. Hãy mở bài mẫu để thử trình đọc.
+Last 20 file paths and page positions saved in this workspace.|Lưu 20 đường dẫn gần đây và vị trí đọc trong không gian làm việc này.
+Remove all recent paths and reading positions? PDF files will stay in place.|Xóa các đường dẫn gần đây và vị trí đọc? Tệp PDF gốc vẫn được giữ lại.
+Recent papers|Bài báo gần đây
+Double-click to resume|Nhấp đúp để đọc tiếp
+PDF WORKSPACE|KHÔNG GIAN PDF
+Select one row and verify its source. Missing or conflicting values stay blank in Patch. Export all… includes materials.json.|Chọn một dòng để kiểm tra nguồn. Các giá trị thiếu hoặc mâu thuẫn sẽ để trống. Xuất tất cả… bao gồm materials.json.
+Open PDF page|Mở trang PDF
+Use in rectangular Patch|Dùng cho anten vi dải chữ nhật
+Material|Vật liệu
+Status|Trạng thái
+Source|Nguồn
+No matching material or dielectric parameter.|Không tìm thấy vật liệu hoặc thông số điện môi phù hợp.
+No searchable text. Try a PDF with a text layer.|Không tìm được văn bản. Hãy dùng PDF có lớp văn bản.
+Materials|Vật liệu
+source records|bản ghi nguồn
+h is substrate thickness. Values come from the PDF.|h là độ dày lớp nền. Các giá trị lấy từ PDF.
+Unassigned|Chưa gán
+Open drawing|Mở bản vẽ
+Reconstruct 2D / 3D|Dựng lại 2D / 3D
+Paper references|Mốc tham chiếu từ bài báo
+Estimated sizes|Kích thước ước tính
+Open reference|Mở tham chiếu
+Known mm|Giá trị đã biết (mm)
+Apply scale|Áp dụng tỉ lệ
+Reset to auto|Đặt lại tự động
+Manual value in mm|Nhập giá trị theo mm
+Symbol|Ký hiệu
+Part|Bộ phận
+Pixels|Điểm ảnh
+Error px|Sai số (px)
+Reference|Tham chiếu
+Diameter|Đường kính
+No extracted drawing.|Chưa trích xuất bản vẽ.
+Calibrate the figure first|Hãy hiệu chuẩn hình trước
+Review and export a planar model|Kiểm tra và xuất mô hình phẳng
+Choose a PDF value or enter a known dimension in mm.|Chọn giá trị PDF hoặc nhập kích thước đã biết theo mm.
+Check reference|Kiểm tra tham chiếu
+Verify part, axis and units. Apply scale overrides this figure only. Export all… saves the result.|Kiểm tra bộ phận, trục và đơn vị. Tỉ lệ chỉ áp dụng cho hình này. Chọn Xuất tất cả… để lưu kết quả.
+Choose another folder|Chọn thư mục khác
+Source PDF|PDF nguồn
+Cancel|Hủy
+Patch parameters|Thông số anten vi dải
+Export all pages|Xuất tất cả các trang
+Export all|Xuất tất cả
+Text|Văn bản
+Sections && equations|Các mục và phương trình
+Math OCR|Nhận dạng công thức
+Equation Analysis|Phân tích phương trình
+Auto Mapping|Ánh xạ tự động
+Antenna Variants|Biến thể anten
+Cancelled. Close this tab to retry.|Đã hủy. Đóng thẻ này để thử lại.
+Extracting|Đang trích xuất
+Tables|Các bảng
+Figures|Các hình
+Verify detected items against the source PDF. Export before closing this tab.|Đối chiếu các mục đã nhận dạng với PDF gốc. Hãy xuất trước khi đóng thẻ này.
+Source has changed. Reopen extraction.|Nguồn đã thay đổi. Hãy trích xuất lại.
+Extraction failed|Trích xuất thất bại
+Close this tab to retry.|Đóng thẻ này để thử lại.
+Suggested|Đề xuất
+Boundaries|Đường biên
+Original|Bản gốc
+Region mask|Mặt nạ vùng
+Vector|Véc-tơ
+Evidence|Căn cứ
+No figures extracted. Check the source PDF.|Không trích xuất được hình. Hãy kiểm tra PDF nguồn.
+Boxes use analysis pixels, not mm. Check the source before designing.|Khung bao tính theo điểm ảnh phân tích. Kiểm tra nguồn trước khi thiết kế.
+Paper details • review imported metadata|Chi tiết bài báo • kiểm tra thông tin vừa nhập
+Check the suggested DOI and antenna family against the paper. Changes stay in SQLite.|Đối chiếu DOI và nhóm anten với bài báo. Thay đổi được lưu trong SQLite.
+Optional local .cst path|Đường dẫn .cst trên máy (tùy chọn)
+Browse|Duyệt
+Favorite|Yêu thích
+Link CST project|Liên kết dự án CST
+Import PDFs|Nhập PDF
+Refresh|Làm mới
+Backup|Sao lưu
+Search title, DOI, authors, tags, notes|Tìm tiêu đề, DOI, tác giả, nhãn, ghi chú
+Favorites|Yêu thích
+Reset|Đặt lại
+Compare|So sánh
+Drop PDF files here or use Import PDFs. Double-click to read.|Thả PDF vào đây hoặc chọn Nhập PDF. Nhấp đúp để đọc.
+Stop import|Dừng nhập
+Import log|Nhật ký nhập
+Select 2–4 papers with Ctrl or Shift to compare their metadata.|Dùng Ctrl hoặc Shift chọn 2–4 bài báo để so sánh thông tin.
+Import papers|Nhập bài báo
+Reading local PDFs|Đang đọc PDF trên máy
+Last import|Lần nhập gần nhất
+Compare paper records|So sánh thông tin bài báo
+Save new database backup|Lưu bản sao cơ sở dữ liệu mới
+Title|Tiêu đề
+Authors|Tác giả
+Year|Năm
+Antenna family|Nhóm anten
+Collection|Bộ sưu tập
+Tags|Nhãn
+Research notes|Ghi chú nghiên cứu
+Star|Đánh dấu
+Family|Nhóm
+Pages|Số trang
+Read PDF|Đọc PDF
+Edit / Notes|Sửa và ghi chú
+Relink PDF|Liên kết lại PDF
+Remove|Loại bỏ
+Unstar|Bỏ đánh dấu
+All collections|Mọi bộ sưu tập
+papers|bài báo
+Local SQLite|SQLite trên máy
+An import is already in progress.|Đang nhập dữ liệu.
+Check DOI and family in Edit / Notes.|Kiểm tra DOI và nhóm trong Sửa và ghi chú.
+Locate identical PDF|Tìm đúng tệp PDF gốc
+Could not save|Không lưu được
+Imported or checked|Đã nhập hoặc kiểm tra
+Added|Đã thêm
+same DOI|trùng DOI
+Duplicate|Trùng lặp
+Error|Lỗi
+Skipped|Đã bỏ qua
+PDF unavailable. Use Relink PDF to locate the original.|Không tìm thấy PDF. Hãy liên kết lại PDF gốc.
+The PDF has changed. Locate the original or import the revised PDF under a new name.|PDF đã thay đổi. Tìm bản gốc hoặc nhập bản mới với tên khác.
+Remove paper|Xóa bài báo khỏi thư viện
+Delete this catalog record, notes and links? PDF and CST files will stay in place.|Xóa bản ghi, ghi chú và liên kết này? Vẫn giữ các tệp PDF và CST.
+Field|Trường
+Catalog backup saved. Original PDF and CST files remain separate.|Đã sao lưu danh mục. Các tệp PDF và CST gốc vẫn được lưu riêng.
+Paper|Bài báo
+Unclassified|Chưa phân loại
+Manual|Thủ công
+Rectangular patch|Anten vi dải chữ nhật
+Review PDF parameters|Kiểm tra thông số PDF
+Missing values can be entered manually.|Có thể nhập tay các giá trị còn thiếu.
+Preview and save draft|Xem trước và lưu bản nháp
+Location|Vị trí
+Check all five inputs. UAD will calculate new dimensions using its default ground margin.|Kiểm tra cả năm ô nhập. UAD sẽ tính kích thước mới theo lề mặt đất mặc định.
+candidates • Select a row to read the source. Double-click to use its value.|đề xuất • Chọn hàng để xem nguồn. Nhấp đúp để dùng giá trị.
+Choose a new filename|Chọn tên tệp mới
+PDF changed. Reopen extraction.|PDF đã thay đổi. Hãy trích xuất lại.
+Save draft?|Lưu bản nháp?
+File exists|Tệp đã tồn tại
+Review inputs|Kiểm tra dữ liệu nhập
+Save without running CST?|Lưu mà chưa chạy CST?
+Contents|Mục lục
+Find text in this PDF|Tìm văn bản trong PDF này
+Previous|Trước
+Next|Sau
+Outline|Đề mục
+Page text|Văn bản trên trang
+PDF not found|Không tìm thấy PDF
+Protected PDF. Open an authorized unlocked copy.|PDF được bảo vệ. Hãy mở bản đã mở khóa hợp lệ.
+Cannot read PDF|Không đọc được PDF
+Check the file or download it again.|Kiểm tra tệp hoặc tải lại.
+Fit width|Vừa chiều rộng
+Fit page|Vừa trang
+No text layer detected. Scanned pages require OCR.|Không phát hiện lớp văn bản. Trang quét cần nhận dạng ký tự.
+Invalid PDF page size|Kích thước trang PDF không hợp lệ
+Page could not be rendered|Không hiển thị được trang
+History not saved|Chưa lưu lịch sử
+Text available|Có văn bản
+Image only / no text detected|Chỉ có ảnh, không tìm thấy văn bản
+Ambiguous|Chưa rõ
+No match|Không khớp
+No text|Không có văn bản
+Weak evidence|Ít căn cứ
+Several families have similar scores. Compare the excerpts before choosing.|Nhiều nhóm có điểm gần nhau. Hãy so sánh các trích đoạn trước khi chọn.
+No matching antenna terms. Check the source PDF.|Không có thuật ngữ anten phù hợp. Hãy kiểm tra PDF nguồn.
+No extractable text. Use a PDF with a searchable text layer.|Không trích được văn bản. Dùng PDF có lớp văn bản tìm kiếm được.
+Insufficient evidence for a primary family. Check the source PDF.|Chưa đủ căn cứ chọn nhóm chính. Hãy kiểm tra PDF nguồn.
+Score|Điểm
+Excerpts|Trích đoạn
+Features|Đặc trưng
+Context|Ngữ cảnh
+Excerpt|Trích đoạn
+Check the excerpts before choosing a designer.|Kiểm tra trích đoạn trước khi chọn trình thiết kế.
+Suggested family|Nhóm đề xuất
+Extra margin|Lề bổ sung
+Add full metal ground on back|Phủ kín mặt đất kim loại ở mặt sau
+Board inferred from the colour region.|Suy ra bo mạch từ vùng màu.
+Board estimated from the conductor bounds plus margin.|Ước lượng bo mạch từ biên vật dẫn cộng lề.
+Merge edge-connected metal in CST|Gộp các vùng kim loại chung cạnh trong CST
+Keep separate islands, substrate and back ground independent.|Giữ riêng các vùng rời, lớp nền và mặt đất phía sau.
+Update preview|Cập nhật hình xem trước
+Create a new .cst file with the reviewed geometry. No solver run.|Tạo tệp .cst mới theo hình học đã kiểm tra. Chưa chạy mô phỏng.
+New MWS project|Dự án MWS mới
+CST project saved|Đã lưu dự án CST
+Choose parent folder for a new model|Chọn thư mục chứa mô hình mới
+Geometry Reconstruction|Dựng lại hình học
+Editable defaults|Mặc định có thể sửa
+Saved values|Giá trị đã lưu
+Page suggestions + defaults|Đề xuất trên trang và giá trị mặc định
+2D pattern|Hình dạng 2D
+3D stack|Cấu trúc lớp 3D
+Library values. Check substrate thickness.|Giá trị thư viện. Kiểm tra độ dày lớp nền.
+Settings from the saved design.|Thiết lập từ thiết kế đã lưu.
+Settings changed. Update preview to export.|Đã thay đổi thiết lập. Cập nhật hình xem trước để xuất.
+New CST project|Dự án CST mới
+loss reference|tham chiếu tổn hao
+Scale|Tỉ lệ
+Full back ground|Mặt đất kín phía sau
+Check disconnected conductors and feed gaps.|Kiểm tra vùng dẫn rời và khe cấp nguồn.
+UAD will connect to CST before creating the project.|UAD sẽ kết nối CST trước khi tạo dự án.
+No ports or solver run. Continue?|Chưa tạo cổng hoặc chạy mô phỏng. Tiếp tục?
+History entries|Mục lịch sử
+PDF to CST|Từ PDF sang CST
+Inspect the geometry in CST before adding ports.|Kiểm tra hình học trong CST trước khi thêm cổng.
+Source changed. Reopen extraction.|Nguồn đã thay đổi. Hãy trích xuất lại.
+Reconstruction|Dựng lại
+Choose the design.json of a PDF planar model.|Chọn design.json của mô hình phẳng từ PDF.
+Review all dimensions and layer assumptions before export.|Kiểm tra kích thước và giả định về các lớp trước khi xuất.
+Selected PDF row. Fill missing fields. Check frequency and metal thickness separately.|Đã chọn dòng từ PDF. Điền các ô còn thiếu. Kiểm tra riêng tần số và độ dày kim loại.
+tiles|ô
+Check CST output|Kiểm tra kết quả CST
+connected regions|vùng liên thông
+CST generation stopped. See the project log.|Đã dừng tạo mô hình CST. Xem nhật ký dự án.
+Figure|Hình
+detected openings|khe đã phát hiện
+Review PDF suggestions|Kiểm tra đề xuất từ PDF
+Review defaults|Kiểm tra mặc định
+Check input|Kiểm tra đầu vào
+Trim|Cắt gọn
+Extend|Kéo dài
+Sketch / Boolean|Phác thảo và phép toán hình học
+Subtract|Trừ
+Fillet|Bo tròn
+Chamfer|Vát góc
+Offset|Dịch biên
+Rectangle|Chữ nhật
+Circle|Đường tròn
+Line|Đường thẳng
+Point|Điểm
+CAD Sketch & Boolean|Phác thảo CAD và phép toán hình học
+2D Sketch|Phác thảo 2D
+Modeling|Dựng hình
+Professional CAD Workspace|Không gian thiết kế CAD
+Navigation Tree|Cây cấu trúc
+Layers|Các lớp
+Selection|Vùng chọn
+Sketch|Phác thảo
+Clipboard|Bộ nhớ tạm
+Edit|Chỉnh sửa
+Move|Di chuyển
+Rotate|Xoay
+Copy|Sao chép
+Paste|Dán
+Fit|Vừa khung
+Boolean|Phép toán hình học
+Modify|Hiệu chỉnh
+History|Lịch sử
+Tools|Công cụ
+Display|Hiển thị
+Union|Hợp
+Intersect|Giao
+Undo|Hoàn tác
+Redo|Làm lại
+Grid|Lưới
+Choose a saved CST project or UAD CSV.|Chọn dự án CST đã lưu hoặc CSV của UAD.
+Open results|Mở kết quả
+New CSV|Tệp CSV mới
+CST x unit|Đơn vị trục X của CST
+Low|Dưới
+High|Trên
+Min at|Cực tiểu tại
+No samples at or below −10 dB.|Không có mẫu nào từ −10 dB trở xuống.
+Open = missing crossing. Widen the sweep.|Biên hở khi chưa tìm được điểm cắt. Hãy mở rộng dải quét.
+Minimum at sweep edge.|Cực tiểu nằm ở mép dải quét.
+Exact zero plotted at −160 dB.|Giá trị bằng 0 được vẽ ở −160 dB.
+VSWR omitted on plot for|Bỏ qua VSWR trên đồ thị khi
+Check data and normalization.|Kiểm tra dữ liệu và chuẩn hóa.
+Shading marks S11 ≤ −10 dB. Edges interpolated between samples.|Vùng tô màu có S11 ≤ −10 dB. Các biên được nội suy giữa các mẫu.
+Active project|Dự án hiện tại
+Could not read results.|Không đọc được kết quả.
+Save CST project and Reload, or open a UAD CSV.|Lưu dự án CST rồi tải lại hoặc mở CSV của UAD.
+Existing files are protected.|Các tệp hiện có được bảo vệ.
+Save a design in Patch Antenna Designer first.|Hãy lưu một thiết kế anten vi dải trước.
+Discrete port 1|Cổng rời rạc 1
+Circular feed|Điểm cấp anten tròn
+Create NEW CST project and apply setup|Tạo dự án CST mới và áp dụng thiết lập
+I checked geometry, band, boundaries, port contacts and mesh in CST.|Tôi đã kiểm tra hình học, dải tần, điều kiện biên, tiếp xúc cổng và lưới trong CST.
+Run Solver|Chạy mô phỏng
+Open UAD design|Mở thiết kế UAD
+New simulation project|Dự án mô phỏng mới
+Check CST Messages and History List. Reopen Setup for a fresh attempt.|Kiểm tra mục Messages và History List trong CST. Mở lại thiết lập để thử lại.
+Simulation|Mô phỏng
+Calling CST solver|Đang gọi bộ giải CST
+Solver API returned. Check CST Messages, convergence and S1,1 in 1D Results.|API bộ giải đã phản hồi. Kiểm tra Messages, độ hội tụ và S1,1 trong 1D Results của CST.
+inset feed|cấp nguồn khoét lõm
+Choose another project name.|Chọn tên dự án khác.
+Apply setup|Áp dụng thiết lập
+Mesh limits|Giới hạn lưới
+CST defaults|Mặc định CST
+Run GPU Batch|Chạy theo lô bằng GPU
+GPU batch|Chạy theo lô bằng GPU
+No valid design loaded.|Chưa nạp thiết kế hợp lệ.
+Design error|Lỗi thiết kế
+ideal direct excitation|kích thích trực tiếp lý tưởng
+Save any work on the current project first. Switch to a new project?|Hãy lưu dự án hiện tại trước. Chuyển sang dự án mới?
+History submitted. Review CST before solving.|Đã gửi lệnh. Kiểm tra CST trước khi chạy mô phỏng.
+GPU preflight|Kiểm tra GPU trước khi chạy
+Save and close this project, then launch CST Time Domain with|Lưu và đóng dự án này rồi chạy CST miền thời gian với
+Requires supported hardware and license tokens. Keep this file closed until CST finishes. Closing this dialog does not cancel CST.|Cần phần cứng và giấy phép phù hợp. Giữ tệp đóng cho tới khi CST hoàn tất. Đóng hộp thoại này vẫn để CST chạy.
+GPU batch launched|Đã khởi chạy theo lô bằng GPU
+Requested|Đã yêu cầu
+Check CST solver log to confirm use.|Kiểm tra nhật ký bộ giải CST để xác nhận.
+Project released for GPU batch|Đã đóng dự án để chạy theo lô bằng GPU
+CST process exited|Tiến trình CST đã kết thúc
+Verify solver status, GPU use and S11 in CST before reopening the project.|Kiểm tra bộ giải, việc dùng GPU và S11 trong CST trước khi mở lại dự án.
+GPU batch process failed|Lỗi chạy theo lô bằng GPU
+Check CST Messages and licensing. No automatic retry.|Kiểm tra Messages trong CST và giấy phép. Hãy chạy lại thủ công.
+Run the solver and save|Chạy bộ giải và lưu
+UAD may be busy until the API returns.|UAD có thể bận cho đến khi API phản hồi.
+Solver / save|Bộ giải và lưu
+Offline preview. Close, connect CST, then reopen setup.|Đang xem trước ngoại tuyến. Đóng cửa sổ, kết nối CST rồi mở lại thiết lập.
+Prepare|Chuẩn bị
+GPU log unavailable|Không có nhật ký GPU
+Blank = design frequency. Example: 3.5, 3.8, 4.1|Để trống để dùng tần số thiết kế. Ví dụ 3.5, 3.8, 4.1
+I verified geometry, port, band, boundaries, mesh and farfield monitors in CST.|Tôi đã kiểm tra hình học, cổng, dải tần, điều kiện biên, lưới và các điểm theo dõi trường xa trong CST.
+Farfield Viewer|Xem trường xa
+Simulation & Farfield Monitors|Mô phỏng và theo dõi trường xa
+Farfield monitors|Tần số theo dõi trường xa
+comma-separated, decimal point|phân tách bằng dấu phẩy, dùng dấu chấm thập phân
+CST installation directory not found|Không tìm thấy thư mục cài CST
+Cannot find CST Python API. Check python_api_paths in cst_config.yaml|Không tìm thấy API Python của CST. Kiểm tra python_api_paths trong cst_config.yaml
+CST connection failed|Kết nối CST thất bại
+No CST project is active|Chưa mở dự án CST
+No active CST project|Chưa mở dự án CST
+CST project save failed|Không lưu được dự án CST
+Project already exists|Dự án đã tồn tại
+CST rejected|CST từ chối
+CST model3d interface unavailable|Không có giao diện model3d của CST
+CST is not connected|Chưa kết nối CST
+Solver returned False. Check CST Messages.|Bộ giải báo lỗi. Kiểm tra Messages trong CST.
+Open|Mở
+OK|Đồng ý
+Save|Lưu
+Save As|Lưu thành
+Yes|Có
+No|Không
+Help|Trợ giúp
+Apply|Áp dụng
+Retry|Thử lại
+Abort|Hủy
+Ignore|Bỏ qua
+Discard|Bỏ thay đổi
+Select All|Chọn tất cả
+Cut|Cắt
+Back|Quay lại
+Forward|Tiến
+Pan|Dịch hình
+Zoom|thu phóng
+Subplots|Các đồ thị con
+Customize|Tùy chỉnh
+Restore original view|Khôi phục góc nhìn gốc
+Back to previous view|Trở về góc nhìn trước
+Forward to next view|Chuyển đến góc nhìn sau
+Configure subplots|Thiết lập đồ thị con
+Save the figure|Lưu đồ thị
+Edit axis, curve and image parameters|Chỉnh trục, đường cong và hình ảnh
+Pan axes with left mouse, zoom with right|Dịch bằng chuột trái, thu phóng bằng chuột phải
+Zoom to rectangle|Phóng to vùng chữ nhật
+Copper|Đồng
+Aluminum|Nhôm
+Aluminium|Nhôm
+Silver|Bạc
+Gold|Vàng
+Brass|Đồng thau
+Steel|Thép
+Dielectric|Điện môi
+Metal|Kim loại
+Substrate|Lớp nền
+Ground|Mặt đất
+feed|đường cấp
+Patch|Miếng bức xạ
+Circular Patch|Anten vi dải tròn
+Half-Wave Dipole|Lưỡng cực nửa bước sóng
+Wire Dipole|Lưỡng cực dây
+Cylindrical Dipole|Lưỡng cực trụ
+Quarter-Wave Monopole|Đơn cực một phần tư bước sóng
+Wire Monopole|Đơn cực dây
+Cylindrical Monopole|Đơn cực trụ
+Minkowski Dipole|Lưỡng cực Minkowski
+Hilbert Dipole|Lưỡng cực Hilbert
+Cross-Slot Patch|Anten vi dải khe chữ thập
+Sierpinski Carpet|Thảm Sierpinski
+Vicsek Plus Slots|Khe Vicsek dấu cộng
+Vicsek X Slots|Khe Vicsek chữ X
+Cantor Bar Slots|Khe thanh Cantor
+H-Tree Slots|Khe cây chữ H
+Minkowski Edge|Biên Minkowski
+Slot Patch|Anten vi dải có khe
+Contour Patch|Anten vi dải theo biên
+Printed Monopole|Đơn cực in
+Printed Dipole|Lưỡng cực in
+DGS Patch|Vi dải khuyết mặt đất
+Fractal Patch|Vi dải fractal
+Cross dipole|Lưỡng cực chéo
+Dipole|Lưỡng cực
+Monopole|Đơn cực
+Cross|Chữ thập
+Twin|Kép
+Diagonal|Đường chéo
+Dumbbell|Quả tạ
+Square|Vuông
+Round|Tròn
+Notched|Khoét rãnh
+Butterfly|Cánh bướm
+Truncated|Cắt góc
+Octagon|Bát giác
+Hexagon|Lục giác
+Ellipse|Elip
+Stadium|Sân vận động
+Disc|Đĩa
+Triangle|Tam giác
+Diamond|Hình thoi
+Trapezoid|Hình thang
+Spade|Hình lá bích
+Fork|Chạc
+Ring|Vành khuyên
+Crescent|Trăng khuyết
+Strip|Dải
+Bowtie|Nơ bướm
+Stepped|Bậc thang
+Paddle|Mái chèo
+Flared|Loe
+Cap|Mũ
+Automatic|Tự động
+Offline|Ngoại tuyến
+Designer|Trình thiết kế
+Editor|Trình chỉnh sửa
+Solver|Bộ giải
+Preview|Xem trước
+Warning|Cảnh báo
+Stop|Dừng
+Start|Bắt đầu
+Max|Lớn nhất
+Min|Nhỏ nhất
+Author|Tác giả
+Subject|Chủ đề
+Keywords|Từ khóa
+Bậc prototype|Bậc bộ lọc mẫu
+Microstrip patch|Anten vi dải
+Linh kiện Pro|Linh kiện nâng cao
+port(s)|cổng
+trong Designer|trong trình thiết kế
+Invalid rectangular patch dimensions|Kích thước anten vi dải chữ nhật không hợp lệ
+Invalid circular patch dimensions|Kích thước anten vi dải tròn không hợp lệ
+Geometry preview not supported|Chưa hỗ trợ xem trước hình học
+Geometry is empty|Chưa có hình học
+Unsupported geometry shape|Chưa hỗ trợ hình dạng này
+Invalid geometry bounds|Biên hình học không hợp lệ
+Invalid geometry coordinates|Tọa độ hình học không hợp lệ
+Invalid dimensions|Kích thước không hợp lệ
+Automatic: L = k × λ₀ / 2 including gap. Manual: L = 2 × arm + gap. Verify resonance in CST.|Tự động tính L = k × λ₀ / 2 kể cả khe. Khi nhập tay, L = 2 × chiều dài nhánh + khe. Kiểm tra cộng hưởng trong CST.
+Generate creates geometry only. Use Simulation Setup with the saved JSON to create a new project with port 1.|Nút Tạo chỉ dựng hình học. Mở JSON đã lưu trong Thiết lập mô phỏng để tạo dự án có cổng 1.
+with|với
+process exited|tiến trình đã kết thúc
+Blank|Để trống
+RUN|Lượt
+Batch|Theo lô
+Restore Defaults|Khôi phục mặc định
+Yes to All|Có cho tất cả
+No to All|Không cho tất cả
+Select Folder|Chọn thư mục
+Show Details|Hiện chi tiết
+Hide Details|Ẩn chi tiết
+Save All|Lưu tất cả
+Stub|Nhánh rẽ
+via|lỗ nối lớp
+lossless|không tổn hao
+Bandwidth|Băng thông
+Amplitude|Biên độ
+Phase|Pha
+Spacing|Khoảng cách
+Taper|Phân bố biên độ
+Layout|Bố trí
+Planar|Phẳng
+Ideal|Lý tưởng
+Series|Nối tiếp
+Parallel|Song song
+Inset|Khoét lõm
+Target|Mục tiêu
+Dual polarization|Phân cực kép
+Mesh.Update|Cập nhật lưới
+Automatic mode|Chế độ tự động
+Manual mode|Chế độ thủ công
+CST batch launched|CST đã bắt đầu chạy theo lô
+Parameter Sweep|Quét tham số
+Add full metal ground|Phủ kín mặt đất kim loại
+Scores are rule weights, not percentages. Export all… saves antenna_type.json.|Điểm thể hiện trọng số của quy tắc. Chọn Xuất tất cả… để lưu antenna_type.json.
+Run python|Chạy python
+No module named|Không tìm thấy mô-đun
+CST Time Domain Batch|Chạy CST theo lô trong miền thời gian
+Solver log|nhật ký bộ giải
+datasheet|bảng thông số
+f ref|tần số tham chiếu
+IN đến OUT|đầu vào đến đầu ra
+geometry mode|Chế độ hình học
+arm length|Chiều dài nhánh
+array span|Kích thước mảng
+child depth|Độ sâu rãnh con
+child width|Độ rộng rãnh con
+clearance|Khoảng hở
+copper thickness|Độ dày đồng
+effective epsilon|Hằng số điện môi hiệu dụng
+element count|Số phần tử
+epsilon r|Hằng số điện môi tương đối
+feed clearance|Khe hai bên đường cấp
+feed end|Vị trí cuối đường cấp
+feed length|Chiều dài đường cấp
+first spacing|Khoảng cách đến thanh dẫn hướng đầu
+ground diameter|Đường kính mặt đất
+ground margin|Lề mặt đất
+ground shape|Hình dạng mặt đất
+ground thickness|Độ dày mặt đất
+patch diameter|Đường kính miếng bức xạ
+pitch|Bước
+rear spacing|Khoảng cách phía sau
+slot depth|Độ sâu khe
+slot width|Độ rộng khe
+step|Bước
+tan delta|Tang tổn hao
+tip depth|Độ sâu bậc
+tip height|Độ cao đỉnh
+tip width|Độ rộng bậc
+total length|Tổng chiều dài
+wavelength|Bước sóng
+Frequency GHz|Tần số (GHz)
+Active project changed or job already launched|Dự án hiện tại đã thay đổi hoặc tác vụ đã chạy
+Active project changed|Dự án hiện tại đã thay đổi
+All farfield samples are zero.|Tất cả mẫu trường xa đều bằng 0.
+Antenna type is missing.|Thiếu loại anten.
+Board must extend beyond patch|Bo mạch phải rộng hơn miếng bức xạ
+Built-in materials cannot be deleted.|Không thể xóa vật liệu có sẵn.
+Built-in materials cannot be modified.|Không thể sửa vật liệu có sẵn.
+CST Controller is not initialized.|Chưa khởi tạo bộ điều khiển CST.
+CST did not release the project|CST chưa giải phóng dự án
+CST did not return a new project.|CST chưa trả về dự án mới.
+CST rejected mesh settings|CST từ chối thiết lập lưới
+CST rejected the history entry.|CST từ chối lệnh dựng hình.
+CST rejected the save request.|CST từ chối yêu cầu lưu.
+Cannot release this CST project for batch mode.|Không thể giải phóng dự án CST để chạy theo lô.
+Check band and select the PDF port.|Kiểm tra dải tần và chọn cổng trên hình PDF.
+Check feed gap, radius and rod lengths|Kiểm tra khe cấp, bán kính và chiều dài thanh
+Choose 1 to 12 directors|Chọn từ 1 đến 12 thanh dẫn hướng
+Choose Automatic or enter a manual rod length|Chọn Tự động hoặc nhập tay chiều dài thanh
+Choose X, Y, Z and a supported conductor|Chọn trục X, Y hoặc Z và vật dẫn được hỗ trợ
+Choose a supported conductor|Chọn vật dẫn được hỗ trợ
+Choose rectangular or circular ground|Chọn mặt đất hình chữ nhật hoặc tròn
+Conductivity must be a positive number.|Độ dẫn điện phải là số dương.
+Copper thickness must be positive.|Độ dày đồng phải dương.
+Design frequency differs from job|Tần số thiết kế khác tần số của tác vụ
+Design parameters are missing or invalid.|Thiếu tham số thiết kế hoặc tham số không hợp lệ.
+Duplicate frequencies. Select one sweep only.|Trùng tần số. Chỉ chọn một lần quét.
+Duplicate material names found in database.|Có tên vật liệu bị trùng trong cơ sở dữ liệu.
+Each monitor must lie strictly between Fmin and Fmax.|Mỗi tần số theo dõi phải lớn hơn Fmin và nhỏ hơn Fmax.
+Enter the length of one arm|Nhập chiều dài một nhánh
+Epsilon_r must be greater than 1.|Hằng số điện môi tương đối phải lớn hơn 1.
+Expected a finite positive number|Cần một số dương hữu hạn
+Expected an ASCII CST farfield source .ffs version 3.0.|Cần tệp trường xa CST .ffs dạng ASCII phiên bản 3.0.
+Feed line has zero width or length|Chiều rộng hoặc chiều dài đường cấp bằng 0
+Feed must be narrower than main slot|Đường cấp phải hẹp hơn khe chính
+Frequency count mismatch.|Số lượng tần số không khớp.
+Frequency must be greater than zero.|Tần số phải lớn hơn 0.
+Frequency must be positive.|Tần số phải dương.
+Ground must extend beyond the rod on all sides.|Mặt đất phải vượt ra ngoài thanh về mọi phía.
+History command rejected|Lệnh dựng hình bị từ chối
+Inset is too wide|Phần khoét lõm quá rộng
+Invalid GPU or mesh setting|Thiết lập GPU hoặc lưới không hợp lệ
+Invalid S11 sweep|Dữ liệu quét S11 không hợp lệ
+Invalid angular samples|Mẫu góc không hợp lệ
+Invalid conductor|Vật dẫn không hợp lệ
+Invalid design file.|Tệp thiết kế không hợp lệ.
+Invalid design status.|Trạng thái thiết kế không hợp lệ.
+Invalid dipole axis or gap|Trục hoặc khe lưỡng cực không hợp lệ
+Invalid fractal order|Bậc fractal không hợp lệ
+Invalid frequency or S11 sample.|Tần số hoặc mẫu S11 không hợp lệ.
+Invalid gain|Độ lợi không hợp lệ
+Invalid geometry mode|Chế độ hình học không hợp lệ
+Invalid inset feed|Đường cấp khoét lõm không hợp lệ
+Invalid macro output path|Đường dẫn xuất macro không hợp lệ
+Invalid material type.|Loại vật liệu không hợp lệ.
+Invalid metal|Kim loại không hợp lệ
+Invalid mode|Chế độ không hợp lệ
+Invalid monopole axis or gap|Trục hoặc khe đơn cực không hợp lệ
+Invalid monopole parameters|Tham số đơn cực không hợp lệ
+Invalid number of samples or non-finite field.|Số mẫu không hợp lệ hoặc trường có giá trị không hữu hạn.
+Invalid parameter name|Tên tham số không hợp lệ
+Invalid passive S11 or infinite VSWR|S11 không phù hợp với mạch thụ động hoặc VSWR vô hạn
+Invalid port or monitor settings|Thiết lập cổng hoặc tần số theo dõi không hợp lệ
+Invalid relative permittivity.|Hằng số điện môi tương đối không hợp lệ.
+Invalid substrate|Lớp nền không hợp lệ
+Invalid template or order|Mẫu hoặc bậc không hợp lệ
+Layer thickness below VBA precision|Độ dày lớp nhỏ hơn độ chính xác của VBA
+Loss tangent cannot be negative.|Tang tổn hao không được âm.
+Loss tangent must be between 0 and 1.|Tang tổn hao phải nằm trong khoảng 0 đến 1.
+Manual geometry requires|Chế độ thủ công yêu cầu
+Material already exists.|Vật liệu đã tồn tại.
+Material name already exists.|Tên vật liệu đã tồn tại.
+Material name cannot be empty.|Tên vật liệu không được để trống.
+Missing finite gain or insufficient S11 samples|Thiếu độ lợi hữu hạn hoặc không đủ mẫu S11
+Need at least two paired S11 samples.|Cần tối thiểu hai cặp mẫu tần số và S11.
+Need samples inside the requested band|Cần mẫu trong dải tần yêu cầu
+Need uniform 360 degree phi coverage.|Cần lấy mẫu đều toàn bộ 360 độ theo góc phi.
+No active project.|Chưa mở dự án.
+No data to export|Chưa có dữ liệu để xuất
+No result item|Không có kết quả
+Order must be 1 to 3|Bậc phải từ 1 đến 3
+Outside mechanical limits|Vượt giới hạn cơ khí
+Parameter must be positive|Tham số phải dương
+Path crosses itself or feed|Đường dẫn tự cắt hoặc cắt đường cấp
+Pattern ratio must be 0.1 to 0.9|Tỉ lệ họa tiết phải từ 0,1 đến 0,9
+Port must lie inside the patch, away from center|Cổng phải nằm trong miếng bức xạ và cách tâm
+Power and field block counts differ.|Số khối công suất và trường không khớp.
+Prepare and review the same project first|Chuẩn bị và kiểm tra cùng một dự án trước
+Project path is not defined.|Chưa đặt đường dẫn dự án.
+Project save failed|Lưu dự án thất bại
+Reduce inner step depth or width to keep centre intact|Giảm độ sâu hoặc độ rộng bậc để giữ nguyên phần giữa
+Relative permittivity must be between 1 and 1000.|Hằng số điện môi tương đối phải từ 1 đến 1000.
+Relative permittivity must be greater than 1.|Hằng số điện môi tương đối phải lớn hơn 1.
+Require 0 < Fmin < target < Fmax (GHz)|Cần 0 < Fmin < tần số mục tiêu < Fmax (GHz)
+Rod length must exceed the radius.|Chiều dài thanh phải lớn hơn bán kính.
+S11 does not cover the requested band|Dữ liệu S11 không bao phủ dải tần yêu cầu
+Saved project file could not be verified.|Không xác minh được tệp dự án đã lưu.
+Select 1 to 16 GPU devices|Chọn từ 1 đến 16 GPU
+Select a PDF feed before optimizing|Chọn vị trí cấp nguồn trên PDF trước khi tối ưu
+Spacing must exceed the rod diameter|Khoảng cách phải lớn hơn đường kính thanh
+Substrate height must be positive.|Độ dày lớp nền phải dương.
+Unknown conductor|Vật dẫn chưa được hỗ trợ
+Unknown or repeated optimization variable|Biến tối ưu không hợp lệ hoặc bị trùng
+Unsupported patch|Chưa hỗ trợ loại anten vi dải này
+Unverified mesh|Chưa kiểm tra lưới
+Use a fresh project for each attempt|Dùng dự án mới cho mỗi lần thử
+add_to_history() is unavailable.|Không có phương thức add_to_history().
+run_solver unavailable. Start the solver in CST.|Không có phương thức run_solver. Hãy chạy bộ giải trong CST.

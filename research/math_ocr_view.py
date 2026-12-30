@@ -1,4 +1,6 @@
 """Visual review and optional re-reading of a PDF area."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from pathlib import Path
 from PySide6.QtCore import Qt
@@ -30,7 +32,7 @@ class Region(QDialog):
         import pymupdf as pdf
         from .crop_view import raster
 
-        self.setWindowTitle("Math OCR • Chọn vùng trên trang gốc")
+        self.setWindowTitle(_vi("Math OCR • Chọn vùng trên trang gốc"))
         self.resize(800, 720)
         self.num = host.page.value()
         self.result = []
@@ -40,7 +42,7 @@ class Region(QDialog):
         layout = QVBoxLayout(self)
         layout.addWidget(
             QLabel(
-                f"Trang {self.num}  •  Kéo khung quanh một công thức hoặc vùng bản vẽ. Cuộn chuột để phóng to."
+                _vi(f"Trang {self.num}  •  Kéo khung quanh một công thức hoặc vùng bản vẽ. Cuộn chuột để phóng to.")
             )
         )
         fig = Figure()
@@ -72,7 +74,7 @@ class Region(QDialog):
         canvas.mpl_connect("scroll_event", zoom)
         bar = QHBoxLayout()
         layout.addLayout(bar)
-        self.kind = QComboBox()
+        self.kind = _VN_QComboBox()
         self.kind.addItems(
             [
                 "Công thức",
@@ -83,7 +85,7 @@ class Region(QDialog):
             ]
         )
         bar.addWidget(self.kind)
-        read = QPushButton("Đọc vùng chọn")
+        read = QPushButton(_vi("Đọc vùng chọn"))
         read.clicked.connect(self.read)
         bar.addWidget(read)
 
@@ -163,7 +165,7 @@ class Region(QDialog):
             im.save(self.host.out / name)
             self.accept()
         except Exception as exc:
-            QMessageBox.warning(self, "Math OCR", str(exc))
+            QMessageBox.warning(self, _vi("Math OCR"), _vi(str(exc)))
 
 
 class MathView(QWidget):
@@ -177,7 +179,7 @@ class MathView(QWidget):
         self.summary = QLabel()
         self.summary.setWordWrap(True)
         bar.addWidget(self.summary, 1)
-        button = QPushButton("Khoanh vùng trang hiện tại…")
+        button = QPushButton(_vi("Khoanh vùng trang hiện tại…"))
         button.clicked.connect(self.region)
         bar.addWidget(button)
         split = QSplitter()
@@ -199,18 +201,18 @@ class MathView(QWidget):
         self.note.setTextFormat(Qt.PlainText)
         side.addWidget(self.note)
         self.value = QLineEdit()
-        self.unit = QComboBox()
+        self.unit = _VN_QComboBox()
         self.unit.addItems(["Chọn đơn vị", "mm", "cm", "mil", "μm"])
         row = QHBoxLayout()
         layout.addLayout(row)
         row.addWidget(self.value, 1)
         row.addWidget(self.unit)
-        self.go = QPushButton("Xác nhận")
+        self.go = QPushButton(_vi("Xác nhận"))
         row.addWidget(self.go)
         self.go.clicked.connect(self.confirm)
         self.table.currentCellChanged.connect(self.pick)
         hint = QLabel(
-            "Kiểm tra dấu thập phân, chỉ số dưới và đơn vị. Chọn đúng hình trong Geometry trước khi chuyển số đo. Việc chuyển chưa áp dụng tỷ lệ."
+            _vi("Kiểm tra dấu thập phân, chỉ số dưới và đơn vị. Chọn đúng hình trong Geometry trước khi chuyển số đo. Việc chuyển chưa áp dụng tỷ lệ.")
         )
         hint.setWordWrap(True)
         layout.addWidget(hint)
@@ -223,7 +225,7 @@ class MathView(QWidget):
             if rep["available"]
             else f"OCR nội bộ • {len(self.items)} vùng. Chưa thấy Tesseract. Có thể đọc nhãn mm theo tương phản, công thức ảnh cần Tesseract."
         )
-        self.summary.setText(status)
+        self.summary.setText(_vi(status))
         rows = []
         for t in self.items:
             formula = t["kind"] == "formula"
@@ -256,7 +258,7 @@ class MathView(QWidget):
         if unit:
             self.unit.setCurrentText("μm" if unit in ("um", "µm") else unit)
         self.go.setText(
-            "Xác nhận → Equation Analysis" if formula else "Chuyển → Dimension Mapping"
+            _vi("Xác nhận → Equation Analysis" if formula else "Chuyển → Dimension Mapping")
         )
         self.go.setEnabled(True)
         pix = QPixmap(str(self.host.out / t["image"]))
@@ -283,7 +285,7 @@ class MathView(QWidget):
             text += " • Suy luận theo mẫu, cần đối chiếu ảnh."
         if t.get("error"):
             text += " • " + t["error"]
-        self.note.setText(text)
+        self.note.setText(_vi(text))
 
     def region(self):
         try:
@@ -308,8 +310,8 @@ class MathView(QWidget):
                     )
                     self.table.setCurrentCell(i, 0)
                     self.summary.setText(
-                        f"Đã xác định {len(dlg.result)} nhãn trong vùng. "
-                        + ", ".join(t["raw"] for t in dlg.result[:15])
+                        _vi(f"Đã xác định {len(dlg.result)} nhãn trong vùng. "
+                        + ", ".join(t["raw"] for t in dlg.result[:15]))
                     )
                     dlg.deleteLater()
                     return
@@ -319,7 +321,7 @@ class MathView(QWidget):
                 self.table.setCurrentCell(i, 0)
             dlg.deleteLater()
         except Exception as exc:
-            QMessageBox.warning(self, "OCR", str(exc))
+            QMessageBox.warning(self, _vi("OCR"), _vi(str(exc)))
 
     def confirm(self):
         t = self.current
@@ -344,8 +346,8 @@ class MathView(QWidget):
                     if (
                         QMessageBox.question(
                             self,
-                            "Math OCR",
-                            f'Thay công thức hiện dùng cho {f["key"]}? Bản trước sẽ lưu trong equations.json.',
+                            _vi("Math OCR"),
+                            _vi(f'Thay công thức hiện dùng cho {f["key"]}? Bản trước sẽ lưu trong equations.json.'),
                         )
                         != QMessageBox.Yes
                     ):
@@ -378,16 +380,16 @@ class MathView(QWidget):
                         f'Chọn hình đã phân vùng ở trang {t["page"]} trong Geometry trước.'
                     )
                 target.reference.setCurrentIndex(0)
-                target.mm.setText(f"{mm:.12g}")
+                target.mm.setText(_vi(f"{mm:.12g}"))
                 t.update(
                     unit=self.unit.currentText(), mm=mm, target=target.item["source"]
                 )
             t["corrected"] = value
             if t["kind"] == "number" and hasattr(self.host, "auto_panel"):
                 self.host.auto_panel.refresh()
-                target.mm.setText(f"{mm:.12g}")
+                target.mm.setText(_vi(f"{mm:.12g}"))
             self.table.item(i, 2).setText(value)
             self.table.item(i, 3).setText("Đã xác nhận")
             self.host.tabs.setCurrentWidget(target)
         except (ValueError, ArithmeticError) as exc:
-            QMessageBox.warning(self, "Math OCR", str(exc))
+            QMessageBox.warning(self, _vi("Math OCR"), _vi(str(exc)))

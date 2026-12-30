@@ -1,4 +1,7 @@
+from gui.vi_qt import toolbar as _toolbar
 """Review a planar reconstruction, export it or generate a new CST project."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from gui.qt_canvas import PreviewCanvas
 from gui.shared_settings import remember, root_of
@@ -43,7 +46,7 @@ LABELS = dict(
 def note(text):
     label = QLabel()
     label.setTextFormat(Qt.PlainText)
-    label.setText(text)
+    label.setText(_vi(text))
     label.setWordWrap(True)
     return label
 
@@ -52,7 +55,7 @@ class ReconstructionDialog(QDialog):
     def __init__(self, parent, params, data=None, host=None):
         super().__init__(parent)
         pro_key=params.get("library_id")
-        self.setWindowTitle("UAD • "+pro_key if pro_key else "UAD • Geometry Reconstruction")
+        self.setWindowTitle(_vi("UAD • "+pro_key if pro_key else "UAD • Geometry Reconstruction"))
         self.resize(1090, 715)
         self.host = host
         self.sending = False
@@ -72,7 +75,7 @@ class ReconstructionDialog(QDialog):
         controls.setMaximumWidth(370)
         left = QVBoxLayout(controls)
         body.addWidget(controls)
-        self.options = QComboBox()
+        self.options = _VN_QComboBox()
         self.options.setSizeAdjustPolicy(
             QComboBox.AdjustToMinimumContentsLengthWithIcon
         )
@@ -87,46 +90,46 @@ class ReconstructionDialog(QDialog):
         initial = {k: params[k] for k in DEFAULTS}
         self.initial = dict(initial, **hints)
         if hints:
-            self.options.setItemText(0, "Page suggestions + defaults")
+            self.options.setItemText(0, _vi("Page suggestions + defaults"))
         self.assumptions = note("")
         left.addWidget(self.assumptions)
         self.form = QFormLayout()
         left.addLayout(self.form)
-        self.metal = QComboBox()
+        self.metal = _VN_QComboBox()
         self.metal.addItems(list(METALS))
         self.metal.setCurrentText(params["material"] if data is None else "Copper")
         root = root_of(host if host is not None else parent)
         remember(self.metal, root, "metal", data is not None)
         self.metal.currentTextChanged.connect(self.changed)
-        self.form.addRow("Conductor", self.metal)
-        self.db_board = QComboBox()
+        self.form.addRow(_vi("Conductor"), self.metal)
+        self.db_board = _VN_QComboBox()
         self.db_board.addItem("PDF / manual")
         for m in MaterialDatabase().list_materials("dielectric"):
             self.db_board.addItem(m["name"], m)
-        self.form.addRow("Dielectric", self.db_board)
+        self.form.addRow(_vi("Dielectric"), self.db_board)
         remember(self.db_board, root, "substrate", False)
         self.db_board.currentIndexChanged.connect(self.library_board)
         self.inputs = {}
         for k, title in LABELS.items():
             field = QLineEdit(str(params[k]))
             self.inputs[k] = field
-            self.form.addRow(title, field)
+            self.form.addRow(_vi(title), field)
             field.textChanged.connect(self.changed)
-        self.quality = QComboBox()
+        self.quality = _VN_QComboBox()
         self.quality.addItems(["Biên gốc", "Làm thẳng • 1 px", "Làm thẳng • 2 px"])
         self.quality.setCurrentIndex(1 if data is not None else 0)
         self.quality.currentIndexChanged.connect(self.changed)
-        self.form.addRow("Đường biên", self.quality)
-        self.ground = QCheckBox("Add full metal ground on back")
+        self.form.addRow(_vi("Đường biên"), self.quality)
+        self.ground = QCheckBox(_vi("Add full metal ground on back"))
         self.ground.setChecked(params["full_ground"])
         self.ground.setEnabled(
             params["layer"] == "top" and not params.get("back_tiles_px")
         )
         if params.get("back_tiles_px"):
-            self.ground.setText("DGS • Đã ghép mặt sau")
+            self.ground.setText(_vi("DGS • Đã ghép mặt sau"))
         self.ground.toggled.connect(self.changed)
         left.addWidget(self.ground)
-        self.mirror = QCheckBox("Lật mặt sau theo X")
+        self.mirror = QCheckBox(_vi("Lật mặt sau theo X"))
         self.mirror.setVisible(bool(params.get("back_tiles_px")))
         self.mirror.toggled.connect(self.changed)
         left.addWidget(self.mirror)
@@ -138,13 +141,13 @@ class ReconstructionDialog(QDialog):
         left.addWidget(
             note(board + " Review all dimensions and layer assumptions before export.")
         )
-        self.merge = QCheckBox("Merge edge-connected metal in CST")
+        self.merge = QCheckBox(_vi("Merge edge-connected metal in CST"))
         self.merge.setChecked(True)
         self.merge.setToolTip(
-            "Keep separate islands, substrate and back ground independent."
+            _vi("Keep separate islands, substrate and back ground independent.")
         )
         left.addWidget(self.merge)
-        self.vector = QComboBox()
+        self.vector = _VN_QComboBox()
         for text, val in [
             ("Khối chữ nhật", None),
             ("Vector • 0 px", 0.0),
@@ -153,7 +156,7 @@ class ReconstructionDialog(QDialog):
             ("Vector • 1,5 px", 1.5),
         ]:
             self.vector.addItem(text, val)
-        self.form.addRow("CST", self.vector)
+        self.form.addRow(_vi("CST"), self.vector)
         tol = params.get("vector_tol", 1.1 if data is not None else None)
         idx = 0 if tol is None else self.vector.findData(tol)
         if idx < 0:
@@ -164,11 +167,11 @@ class ReconstructionDialog(QDialog):
         self.vector.currentIndexChanged.connect(lambda i: self.merge.setEnabled(i == 0))
         self.vector.currentIndexChanged.connect(self.changed)
         left.addStretch()
-        self.update_button = QPushButton("Update preview")
+        self.update_button = QPushButton(_vi("Update preview"))
         self.update_button.clicked.connect(self.refresh)
         action_row = QHBoxLayout()
         action_row.addWidget(self.update_button)
-        self.param_button = QPushButton("Tham số hình học…")
+        self.param_button = QPushButton(_vi("Tham số hình học…"))
         self.param_button.clicked.connect(self.param_geometry)
         action_row.addWidget(self.param_button)
         left.addLayout(action_row)
@@ -182,30 +185,30 @@ class ReconstructionDialog(QDialog):
             v = QVBoxLayout(w)
             canvas = PreviewCanvas(Figure(figsize=(6, 4)))
             canvas.enable_pointer_zoom()
-            v.addWidget(NavigationToolbar2QT(canvas, w))
+            v.addWidget(_toolbar(canvas, w))
             v.addWidget(canvas, 1)
             self.canvases.append(canvas)
-            self.tabs.addTab(w, title)
+            self.tabs.addTab(w, _vi(title))
         self.status = note("")
         layout.addWidget(self.status)
         bar = QHBoxLayout()
         layout.addLayout(bar)
-        self.save = QPushButton("Export model…")
+        self.save = QPushButton(_vi("Export model…"))
         self.save.clicked.connect(self.export)
-        self.generate = QPushButton("Generate in CST")
+        self.generate = QPushButton(_vi("Generate in CST"))
         self.generate.setAutoDefault(False)
         self.generate.setToolTip(
-            "Create a new .cst file with the reviewed geometry. No solver run."
+            _vi("Create a new .cst file with the reviewed geometry. No solver run.")
         )
         self.generate.clicked.connect(self.generate_cst)
-        self.optimize_btn = QPushButton("Optimize in CST…")
+        self.optimize_btn = QPushButton(_vi("Optimize in CST…"))
         self.optimize_btn.setAutoDefault(False)
         self.optimize_btn.clicked.connect(self.optimize)
-        self.review = QPushButton("So sánh vector…")
+        self.review = QPushButton(_vi("So sánh vector…"))
         self.review.clicked.connect(self.review_vectors)
-        self.edit_button = QPushButton("Chỉnh hình học…")
+        self.edit_button = QPushButton(_vi("Chỉnh hình học…"))
         self.edit_button.clicked.connect(self.edit_geometry)
-        self.reset_button = QPushButton("Bỏ bản sửa")
+        self.reset_button = QPushButton(_vi("Bỏ bản sửa"))
         self.reset_button.clicked.connect(self.reset_geometry)
         bar.addWidget(self.edit_button)
         bar.addWidget(self.reset_button)
@@ -214,7 +217,7 @@ class ReconstructionDialog(QDialog):
         bar.addStretch()
         bar.addWidget(self.save)
         bar.addWidget(self.generate)
-        close = QPushButton("Close")
+        close = QPushButton(_vi("Close"))
         close.clicked.connect(self.reject)
         bar.addWidget(close)
         self.from_pdf = bool(data)
@@ -229,7 +232,7 @@ class ReconstructionDialog(QDialog):
             for key in ("epsilon_r", "tan_delta"):
                 self.inputs[key].setText(str(m[key]))
             self.inputs["substrate"].setText(m["name"])
-            self.assumptions.setText("Library values. Check substrate thickness.")
+            self.assumptions.setText(_vi("Library values. Check substrate thickness."))
         else:
             self.material(self.options.currentIndex())
 
@@ -245,17 +248,17 @@ class ReconstructionDialog(QDialog):
             for k, v in self.initial.items():
                 self.inputs[k].setText(str(v))
         if not self.from_pdf:
-            self.assumptions.setText("Settings from the saved design.")
+            self.assumptions.setText(_vi("Settings from the saved design."))
         elif index:
             self.assumptions.setText(
-                "Selected PDF row. Fill missing fields. Check frequency and metal thickness separately."
+                _vi("Selected PDF row. Fill missing fields. Check frequency and metal thickness separately.")
             )
         else:
             missing = [LABELS[k] for k in DEFAULTS if k not in self.hints]
             self.assumptions.setText(
-                "Review defaults • " + ", ".join(missing)
+                _vi("Review defaults • " + ", ".join(missing)
                 if missing
-                else "Review PDF suggestions."
+                else "Review PDF suggestions.")
             )
 
     def changed(self, *_):
@@ -266,7 +269,7 @@ class ReconstructionDialog(QDialog):
             self.save.setEnabled(False)
             self.generate.setEnabled(False)
             self.optimize_btn.setEnabled(False)
-            self.status.setText("Settings changed. Update preview to export.")
+            self.status.setText(_vi("Settings changed. Update preview to export."))
 
     def param_geometry(self):
         from .parametric_view import ParameterDialog
@@ -288,8 +291,8 @@ class ReconstructionDialog(QDialog):
             "parametric" in self.current
             and QMessageBox.question(
                 self,
-                "UAD",
-                "Chỉnh trực tiếp sẽ cố định kích thước hiện tại và bỏ ràng buộc nếu nhấn Áp dụng. Tiếp tục?",
+                _vi("UAD"),
+                _vi("Chỉnh trực tiếp sẽ cố định kích thước hiện tại và bỏ ràng buộc nếu nhấn Áp dụng. Tiếp tục?"),
                 QMessageBox.Yes | QMessageBox.No,
                 QMessageBox.No,
             )
@@ -312,9 +315,9 @@ class ReconstructionDialog(QDialog):
         if (
             QMessageBox.question(
                 self,
-                "UAD",
-                "Bỏ mọi chỉnh sửa và quay lại TOP trống?" if self.params.get("blank_top")
-                else "Bỏ mọi chỉnh sửa và dựng lại từ mặt nạ?",
+                _vi("UAD"),
+                _vi("Bỏ mọi chỉnh sửa và quay lại TOP trống?" if self.params.get("blank_top")
+                else "Bỏ mọi chỉnh sửa và dựng lại từ mặt nạ?"),
                 QMessageBox.Yes | QMessageBox.No,
                 QMessageBox.No,
             )
@@ -388,18 +391,18 @@ class ReconstructionDialog(QDialog):
                 canvas.draw_idle()
             d = obj["calculated_dimensions"]
             self.status.setText(
-                f'Board {d["board_x_mm"]:.3f} × {d["board_y_mm"]:.3f} mm   •   '
-                f'{d["metal_tiles"]} + {d.get("back_tiles",0)} tiles • {changed} px chỉnh   •   Pattern area {d["metal_area_mm2"]:.3f} mm²'
+                _vi(f'Board {d["board_x_mm"]:.3f} × {d["board_y_mm"]:.3f} mm   •   '
+                f'{d["metal_tiles"]} + {d.get("back_tiles",0)} tiles • {changed} px chỉnh   •   Pattern area {d["metal_area_mm2"]:.3f} mm²')
             )
             if d.get("vector"):
                 v = d["vector"]
                 self.status.setText(
-                    f'Vector • {v["islands"]} vùng • {v["holes"]} lỗ • U {v["U"]} • L {v["L"]} • {v["diagonal"]} xiên • {v["circles"]} tròn • {v["arcs"]} cung • {v["vertices"]} đỉnh • {v["exact_fallback"]} đường bao giữ biên pixel'
+                    _vi(f'Vector • {v["islands"]} vùng • {v["holes"]} lỗ • U {v["U"]} • L {v["L"]} • {v["diagonal"]} xiên • {v["circles"]} tròn • {v["arcs"]} cung • {v["vertices"]} đỉnh • {v["exact_fallback"]} đường bao giữ biên pixel')
                 )
             if "parametric" in self.current:
-                self.status.setText(f"{len(self.current['parametric']['rules'])} ràng buộc • " + self.status.text())
+                self.status.setText(_vi(f"{len(self.current['parametric']['rules'])} ràng buộc • " + self.status.text()))
             elif edited:
-                self.status.setText("Đã chỉnh • " + self.status.text())
+                self.status.setText(_vi("Đã chỉnh • " + self.status.text()))
             self.param_button.setEnabled("vector_tol" in self.current and self.current.get("edited_mm") != [])
             self.edit_button.setEnabled("vector_tol" in self.current)
             self.review.setEnabled("vector_tol" in self.current and not edited)
@@ -407,7 +410,7 @@ class ReconstructionDialog(QDialog):
             self.generate.setEnabled(self.host is not None)
             self.optimize_btn.setEnabled(self.host is not None)
         except (ValueError, ArithmeticError) as exc:
-            self.status.setText(str(exc))
+            self.status.setText(_vi(str(exc)))
 
     def optimize(self):
         if self.sending or self.host is None:
@@ -429,16 +432,16 @@ class ReconstructionDialog(QDialog):
             stem = f'UAD_PDF_p{p["source_page"]}_fig{p["source_figure"]}'
             file, _ = QFileDialog.getSaveFileName(
                 self,
-                "New CST project",
+                _vi("New CST project"),
                 str(host.project_dir / (stem + ".cst")),
-                "CST Project (*.cst)",
+                _vi("CST Project (*.cst)"),
                 options=QFileDialog.DontConfirmOverwrite,
             )
             if not file:
                 return
             target = new_path(file)
         except (OSError, ValueError, ArithmeticError) as exc:
-            QMessageBox.warning(self, "Check CST output", str(exc))
+            QMessageBox.warning(self, _vi("Check CST output"), _vi(str(exc)))
             return
         details = [
             "New MWS project",
@@ -464,16 +467,16 @@ class ReconstructionDialog(QDialog):
             details.append("UAD will connect to CST before creating the project.")
         details.extend(["", "No ports or solver run. Continue?"])
         confirm = QMessageBox(self)
-        confirm.setWindowTitle("Generate in CST")
+        confirm.setWindowTitle(_vi("Generate in CST"))
         confirm.setTextFormat(Qt.PlainText)
-        confirm.setText("\n".join(details))
+        confirm.setText(_vi("\n".join(details)))
         confirm.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
         confirm.setDefaultButton(QMessageBox.No)
         if confirm.exec() != QMessageBox.Yes:
             return
 
         def progress(text):
-            self.status.setText(text)
+            self.status.setText(_vi(text))
             self.status.repaint()
             host.log("[PDF to CST] " + text)
 
@@ -490,9 +493,9 @@ class ReconstructionDialog(QDialog):
                 progress,
             )
         except Exception as exc:
-            self.status.setText("CST generation stopped. See the project log.")
+            self.status.setText(_vi("CST generation stopped. See the project log."))
             host.log("[PDF to CST] " + str(exc))
-            QMessageBox.critical(self, "Generate in CST", str(exc))
+            QMessageBox.critical(self, _vi("Generate in CST"), _vi(str(exc)))
             return
         finally:
             self.unsetCursor()
@@ -503,7 +506,7 @@ class ReconstructionDialog(QDialog):
         msg = f'Saved {result["project"]}\nHistory entries: {result["history"]}\n' + (
             result["warning"] or f'Design record: {result["record"]}'
         )
-        self.status.setText(str(result["project"]))
+        self.status.setText(_vi(str(result["project"])))
         host.log("[PDF to CST] " + msg)
         notify = QMessageBox.warning if result["warning"] else QMessageBox.information
         notify(
@@ -514,7 +517,7 @@ class ReconstructionDialog(QDialog):
 
     def export(self):
         parent = QFileDialog.getExistingDirectory(
-            self, "Choose parent folder for a new model"
+            self, _vi("Choose parent folder for a new model")
         )
         if not parent:
             return
@@ -526,9 +529,9 @@ class ReconstructionDialog(QDialog):
                 folder = Path(parent) / f"{stem}_{i}"
                 i += 1
             write_bundle(self.current, folder)
-            self.status.setText("Saved • " + str(folder))
+            self.status.setText(_vi("Saved • " + str(folder)))
         except (OSError, ValueError, RuntimeError) as exc:
-            QMessageBox.warning(self, "Export", str(exc))
+            QMessageBox.warning(self, _vi("Export"), _vi(str(exc)))
 
 
 def launch(parent, data, index, out, pdf):
@@ -540,7 +543,7 @@ def launch(parent, data, index, out, pdf):
         dlg.exec()
         dlg.deleteLater()
     except (ValueError, OSError, IndexError, KeyError) as exc:
-        QMessageBox.warning(parent, "Reconstruction", str(exc))
+        QMessageBox.warning(parent, _vi("Reconstruction"), _vi(str(exc)))
 
 
 def reopen(parent, path):
@@ -559,4 +562,4 @@ def reopen(parent, path):
         KeyError,
         OverflowError,
     ) as exc:
-        QMessageBox.warning(parent, "Reconstruction", str(exc))
+        QMessageBox.warning(parent, _vi("Reconstruction"), _vi(str(exc)))

@@ -1,0 +1,38 @@
+{
+  "format": "uad-rlc-1",
+  "parameters": {
+    "kind": "HP",
+    "low": 925,
+    "high": 960,
+    "n": 3,
+    "z0": 50,
+    "family": "Butterworth",
+    "ripple": 0.5
+  },
+  "branches": [
+    {
+      "name": "C1",
+      "mode": "S",
+      "kind": "RC_LS",
+      "r": 0.058,
+      "l": 0.415135059255,
+      "c": 3.3
+    },
+    {
+      "name": "L2",
+      "mode": "P",
+      "kind": "RL_CP",
+      "r": 0.458239204299,
+      "l": 4.7,
+      "c": 0.113198853293
+    },
+    {
+      "name": "C3",
+      "mode": "S",
+      "kind": "RC_LS",
+      "r": 0.058,
+      "l": 0.415135059255,
+      "c": 3.3
+    }
+  ]
+}

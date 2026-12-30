@@ -1,0 +1,65 @@
+{
+  "format": "uad-rf-151",
+  "parameters": {
+    "kind": "HP",
+    "low": 925,
+    "high": 960,
+    "n": 3,
+    "z0": 50,
+    "family": "Butterworth",
+    "ripple": 0.5
+  },
+  "stages": [
+    [
+      "S",
+      0.0,
+      3.4411879587436838
+    ],
+    [
+      "P",
+      4.3014849484296045,
+      0.0
+    ],
+    [
+      "S",
+      0.0,
+      3.4411879587436838
+    ]
+  ],
+  "components": [
+    {
+      "kind": "C",
+      "model": "MP023#3R3-B--",
+      "value": 3.3,
+      "loss_mode": "ESR",
+      "loss": 0.058,
+      "ref_mhz": 900.0,
+      "srf_mhz": 4300.0
+    },
+    {
+      "kind": "L",
+      "model": "0402HP-4N7",
+      "value": 4.7,
+      "loss_mode": "Q",
+      "loss": 58.0,
+      "ref_mhz": 900.0,
+      "srf_mhz": 6900.0
+    },
+    {
+      "kind": "C",
+      "model": "MP023#3R3-B--",
+      "value": 3.3,
+      "loss_mode": "ESR",
+      "loss": 0.058,
+      "ref_mhz": 900.0,
+      "srf_mhz": 4300.0
+    }
+  ],
+  "tolerance": 5,
+  "runs": 100,
+  "warnings": [
+    "C1 vượt/chạm SRF trong miền làm việc",
+    "L2 vượt/chạm SRF trong miền làm việc",
+    "C3 vượt/chạm SRF trong miền làm việc"
+  ]
+}

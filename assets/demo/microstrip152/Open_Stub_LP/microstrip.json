@@ -1,0 +1,58 @@
+{
+  "format": "uad-ms-1",
+  "filter": {
+    "kind": "LP",
+    "low": 2400,
+    "high": 2485,
+    "z0": 50,
+    "n": 3,
+    "family": "Butterworth",
+    "ripple": 0.5
+  },
+  "pcb": {
+    "kind": "Open Stub LP",
+    "material": "Rogers RO4003C",
+    "er": 3.55,
+    "loss": 0.0027,
+    "h": 0.508,
+    "t": 0.035,
+    "gap": 0.25,
+    "fold": 1.5,
+    "via": 0.3,
+    "margin": 3.0,
+    "feed": 5.0,
+    "high_z": 100.0,
+    "low_z": 22.0,
+    "line_z": 50.0,
+    "scale": 1.0,
+    "minimum": 0.12
+  },
+  "lc": [
+    [
+      "S",
+      3.2023127382675116,
+      0.0
+    ],
+    [
+      "P",
+      0.0,
+      2.56185019061401
+    ],
+    [
+      "S",
+      3.2023127382675116,
+      0.0
+    ]
+  ],
+  "bounds_mm": [
+    -5.0,
+    20.785535954483336,
+    -3.5487005,
+    10.71066063
+  ],
+  "f0_MHz": 2485,
+  "notes": [
+    "Đổi L, C chính tại tần số cắt. Bỏ qua ESR, Cp, ESL, bước nhảy và ghép ký sinh."
+  ],
+  "targets": []
+}

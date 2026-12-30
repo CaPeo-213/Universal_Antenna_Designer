@@ -1,4 +1,5 @@
 """Top view, feed detail and 3D model from the same boxes as the CST history."""
+from core.vi import vi as _vi
 
 from matplotlib.collections import PatchCollection
 from matplotlib.patches import Rectangle
@@ -63,6 +64,6 @@ def draw(w, d):
         coord.pane.set_facecolor(w.BACKGROUND)
     ax.tick_params(colors=w.TEXT_COLOR, labelsize=8)
     ax.view_init(elev=53, azim=-72)
-    ax.set_title(title, color=w.TEXT_COLOR)
+    ax.set_title(_vi(title), color=w.TEXT_COLOR)
     w.canvas2d.draw_idle()
     w.canvas3d.draw_idle()

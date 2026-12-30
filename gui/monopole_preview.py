@@ -1,4 +1,5 @@
 """Top view, longitudinal projection, magnified port detail and solid geometry."""
+from core.vi import vi as _vi
 
 import numpy as np
 from matplotlib.patches import Circle, Rectangle
@@ -32,9 +33,9 @@ def draw(widget, d):
         (detail, f"Port gap   {gap:g} mm", "X", "Z"),
     ]:
         widget.style_axis(ax)
-        ax.set_xlabel(h + " (mm)")
-        ax.set_ylabel(v + " (mm)")
-        ax.set_title(title, fontsize=10)
+        ax.set_xlabel(_vi(h + " (mm)"))
+        ax.set_ylabel(_vi(v + " (mm)"))
+        ax.set_title(_vi(title), fontsize=10)
         ax.tick_params(labelsize=8)
     top.add_patch(
         Circle((0, 0), x, color=plate)
@@ -56,7 +57,7 @@ def draw(widget, d):
     detail.set_ylim(-0.45 * gap, 1.45 * gap)
     for label, z in [("P1", 0), ("P2", gap)]:
         detail.annotate(
-            label,
+            _vi(label),
             (0, z),
             xytext=(7, -12 if z else 5),
             textcoords="offset points",
@@ -94,7 +95,7 @@ def draw(widget, d):
     ax.tick_params(colors=widget.TEXT_COLOR, labelsize=8)
     ax.view_init(elev=22, azim=-55)
     ax.set_title(
-        f"{d['material']}   /   {d['ground_shape']} ground   /   +Z",
+        _vi(f"{d['material']}   /   {d['ground_shape']} ground   /   +Z"),
         color=widget.TEXT_COLOR,
     )
     widget.canvas3d.draw_idle()

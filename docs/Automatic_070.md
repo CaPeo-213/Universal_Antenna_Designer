@@ -1,6 +1,6 @@
 # UAD 0.7.0 • Automatic Antenna Design
 
-Mở **Design → Auto Design…** trên thanh công cụ. Có thể tính và xem hình khi chưa kết nối CST. Cài đặt theo README.md trong thư mục chứa main.py.
+Mở **Thiết kế → Auto Design…** trên thanh công cụ. Có thể tính và xem hình khi chưa kết nối CST. Cài đặt theo README.md trong thư mục chứa main.py.
 
 ![Giao diện chọn anten](Automatic_070.png)
 

@@ -31,8 +31,8 @@ Mở assets/demo/demo_monopole_circular.json. Mẫu này dùng Copper và Manual
 ## Kết nối CST Studio Suite 2024
 
 - Chỉ vẽ hình học. Connect CST → New Project trống → Monopole Designer → Generate Geometry in CST. Kiểm tra UAD_Monopole gồm Monopole_Ground và Monopole_Rod. Lệnh này không thêm cổng. Lưu project trong CST.
-- Mô phỏng. Lưu JSON hoặc dùng một mẫu trên. Connect CST → Design → Simulation Setup → Open Design JSON. Kiểm tra dải quét, trở kháng và tần số monitor. Với mẫu chữ nhật, dải mặc định 1,96–2,94 GHz, cổng 50 Ω, ô monitor trống dùng 2,45 GHz. Lưu các dự án đang mở trước khi nhấn Create NEW CST project and apply setup. Chọn tên mới. Luồng này tự dựng cả hình học và cổng trong project mới.
+- Mô phỏng. Lưu JSON hoặc dùng một mẫu trên. Connect CST → Thiết kế → Thiết lập mô phỏng → Open Design JSON. Kiểm tra dải quét, trở kháng và tần số monitor. Với mẫu chữ nhật, dải mặc định 1,96–2,94 GHz, cổng 50 Ω, ô monitor trống dùng 2,45 GHz. Lưu các dự án đang mở trước khi nhấn Create NEW CST project and apply setup. Chọn tên mới. Luồng này tự dựng cả hình học và cổng trong project mới.
 - Kiểm tra History List và hai điểm Port 1 tại (0, 0, 0) và (0, 0, gap) mm. Xác nhận tiếp xúc, mesh quanh thanh và khe, biên và farfield monitor rồi mới chạy solver. Đối chiếu S11 và kiểm tra hội tụ. Chiều dài tự động chỉ là giá trị khởi tạo.
-- Results → Result Viewer để kiểm tra S11. Xuất FFS cùng lần chạy cho Gain & Efficiency và Radiation Pattern. Reports nhận JSON thiết kế hoặc .setup.json, S11 và FFS.
+- Kết quả → Result Viewer để kiểm tra S11. Xuất FFS cùng lần chạy cho Gain & Efficiency và Radiation Pattern. Reports nhận JSON thiết kế hoặc .setup.json, S11 và FFS.
 
 Gói đã được thử ngoại tuyến với PySide6 và đối tượng mô phỏng API. Cần xác minh lệnh VBA trên Windows và CST thật trước khi dùng kết quả.

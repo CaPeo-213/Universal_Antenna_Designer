@@ -2,7 +2,7 @@
 
 ## Thử trên ba trang mẫu
 
-1. Cài theo README.md. Chọn Research → Open PDF… → assets/demo/demo_dimensions.pdf. Chọn Extract PDF và mở tab Dimension Mapping.
+1. Cài theo README.md. Chọn Nghiên cứu → Open PDF… → assets/demo/demo_dimensions.pdf. Chọn Extract PDF và mở tab Dimension Mapping.
 2. Chọn P1 ở danh sách hình trong tab. Nhấp một dòng trong Paper references để hiện cạnh đang ghép bằng nét đỏ và xem đoạn dẫn. Open drawing mở hình gốc. Open reference mở trang chứa số đo. Hai trang có thể khác nhau.
 3. Trong Estimated sizes, X là chiều ngang và Y là chiều dọc khung bao. Đây là kích thước ước tính. So sánh với số liệu gốc tại cột PDF mm. Khi xoay anten, W có thể là Y.
 4. Chọn P2. UAD lấy bán kính trung bình theo hai trục ảnh. Trường Radius dùng nửa đường kính. Kiểm tra đường kính ước tính xấp xỉ 24 mm.

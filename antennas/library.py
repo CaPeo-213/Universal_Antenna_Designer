@@ -45,10 +45,25 @@ ENTRIES = {**{s.key: s for s in REGISTRY.search()}, **EXTRA}
 
 
 def search(text="", family=None, registry=REGISTRY):
-    base = registry.search(text, family)
-    if registry is not REGISTRY:
-        return base
-    return base + tuple(s for s in EXTRA.values() if s.matches(text, family))
+    from core.vi import accentless, vi
+
+    def original(query):
+        matches = registry.search(query, family)
+        if registry is REGISTRY:
+            matches += tuple(s for s in EXTRA.values() if s.matches(query, family))
+        return matches
+
+    if not text.strip():
+        return original("")
+    words = accentless(text).split()
+    ids = {s.key for s in original(text)}
+
+    def matches(s):
+        label = " ".join([s.name, s.family, s.description])
+        full = accentless(s.key + " " + label + " " + vi(label))
+        return s.key in ids or all(word in full for word in words)
+
+    return tuple(s for s in original("") if matches(s))
 
 
 def planar(key):

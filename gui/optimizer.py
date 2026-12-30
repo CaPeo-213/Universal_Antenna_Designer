@@ -1,4 +1,5 @@
 """Live optimization monitor. A separate Python process owns all CST objects."""
+from core.vi import vi as _vi, labels as _labels
 
 import json
 import sys
@@ -44,7 +45,7 @@ class Optimizer(QDialog):
         self.root = Path(project_dir).resolve() / "optimization"
         self.folder = None
         self.rows = []
-        self.setWindowTitle("UAD • Automatic Antenna Optimization")
+        self.setWindowTitle(_vi("UAD • Automatic Antenna Optimization"))
         self.resize(1110, 720)
         layout = QVBoxLayout(self)
         k = seed["antenna_type"]
@@ -52,7 +53,7 @@ class Optimizer(QDialog):
         from html import escape
 
         header = QLabel(
-            f"<b>{escape(seed['name'])}</b> • f₀ = {requirements.frequency_ghz:g} GHz • Chọn biến tự động tối ưu"
+            _vi(f"<b>{escape(seed['name'])}</b> • f₀ = {requirements.frequency_ghz:g} GHz • Chọn biến tự động tối ưu")
         )
         header.setWordWrap(True)
         layout.addWidget(header)
@@ -86,23 +87,23 @@ class Optimizer(QDialog):
                 "first_spacing_mm": "Cách director đầu",
                 "rear_spacing_mm": "Cách reflector",
             }[key]
-            check = QCheckBox(label)
+            check = QCheckBox(_vi(label))
             if seed["calculated_dimensions"][key] == 0:
                 check.setEnabled(False)
 
             check.setChecked(check.isEnabled())
             check.setToolTip(
-                f"{key} • Giá trị gốc {seed['calculated_dimensions'][key]:.7g}"
+                _vi(f"{key} • Giá trị gốc {seed['calculated_dimensions'][key]:.7g}")
             )
             self.variables[key] = check
             grid.addWidget(check, i // 4, i % 4)
         self.local_axes = ()
         self.local_btn = None
         if k == "pdf_planar" and "library_id" not in seed["parameters"] and "fractal_recipe" not in seed["parameters"]:
-            self.local_btn = QPushButton("Chi tiết PDF…")
+            self.local_btn = QPushButton(_vi("Chi tiết PDF…"))
             self.local_btn.clicked.connect(self.choose_local)
             grid.addWidget(self.local_btn, 0, 2)
-            self.local_label = QLabel("Đang tối ưu toàn hình")
+            self.local_label = QLabel(_vi("Đang tối ưu toàn hình"))
             grid.addWidget(self.local_label, 0, 3)
         goals = QHBoxLayout()
         layout.addLayout(goals)
@@ -117,7 +118,7 @@ class Optimizer(QDialog):
             field.setRange(minimum, maximum)
             field.setValue(getattr(requirements, key))
             self.targets[key] = field
-            goals.addWidget(QLabel(label))
+            goals.addWidget(QLabel(_vi(label)))
             goals.addWidget(field)
         self.band = QLabel()
         goals.addWidget(self.band)
@@ -126,7 +127,7 @@ class Optimizer(QDialog):
             lo, hi = replace(
                 self.req, bandwidth_mhz=self.targets["bandwidth_mhz"].value()
             ).band
-            self.band.setText(f"{lo:g} – {hi:g} GHz")
+            self.band.setText(_vi(f"{lo:g} – {hi:g} GHz"))
 
         self.targets["bandwidth_mhz"].valueChanged.connect(show_band)
         show_band()
@@ -146,7 +147,7 @@ class Optimizer(QDialog):
         self.z = QDoubleSpinBox()
         self.offset = QDoubleSpinBox()
         self.freqs = QLineEdit()
-        self.freqs.setPlaceholderText("GHz • f₀ luôn được thêm")
+        self.freqs.setPlaceholderText(_vi("GHz • f₀ luôn được thêm"))
         for label, field, hi in [
             ("Cổng (Ω)", self.z, 10000),
             ("Feed x/R", self.offset, 0.999),
@@ -154,10 +155,10 @@ class Optimizer(QDialog):
             field.setDecimals(6)
             field.setRange(0.001, hi)
             field.setSingleStep(0.05)
-            row.addWidget(QLabel(label))
+            row.addWidget(QLabel(_vi(label)))
             row.addWidget(field)
         self.offset.setEnabled(k == "circular")
-        row.addWidget(QLabel("Farfield (GHz)"))
+        row.addWidget(QLabel(_vi("Farfield (GHz)")))
         row.addWidget(self.freqs, 1)
         bind_port(project_dir, self.z, self.offset)
         restore_monitors(project_dir, self.freqs, requirements.frequency_ghz, low, high)
@@ -176,14 +177,14 @@ class Optimizer(QDialog):
             if key == "minutes":
                 field.setSpecialValueText("∞")
             self.inputs[key] = field
-            form.addWidget(QLabel(label))
+            form.addWidget(QLabel(_vi(label)))
             form.addWidget(field)
         self.inputs.update(
             max_cells=self.controls.max_cells,
             cells_per_wave=self.controls.cells_per_wave,
         )
         hint = QLabel(
-            "Mật độ 6–100 ô/λ. Khi đặt giới hạn ô, UAD giảm mật độ nếu cần (tự động bắt đầu ở 20). Hết giờ sẽ dừng sau lượt hiện tại."
+            _vi("Mật độ 6–100 ô/λ. Khi đặt giới hạn ô, UAD giảm mật độ nếu cần (tự động bắt đầu ở 20). Hết giờ sẽ dừng sau lượt hiện tại.")
         )
         hint.setWordWrap(True)
         layout.addWidget(hint)
@@ -191,7 +192,7 @@ class Optimizer(QDialog):
         layout.addWidget(self.plot, 1)
         self.table = QTableWidget(0, 9)
         self.table.setHorizontalHeaderLabels(
-            [
+            _labels([
                 "Lượt",
                 "S11 max (dB)",
                 "VSWR max",
@@ -201,14 +202,14 @@ class Optimizer(QDialog):
                 "Mesh cells",
                 "Ô/λ",
                 "Giây/lượt",
-            ]
+            ])
         )
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.table.verticalHeader().hide()
         self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         layout.addWidget(self.table, 1)
         self.status = QLabel(
-            "Mỗi lượt tạo một dự án CST riêng và chạy solver. Có thể dừng sau lượt hiện tại."
+            _vi("Mỗi lượt tạo một dự án CST riêng và chạy solver. Có thể dừng sau lượt hiện tại.")
         )
         self.status.setWordWrap(True)
         self.status.setMaximumHeight(88)
@@ -216,10 +217,10 @@ class Optimizer(QDialog):
         layout.addWidget(self.status)
         actions = QHBoxLayout()
         layout.addLayout(actions)
-        self.start = QPushButton("Start Optimization")
-        self.stop = QPushButton("Dừng sau lượt này")
-        self.open = QPushButton("Thư mục kết quả")
-        self.best = QPushButton("Thư mục CST tốt nhất")
+        self.start = QPushButton(_vi("Start Optimization"))
+        self.stop = QPushButton(_vi("Dừng sau lượt này"))
+        self.open = QPushButton(_vi("Thư mục kết quả"))
+        self.best = QPushButton(_vi("Thư mục CST tốt nhất"))
         self.start.clicked.connect(self.launch)
         self.stop.clicked.connect(self.cancel)
         self.open.clicked.connect(lambda: self.browse(False))
@@ -261,16 +262,16 @@ class Optimizer(QDialog):
             if dlg.exec():
                 self.local_axes = dlg.selected()
                 self.local_label.setText(
-                    f"{len(self.local_axes)} biến cục bộ"
+                    _vi(f"{len(self.local_axes)} biến cục bộ"
                     if self.local_axes
-                    else "Đang tối ưu toàn hình"
+                    else "Đang tối ưu toàn hình")
                 )
                 for box in self.variables.values():
                     box.setChecked(not self.local_axes)
                     box.setEnabled(not self.local_axes)
             dlg.deleteLater()
         except Exception as exc:
-            QMessageBox.warning(self, "PDF", str(exc))
+            QMessageBox.warning(self, _vi("PDF"), _vi(str(exc)))
 
     def busy(self, active):
         if self.local_btn:
@@ -360,15 +361,17 @@ class Optimizer(QDialog):
             )
             DesignManager.save_design(folder / "seed.json", seed)
         except Exception as exc:
-            QMessageBox.warning(self, "CST", str(exc))
+            QMessageBox.warning(self, _vi("CST"), _vi(str(exc)))
             return
         self.folder = folder
         self.rows.clear()
         self.table.setRowCount(0)
         self.draw()
         self.busy(True)
-        self.status.setText("Đang khởi động CST…")
+        self.status.setText(_vi("Đang khởi động CST…"))
         self.proc.setStandardErrorFile(str(folder / "worker.log"))
+        from simulation.telemetry import configure_worker
+        configure_worker(self.proc, self.root.parent, "Antenna Optimization")
         self.proc.start(
             sys.executable,
             ["-X", "utf8", "-u", "-m", "simulation.opt_worker", str(folder)],
@@ -377,7 +380,7 @@ class Optimizer(QDialog):
     def cancel(self):
         (self.folder / "STOP").touch()
         self.stop.setEnabled(False)
-        self.status.setText("Đã yêu cầu dừng sau lượt hiện tại.")
+        self.status.setText(_vi("Đã yêu cầu dừng sau lượt hiện tại."))
 
     def reject(self):
         if self.proc.state() == QProcess.NotRunning:
@@ -398,7 +401,7 @@ class Optimizer(QDialog):
             if line.startswith("RESULT "):
                 self.append(json.loads(line[7:]))
             elif line:
-                self.status.setText(line)
+                self.status.setText(_vi(line))
 
     def append(self, row):
         i = len(self.rows)
@@ -417,7 +420,7 @@ class Optimizer(QDialog):
         for j, value in enumerate(cells):
             item = QTableWidgetItem(value)
             item.setToolTip(
-                "\n".join(f"{k} = {v}" for k, v in row.items() if k.endswith("_mm"))
+                _vi("\n".join(f"{k} = {v}" for k, v in row.items() if k.endswith("_mm")))
             )
             self.table.setItem(i, j, item)
         self.table.scrollToBottom()
@@ -431,28 +434,28 @@ class Optimizer(QDialog):
         from matplotlib.ticker import MaxNLocator
 
         ax.xaxis.set_major_locator(MaxNLocator(integer=True))
-        ax.set_xlabel("Lượt mô phỏng")
-        ax.set_ylabel("Sai lệch mục tiêu (dB)")
+        ax.set_xlabel(_vi("Lượt mô phỏng"))
+        ax.set_ylabel(_vi("Sai lệch mục tiêu (dB)"))
         ax.grid(alpha=0.2)
         if self.rows:
             import itertools
 
             scores = [r["score"] for r in self.rows]
             x = range(1, len(scores) + 1)
-            ax.plot(x, scores, "o-", color="#6186b6", label="Từng lượt")
+            ax.plot(x, scores, "o-", color="#6186b6", label=_vi("Từng lượt"))
             ax.plot(
                 x,
                 list(itertools.accumulate(scores, min)),
                 "o-",
                 color="#128367",
-                label="Tốt nhất",
+                label=_vi("Tốt nhất"),
             )
             ax.legend()
         self.plot.draw_idle()
 
     def failure(self, error):
         if error == QProcess.FailedToStart:
-            self.status.setText(self.proc.errorString())
+            self.status.setText(_vi(self.proc.errorString()))
             self.busy(False)
 
     def finish(self, code, *_):
@@ -460,11 +463,11 @@ class Optimizer(QDialog):
         self.busy(False)
         path = self.folder / ("error.json" if code else "summary.json")
         if not path.exists():
-            self.status.setText("Kiểm tra worker.log trong " + str(self.folder))
+            self.status.setText(_vi("Kiểm tra worker.log trong " + str(self.folder)))
             return
         data = json.loads(path.read_text(encoding="utf8"))
         if code:
-            self.status.setText(data["message"][:220] + " • Xem error.json")
+            self.status.setText(_vi(data["message"][:220] + " • Xem error.json"))
             return
         state = {
             "target": "Đạt mục tiêu",
@@ -478,4 +481,4 @@ class Optimizer(QDialog):
             state += f" • Tốt nhất ở lượt {data['best']['run']} • " + (
                 "Đạt" if data["best"]["passed"] else "Chưa đạt đủ mục tiêu"
             )
-        self.status.setText(state)
+        self.status.setText(_vi(state))

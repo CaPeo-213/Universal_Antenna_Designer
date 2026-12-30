@@ -26,7 +26,7 @@ Dùng Open Design JSON để mở assets/demo/demo_dipole.json. Mẫu 2,45 GHz t
 ## Hai cách đưa vào CST 2024
 
 1. Chỉ tạo hình học. Connect CST → New Project trống → Dipole Designer → Generate Geometry in CST. Kiểm tra hai nhánh và lưu project. Chức năng này không thêm port hoặc chạy solver.
-2. Mô phỏng. Lưu thiết kế JSON trước. Connect CST → Design → Simulation Setup → Open Design JSON. Chọn JSON vừa lưu hoặc mẫu. Với thiết kế mặc định kiểm tra Fmin 1,96 GHz, Fmax 2,94 GHz và trở kháng 50 Ω. Bỏ trống monitor để lấy 2,45 GHz. Lưu mọi công việc đang mở, chọn Create NEW CST project and apply setup rồi đặt tên mới. Luồng này tự tạo lại cả hai nhánh trong dự án mới, không cần chạy bước 1.
+2. Mô phỏng. Lưu thiết kế JSON trước. Connect CST → Thiết kế → Thiết lập mô phỏng → Open Design JSON. Chọn JSON vừa lưu hoặc mẫu. Với thiết kế mặc định kiểm tra Fmin 1,96 GHz, Fmax 2,94 GHz và trở kháng 50 Ω. Bỏ trống monitor để lấy 2,45 GHz. Lưu mọi công việc đang mở, chọn Create NEW CST project and apply setup rồi đặt tên mới. Luồng này tự tạo lại cả hai nhánh trong dự án mới, không cần chạy bước 1.
 
 Kiểm tra Port 1 từ −gap/2 đến +gap/2 trên trục đã chọn. Với mẫu Z, hai điểm là (0,0,−0,5) và (0,0,+0,5) mm. Hai tọa độ còn lại bằng 0. Xem History List, kiểm tra tiếp xúc, vật liệu, biên và mesh tại dây và khe. Chỉ đánh dấu xác nhận và chọn Run Solver sau khi kiểm tra xong. So sánh thêm kết quả khi làm mịn lưới. Mở Result Viewer để đọc S11. Để có Gain và Pattern, xuất FFS cùng lần chạy. Trong Reports chọn JSON hoặc .setup.json, S11 và FFS tương ứng.
 

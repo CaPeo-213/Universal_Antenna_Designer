@@ -205,5 +205,5 @@ class UiTests(unittest.TestCase):
             ui.save()
         sim = Setup(self.w)
         sim.load_file(next(ui.folder.glob("*.json")))
-        self.assertIn("inset feed", sim.status.text())
+        self.assertIn("cấp nguồn khoét lõm", sim.status.text())
         self.assertIn("With DiscretePort", sim.code.toPlainText())

@@ -121,7 +121,7 @@ def calculate(powers, rows, nphi, ntheta):
     )
 
 
-def read_ffs(path):
+def read_ffs(path, capture=None):
     blocks = []
     with Path(path).open(encoding="utf-8-sig", errors="replace") as f:
         for line in f:
@@ -162,6 +162,8 @@ def read_ffs(path):
         np_, nt = map(int, " ".join(size).split())
         rows = [numbers([line]) for line in lines]
         results.append(calculate(power[k * 4 : k * 4 + 4], rows, np_, nt))
+        if capture is not None:
+            capture(results[-1],np.asarray(rows,float))
     return sorted(results, key=lambda r: r.GHz)
 
 

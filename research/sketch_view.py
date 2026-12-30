@@ -1,4 +1,6 @@
 """Sketch, layer tree, solid drag and contour tools for EditDialog."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 import math
 from copy import deepcopy
@@ -67,21 +69,21 @@ class SketchControls:
         self.tabs = QTabWidget()
         self.tabs.setFixedWidth(376)
         row.addWidget(self.tabs)
-        self.tabs.addTab(scroll, "Đỉnh và cạnh")
+        self.tabs.addTab(scroll, _vi("Đỉnh và cạnh"))
         sc = QScrollArea()
         sc.setWidgetResizable(True)
         panel = QWidget()
         sc.setWidget(panel)
-        self.tabs.addTab(sc, "Sketch / Boolean")
+        self.tabs.addTab(sc, _vi("Sketch / Boolean"))
         layout = QVBoxLayout(panel)
-        self.auto = QCheckBox("Tự gộp khi chạm")
+        self.auto = QCheckBox(_vi("Tự gộp khi chạm"))
         self.auto.toggled.connect(lambda on: setattr(self.editor, "merge_drag", on))
         self.auto.setChecked(True)
-        self.magnet = QCheckBox("Hút cạnh")
+        self.magnet = QCheckBox(_vi("Hút cạnh"))
         self.magnet.setToolTip(
-            "Khi kéo cả hình, dịch sát nếu cách nhau dưới 6 pixel. Alt để bỏ qua."
+            _vi("Khi kéo cả hình, dịch sát nếu cách nhau dưới 6 pixel. Alt để bỏ qua.")
         )
-        self.features = QCheckBox("Trung điểm / tâm / giao")
+        self.features = QCheckBox(_vi("Trung điểm / tâm / giao"))
         self.features.setChecked(True)
         line(
             left,
@@ -90,14 +92,14 @@ class SketchControls:
             self.magnet,
             self.features,
         )
-        layout.addWidget(QLabel("Chọn vùng A trong Navigation Tree"))
+        layout.addWidget(QLabel(_vi("Chọn vùng A trong Navigation Tree")))
         self.tree = QTreeWidget()
         self.tree.setHeaderHidden(True)
         self.tree.setMinimumHeight(90)
         self.tree.setExpandsOnDoubleClick(False)
         self.tree.itemClicked.connect(self.pick_node)
 
-        self.operation = QComboBox()
+        self.operation = _VN_QComboBox()
         for label, op in [
             ("Thêm đồng", "add"),
             ("Union • A ∪ B", "union"),
@@ -108,8 +110,8 @@ class SketchControls:
             self.operation.addItem(label, op)
         self.trace_width = spin(0.001, 1e5, 1, " mm", 4)
         form = QFormLayout()
-        form.addRow("Phép với hình B", self.operation)
-        form.addRow("Rộng Line", self.trace_width)
+        form.addRow(_vi("Phép với hình B"), self.operation)
+        form.addRow(_vi("Rộng Line"), self.trace_width)
         layout.addLayout(form)
         line(
             layout,
@@ -123,15 +125,15 @@ class SketchControls:
                 ]
             ],
         )
-        self.other = QComboBox()
+        self.other = _VN_QComboBox()
         line(
-            layout, QLabel("B có sẵn"), self.other, button("Dùng B", self.use_existing)
+            layout, QLabel(_vi("B có sẵn")), self.other, button("Dùng B", self.use_existing)
         )
         self.other.setToolTip(
-            "Dịch B theo ΔX, ΔY bên dưới trước phép tính. B được tiêu thụ khi phép tính thành công."
+            _vi("Dịch B theo ΔX, ΔY bên dưới trước phép tính. B được tiêu thụ khi phép tính thành công.")
         )
         self.distance = spin(-1e5, 1e5, 0.5, " mm", 4)
-        line(layout, QLabel("R / vát / offset"), self.distance)
+        line(layout, QLabel(_vi("R / vát / offset")), self.distance)
         line(
             layout,
             button("Fillet", lambda: self.corner(True)),
@@ -150,8 +152,8 @@ class SketchControls:
         self.step_angle = spin(-360, 360, 90, "°", 3)
         self.sx = spin(-1e6, 1e6, 0, " mm", 4)
         self.sy = spin(-1e6, 1e6, 0, " mm", 4)
-        line(layout, QLabel("Số lượng"), self.n, QLabel("Bước góc"), self.step_angle)
-        layout.addWidget(QLabel("ΔX, ΔY • với mảng tròn là tâm X, Y"))
+        line(layout, QLabel(_vi("Số lượng")), self.n, QLabel(_vi("Bước góc")), self.step_angle)
+        layout.addWidget(QLabel(_vi("ΔX, ΔY • với mảng tròn là tâm X, Y")))
         line(layout, self.sx, self.sy)
         line(
             layout,
@@ -171,7 +173,7 @@ class SketchControls:
         name = self.mode.currentData()
         if name in TOOLS:
             self.tabs.setCurrentIndex(1)
-        self.finish.setText("Khép hình" if name == "poly" else "Khép khe")
+        self.finish.setText(_vi("Khép hình" if name == "poly" else "Khép khe"))
         self.finish.setEnabled(name in ("poly", "polygon"))
 
     def clear_transient(self):
@@ -204,7 +206,7 @@ class SketchControls:
         for group in self.groups:
             layer = self.editor.data[group[0]]["layer"]
             if layer not in heads:
-                heads[layer] = QTreeWidgetItem(self.tree, [layer.upper()])
+                heads[layer] = QTreeWidgetItem(self.tree, [_vi(layer.upper())])
             root = heads[layer]
             if len(group) > 1:
                 root = QTreeWidgetItem(root, [f"Nhóm chạm điểm • {len(group)} vùng"])
@@ -239,7 +241,7 @@ class SketchControls:
                             self.landmarks.append((tuple(center), "Tâm"))
         for face in self.editable_faces:
             if face not in heads:
-                node = QTreeWidgetItem(self.tree, [face.upper() + " • Trống"])
+                node = QTreeWidgetItem(self.tree, [_vi(face.upper()) + " • Trống"])
                 node.setData(0, Qt.UserRole + 1, face)
                 if face == side:
                     self.tree.setCurrentItem(node)
@@ -306,7 +308,7 @@ class SketchControls:
             if dist[idx] < 8:
                 p, label = candidates[idx]
                 self.target.set_data([p[0]], [p[1]])
-                self.status.setText(f"{label} • X {p[0]:.4f}   Y {p[1]:.4f} mm")
+                self.status.setText(_vi(f"{label} • X {p[0]:.4f}   Y {p[1]:.4f} mm"))
                 return [float(v) for v in p]
         return super().snap(e, exclude)
 
@@ -323,18 +325,18 @@ class SketchControls:
             self.editor.accept_geometry(new)
         except (ValueError, GEOSException) as exc:
             self.cancel_tool()
-            self.status.setText("Không thể áp dụng • " + str(exc))
+            self.status.setText(_vi("Không thể áp dụng • " + str(exc)))
             return False
         self.clear_transient()
         self.k = 0
         self.populate((index, 0))
         if len(new) < before:
             self.status.setText(
-                f"Đã cập nhật • {before} → {len(new)} vùng. Ctrl+Z để hoàn tác."
+                _vi(f"Đã cập nhật • {before} → {len(new)} vùng. Ctrl+Z để hoàn tác.")
             )
         elif any(index in g and len(g) > 1 for g in self.groups):
             self.status.setText(
-                "Chạm điểm • Kéo chung một nhóm. Hai đường bao vẫn riêng khi xuất."
+                _vi("Chạm điểm • Kéo chung một nhóm. Hai đường bao vẫn riêng khi xuất.")
             )
         return True
 
@@ -343,7 +345,7 @@ class SketchControls:
         op = self.operation.currentData()
         if idx is None or op == "add":
             self.status.setText(
-                "Chọn vùng B và phép Union, Subtract, Intersect hoặc Thay vùng."
+                _vi("Chọn vùng B và phép Union, Subtract, Intersect hoặc Thay vùng.")
             )
             return
         g = translate(
@@ -388,7 +390,7 @@ class SketchControls:
         if self.mode.currentData() != "poly":
             return super().close_polygon()
         if len(self.sketch) < 3:
-            self.status.setText("Cần ít nhất 3 điểm.")
+            self.status.setText(_vi("Cần ít nhất 3 điểm."))
         else:
             self.finish_shape(self.sketch)
 
@@ -401,7 +403,7 @@ class SketchControls:
             tool = geo.primitive(mode, pts, self.trace_width.value())
         except (ValueError, GEOSException) as exc:
             self.cancel_tool()
-            self.status.setText(str(exc))
+            self.status.setText(_vi(str(exc)))
             return
         self.transaction(
             geo.boolean,
@@ -493,12 +495,12 @@ class SketchControls:
             self.guide.set_data(*lines(moved))
             self.guide.set_color("#008654" if join else "#bd4720")
             self.readout.setText(
-                f"ΔX {dx:.3f}   ΔY {dy:.3f} mm"
-                + (f" • Chạm {hits} vùng" if hits else "")
+                _vi(f"ΔX {dx:.3f}   ΔY {dy:.3f} mm"
+                + (f" • Chạm {hits} vùng" if hits else ""))
             )
             self.badge.set_visible(bool(join))
             self.badge.xy = (e.xdata, e.ydata)
-            self.badge.set_text("THẢ ĐỂ GỘP")
+            self.badge.set_text(_vi("THẢ ĐỂ GỘP"))
             self.canvas.draw_idle()
             return
         mode = self.mode.currentData()

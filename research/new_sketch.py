@@ -1,4 +1,5 @@
 """Start a planar design from an editable centred copper rectangle."""
+from core.vi import vi as _vi
 
 import hashlib
 from .reconstruction import DEFAULTS, design
@@ -64,7 +65,7 @@ def launch(parent):
     from .reconstruction_view import ReconstructionDialog
 
     dlg = QDialog(parent)
-    dlg.setWindowTitle("UAD • Tạo bản vẽ CAD")
+    dlg.setWindowTitle(_vi("UAD • Tạo bản vẽ CAD"))
     form = QFormLayout(dlg)
     fields = []
     for name, value in [
@@ -78,31 +79,31 @@ def launch(parent):
         w.setRange(0.001, 10000)
         w.setValue(value)
         w.setSuffix(" mm")
-        form.addRow(name, w)
+        form.addRow(_vi(name), w)
         fields.append(w)
-    blank = QCheckBox("TOP trống • vẽ từ đầu")
+    blank = QCheckBox(_vi("TOP trống • vẽ từ đầu"))
     for field in fields[2:]:
         blank.toggled.connect(field.setDisabled)
-    form.addRow(blank)
-    g = QCheckBox("Ground đặc mặt sau")
+    form.addRow(_vi(blank))
+    g = QCheckBox(_vi("Ground đặc mặt sau"))
     g.setChecked(True)
-    form.addRow(g)
-    back = QCheckBox("BOTTOM chỉnh được • tạo khe DGS")
+    form.addRow(_vi(g))
+    back = QCheckBox(_vi("BOTTOM chỉnh được • tạo khe DGS"))
     back.toggled.connect(lambda on: g.setEnabled(not on))
-    form.addRow(back)
-    hint = QLabel("Vùng đồng đặt tại tâm. Dùng Thay vùng A để đổi hình.")
+    form.addRow(_vi(back))
+    hint = QLabel(_vi("Vùng đồng đặt tại tâm. Dùng Thay vùng A để đổi hình."))
     blank.toggled.connect(
         lambda on: hint.setText(
-            "Chọn Chỉnh hình học… để vẽ trên TOP trống."
+            _vi("Chọn Chỉnh hình học… để vẽ trên TOP trống."
             if on
-            else "Vùng đồng đặt tại tâm. Dùng Thay vùng A để đổi hình."
+            else "Vùng đồng đặt tại tâm. Dùng Thay vùng A để đổi hình.")
         )
     )
-    form.addRow(hint)
+    form.addRow(_vi(hint))
     buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
     buttons.accepted.connect(dlg.accept)
     buttons.rejected.connect(dlg.reject)
-    form.addRow(buttons)
+    form.addRow(_vi(buttons))
     while dlg.exec():
         try:
             p = board(
@@ -112,7 +113,7 @@ def launch(parent):
                 blank_top=blank.isChecked()
             )
         except ValueError as exc:
-            hint.setText(str(exc))
+            hint.setText(_vi(str(exc)))
             continue
         view = ReconstructionDialog(parent, p, host=parent)
         view.exec()

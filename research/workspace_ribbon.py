@@ -1,4 +1,5 @@
 """Compact Qt modelling ribbon. Original line artwork in a 32 unit grid."""
+from core.vi import vi as _vi
 
 from functools import lru_cache
 from PySide6.QtCore import Qt, QSize
@@ -93,8 +94,8 @@ def build(w):
             for name, label, fn in items:
                 b = QToolButton()
                 b.setIcon(icon(name))
-                b.setText(label)
-                b.setToolTip(label)
+                b.setText(_vi(label))
+                b.setToolTip(_vi(label))
                 b.setIconSize(QSize(25, 25))
                 b.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
                 b.setMinimumWidth(55)
@@ -102,7 +103,7 @@ def build(w):
                 b.clicked.connect(lambda checked=False, fun=fn: fun())
                 buttons.addWidget(b)
                 w.actions.setdefault(name, []).append(b)
-            text = QLabel(group)
+            text = QLabel(_vi(group))
             text.setObjectName("group")
             text.setAlignment(Qt.AlignCenter)
             col.addWidget(text)
@@ -111,7 +112,7 @@ def build(w):
             sep.setFrameShape(QFrame.VLine)
             row.addWidget(sep)
         row.addStretch()
-        bar.addTab(panel, title)
+        bar.addTab(panel, _vi(title))
 
     def tool(name):
         return lambda: w.activate_tool(name)

@@ -1,3 +1,6 @@
+from gui.vi_qt import toolbar as _toolbar
+from core.vi import vi as _vi, labels as _labels
+from gui.vi_qt import Choice as _VN_QComboBox
 from PySide6.QtWidgets import (
     QDialog,
     QComboBox,
@@ -20,34 +23,34 @@ from .vector_review import compare, draw, recommend
 class ReviewDialog(QDialog):
     def __init__(self, parent, p):
         super().__init__(parent)
-        self.setWindowTitle("UAD • So sánh dung sai vector")
+        self.setWindowTitle(_vi("UAD • So sánh dung sai vector"))
         self.resize(890, 730)
         self.rows = list(compare(p))
         layout = QVBoxLayout(self)
         layout.addWidget(
             QLabel(
-                "So với mặt nạ sau làm thẳng. Sai khác = (thừa + thiếu) / diện tích mặt nạ. Xét mặt có sai khác lớn nhất."
+                _vi("So với mặt nạ sau làm thẳng. Sai khác = (thừa + thiếu) / diện tích mặt nạ. Xét mặt có sai khác lớn nhất.")
             )
         )
         bar = QHBoxLayout()
         layout.addLayout(bar)
-        bar.addWidget(QLabel("Ngưỡng gợi ý"))
+        bar.addWidget(QLabel(_vi("Ngưỡng gợi ý")))
         self.limit = QDoubleSpinBox()
         self.limit.setRange(0, 100)
         self.limit.setSuffix(" %")
         self.limit.setValue(1)
         bar.addWidget(self.limit)
-        self.mode = QComboBox()
+        self.mode = _VN_QComboBox()
         self.mode.addItems(["Ít đỉnh nhất", "Ít cạnh xiên khi giảm đỉnh"])
         self.mode.setToolTip(
-            "Với hình vuông góc, ưu tiên ít cạnh xiên trong các mức giảm được số đỉnh so với 0 px."
+            _vi("Với hình vuông góc, ưu tiên ít cạnh xiên trong các mức giảm được số đỉnh so với 0 px.")
         )
         bar.addWidget(self.mode)
         self.hint = QLabel()
         bar.addWidget(self.hint, 1)
         self.table = t = QTableWidget(len(self.rows), 6)
         t.setHorizontalHeaderLabels(
-            ["Dung sai (px)", "Đỉnh", "Lỗ", "Cạnh xiên", "Sai khác (%)", "Ghi chú"]
+            _labels(["Dung sai (px)", "Đỉnh", "Lỗ", "Cạnh xiên", "Sai khác (%)", "Ghi chú"])
         )
         t.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         t.setSelectionBehavior(QAbstractItemView.SelectRows)
@@ -76,16 +79,16 @@ class ReviewDialog(QDialog):
         layout.addWidget(self.detail)
         self.canvas = PreviewCanvas(Figure(figsize=(7, 4)))
         self.canvas.enable_pointer_zoom()
-        self.toolbar = NavigationToolbar2QT(self.canvas, self)
+        self.toolbar = _toolbar(self.canvas, self)
         layout.addWidget(self.toolbar)
         layout.addWidget(self.canvas, 1)
         buttons = QHBoxLayout()
         layout.addLayout(buttons)
         buttons.addStretch()
-        self.apply = QPushButton("Áp dụng dòng đang chọn")
+        self.apply = QPushButton(_vi("Áp dụng dòng đang chọn"))
         self.apply.clicked.connect(self.accept)
         buttons.addWidget(self.apply)
-        cancel = QPushButton("Hủy")
+        cancel = QPushButton(_vi("Hủy"))
         cancel.clicked.connect(self.reject)
         buttons.addWidget(cancel)
         t.currentCellChanged.connect(self.show_row)
@@ -96,10 +99,10 @@ class ReviewDialog(QDialog):
     def suggest(self):
         i = recommend(self.rows, self.limit.value(), self.mode.currentIndex() == 1)
         if i is None:
-            self.hint.setText("Không có mức đạt ngưỡng.")
+            self.hint.setText(_vi("Không có mức đạt ngưỡng."))
             i = 0
         else:
-            self.hint.setText(f"Gợi ý {self.rows[i][0]['tolerance_px']:g} px")
+            self.hint.setText(_vi(f"Gợi ý {self.rows[i][0]['tolerance_px']:g} px"))
         self.table.setCurrentCell(i, 0)
 
     def show_row(self, i, *_):
@@ -109,13 +112,13 @@ class ReviewDialog(QDialog):
         self.canvas.figure.clear()
         if maps:
             self.detail.setText(
-                "   |   ".join(
+                _vi("   |   ".join(
                     f"{side.upper()}  +{v['added_mm2']:.5g} / −{v['lost_mm2']:.5g} mm²  ({v['difference_pct']:.4f} %)"
                     for side, v in r["layers"].items()
-                )
+                ))
             )
             draw(self.canvas.figure, maps)
         else:
-            self.detail.setText(r["error"])
+            self.detail.setText(_vi(r["error"]))
         self.toolbar.update()
         self.canvas.draw_idle()

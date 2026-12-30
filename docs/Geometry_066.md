@@ -3,7 +3,7 @@
 ## Thử nhanh
 
 1. Cài các gói theo README.md trong thư mục có main.py. Phiên bản này khai báo trực tiếp Pillow để xử lý ảnh.
-2. Mở Research → Open PDF… và chọn assets/demo/demo_geometry.pdf. Nhấn Extract PDF và chờ xử lý xong. Có thể chọn một bài trong Paper Library và dùng Extract PDF.
+2. Mở Nghiên cứu → Open PDF… và chọn assets/demo/demo_geometry.pdf. Nhấn Extract PDF và chờ xử lý xong. Có thể chọn một bài trong Paper Library và dùng Extract PDF.
 3. Trong tab Geometry, danh sách ở trên chọn hình của toàn tài liệu, độc lập với ô Page ở thanh công cụ. Xem Boundaries (đường biên và số ID), Original (ảnh cắt gốc) và Region mask (ảnh phân vùng).
 4. Đối chiếu ID với bảng bên phải. W × H là chiều rộng và chiều cao khung bao theo trục ảnh, tính bằng pixel trên ảnh phân tích. Nhấn Open PDF page để xem trang nguồn và kiểm tra chú thích.
 5. Nhấn Export all… và chọn thư mục cha trước khi đóng tab. Các ảnh cắt và tệp phân tích tạm thời sẽ bị xóa khi đóng tab.

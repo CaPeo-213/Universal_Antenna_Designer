@@ -10,11 +10,11 @@ python -m unittest tests.test_paired_layers -v
 python main.py
 ```
 
-Chọn **Research → Open reconstruction** và mở **assets/demo/PPEECS_24041_OF/Model_1d/design.json**. Xem lần lượt 2D pattern, 3D stack và Bottom • DGS. Mô hình kèm theo dùng PEC, FR-4, εr 4,3, tanδ 0,025, h 1,6 mm, t 0,035 mm. Giá trị 3,8 GHz là mặc định phần mềm. Chọn tần số theo bài toán thực tế. Không có kết quả mô phỏng kèm theo.
+Chọn **Nghiên cứu → Mở mô hình dựng lại** và mở **assets/demo/PPEECS_24041_OF/Model_1d/design.json**. Xem lần lượt 2D pattern, 3D stack và Bottom • DGS. Mô hình kèm theo dùng PEC, FR-4, εr 4,3, tanδ 0,025, h 1,6 mm, t 0,035 mm. Giá trị 3,8 GHz là mặc định phần mềm. Chọn tần số theo bài toán thực tế. Không có kết quả mô phỏng kèm theo.
 
 ## Đọc lại tài liệu
 
-1. Mở **Research → Extract PDF** và chọn lại PDF gốc. Kết quả cũ không tự chạy lại. Giữ nguyên tệp research/digits.npz đi kèm phần mềm.
+1. Mở **Nghiên cứu → Extract PDF** và chọn lại PDF gốc. Kết quả cũ không tự chạy lại. Giữ nguyên tệp research/digits.npz đi kèm phần mềm.
 2. Vào **Antenna Variants**, chọn mẫu, ảnh kích thước, hình học hoặc mặt sau. Có thể phóng 100%, 200% hoặc 400%. Chọn dòng số đo để đưa nhãn vào vùng xem. Nếu ảnh khác kiểu và chưa ghép được kích thước, tab sẽ liệt kê các hình ứng viên nếu có.
 3. Để kiểm tra như ảnh chụp, chọn trang 6 → Math OCR → Khoanh vùng → Số đo trên bản vẽ, bao quanh Hình 11. Chương trình tìm các nhãn có tâm trong vùng theo tọa độ PDF, kể cả nhãn dọc. Kết quả hiện ở thanh thông tin và chọn dòng đầu trong bảng. Không tạo thêm bản ghi trùng. Vùng nhỏ có thể bao riêng một nhãn. Phóng to màn hình không tạo thêm chi tiết cho ảnh nguồn.
 4. Trong Antenna Variants chọn **Antenna-1-d → Mở Dimension Mapping** rồi mở cửa sổ tái tạo. Kiểm tra vật liệu do cài đặt chung có thể đã chọn đồng. Chọn PEC để đối chiếu bài báo. Mặt sau không được phủ thêm ground kín. Tùy chọn lật X đảo hướng so với kết quả đã ghép. Nhấn Update preview sau khi chỉnh.

@@ -1,4 +1,6 @@
 """Array Designer with an explicit calculate / edit weights / export lifecycle."""
+from core.vi import vi as _vi, labels as _labels
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from pathlib import Path
 import numpy as np
@@ -25,6 +27,7 @@ from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 from gui.qt_canvas import PreviewCanvas
 from antennas import library
+from antennas.arrays.station import Station, KEY, sweep
 from antennas.arrays import model, output
 from antennas.arrays.element import element, from_file
 from cst_engine.pdf_generation import submit, new_path
@@ -55,6 +58,15 @@ def draw_layout(fig, arr, e):
         lo, hi = e.bounds
         corners = np.array(vertices([lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]]))
         groups = [([corners[list(indices)] for indices in FACES], "#42958f")]
+    if e.key==KEY:
+        try:
+            ground=Station(**e.snapshot).ground(arr,e)
+        except ValueError:
+            ground=[]  # Keep controls available to resize invalid reflectors.
+        for part in ground:
+            faces=list(part.faces())
+            verts.extend(faces)
+            ax.add_collection3d(Poly3DCollection(faces,facecolors="#719c88",alpha=.43,zorder=1))
     ax.computed_zorder = False
     actors = []
     for i, (center, R) in enumerate(zip(arr.xyz, arr.frames)):
@@ -64,6 +76,8 @@ def draw_layout(fig, arr, e):
             collection = Poly3DCollection(
                 polygons, facecolors=color, linewidths=0.07, edgecolors="#64402445"
             )
+            if e.key==KEY and color=="#22847b":
+                collection.set_alpha(.27)
             ax.add_collection3d(collection)
             mid = np.vstack(polygons).mean(axis=0)
             if any(s.dielectric for s in e.parts) and "monopole" not in e.key:
@@ -96,7 +110,7 @@ def draw_layout(fig, arr, e):
     ax.view_init(36, -65)
     order()
     ax.set_title(
-        e.key + ("   •   Bao kích thước" if simplified else "   •   mm"), fontsize=11
+        _vi(e.key + ("   •   Bao kích thước" if simplified else "   •   mm")), fontsize=11
     )
 
 
@@ -149,19 +163,23 @@ class ArrayPro(QDialog):
     def __init__(self, host, key="rectangular", snapshot=None):
         super().__init__(host)
         self.host = host
-        self.setWindowTitle("UAD 1.5.0   •   Array Antenna Designer Pro")
+        self.setWindowTitle(_vi("UAD 1.8.5   •   Array Antenna Designer Pro"))
         self.resize(1220, 765)
         self.arr = None
         self.busy = True
+        if key==KEY and snapshot is None:
+            snapshot=vars(Station(reflector_x=436,auto_cut=True))
         self.e = element(key, snapshot)
         self.sources = {key: self.e}
         root = QVBoxLayout(self)
+        from gui.compute import add_indicator
+        self.compute_label = add_indicator(self, root)
         body = QHBoxLayout()
         root.addLayout(body, 1)
         pane = QWidget()
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
-        scroll.setFixedWidth(345)
+        scroll.setFixedWidth(385)
         scroll.setWidget(pane)
         body.addWidget(scroll)
         form = QFormLayout(pane)
@@ -169,32 +187,46 @@ class ArrayPro(QDialog):
         form.setVerticalSpacing(5)
 
         def title(name):
-            w = QLabel(name)
+            w = QLabel(_vi(name))
             w.setStyleSheet(
                 "background:#174872;color:white;padding:6px;font-weight:bold"
             )
-            form.addRow(w)
+            form.addRow(_vi(w))
 
         title("01    Phần tử thư viện")
-        self.choose = QComboBox()
+        self.choose = _VN_QComboBox()
         self.choose.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         self.choose.setMinimumContentsLength(18)
         for spec in library.ENTRIES.values():
             self.choose.addItem(spec.name, spec.key)
+        self.choose.addItem("Trạm gốc ±45° • PCB balun",KEY)
         self.choose.setCurrentIndex(self.choose.findData(key))
-        form.addRow(self.choose)
-        load_element = QPushButton("Nạp phần tử từ design.json…")
+        form.addRow(_vi(self.choose))
+        load_element = QPushButton(_vi("Nạp phần tử từ design.json…"))
         load_element.setAutoDefault(False)
         load_element.clicked.connect(self.import_element)
-        form.addRow(load_element)
+        form.addRow(_vi(load_element))
+        self.station_box=QWidget()
+        presets=QHBoxLayout(self.station_box)
+        presets.setContentsMargins(0,0,0,0)
+        for label,n in [("Đơn",1),("1 × 8",8),("Sửa kích thước…",0)]:
+            button=QPushButton(label)
+            button.setAutoDefault(False)
+            button.clicked.connect(lambda _,n=n:self.station(n))
+            presets.addWidget(button)
+        form.addRow(self.station_box)
+        self.feed_btn=QPushButton("Mạng cấp vật lý 1×8 • 2 đầu vào…")
+        self.feed_btn.setAutoDefault(False)
+        self.feed_btn.clicked.connect(self.open_feed)
+        form.addRow(self.feed_btn)
         self.info = QLabel()
         self.info.setWordWrap(True)
-        form.addRow(self.info)
+        form.addRow(_vi(self.info))
         self.fields = {}
 
         def field(k, name, lo, hi=0, step=0.05):
             if isinstance(lo, tuple):
-                w = QComboBox()
+                w = _VN_QComboBox()
                 w.addItems(lo)
                 w.setCurrentText(model.DEFAULTS[k])
                 w.currentTextChanged.connect(self.dirty)
@@ -208,7 +240,7 @@ class ArrayPro(QDialog):
                 w.setValue(model.DEFAULTS[k])
                 w.valueChanged.connect(self.dirty)
             self.fields[k] = w
-            form.addRow(name, w)
+            form.addRow(_vi(name), w)
 
         field("frequency", "f (GHz)", 0.1, 60)
         field("ohms", "Port (Ω)", 1, 1000, 1)
@@ -226,8 +258,8 @@ class ArrayPro(QDialog):
         field("cut", "Mặt cắt φ (°)", -360, 360, 1)
         field("taper", "Phân bố", model.TAPERS)
         field("attenuation", "Suy giảm (dB)", 15, 100, 1)
-        self.channel = QComboBox()
-        form.addRow("Kênh AF", self.channel)
+        self.channel = _VN_QComboBox()
+        form.addRow(_vi("Kênh AF"), self.channel)
         self.channel.currentIndexChanged.connect(self.pattern)
         self.choose.currentIndexChanged.connect(self.switch)
         self.tabs = QTabWidget()
@@ -237,21 +269,23 @@ class ArrayPro(QDialog):
             canvas = PreviewCanvas(Figure(figsize=(6, 5)))
             canvas.enable_pointer_zoom()
             self.views.append(canvas)
-            self.tabs.addTab(canvas, name)
+            self.tabs.addTab(canvas, _vi(name))
         page = QWidget()
         layout = QVBoxLayout(page)
         layout.addWidget(
             QLabel(
-                "Sửa biên độ tuyến tính và pha tuyệt đối. Nhấn Áp dụng bảng để tính lại AF."
+                _vi("Sửa biên độ tuyến tính và pha tuyệt đối. Nhấn Áp dụng bảng để tính lại AF.")
             )
         )
         self.table = QTableWidget(0, 8)
         self.table.setHorizontalHeaderLabels(
-            ["Port", "Vị trí", "Kênh", "X mm", "Y mm", "Z mm", "Biên độ", "Pha °"]
+            _labels(["Port", "Vị trí", "Kênh", "X mm", "Y mm", "Z mm", "Biên độ", "Pha °"])
         )
         self.table.itemChanged.connect(self.edited)
         layout.addWidget(self.table)
-        self.tabs.addTab(page, "Cổng và trọng số")
+        self.tabs.addTab(page, _vi("Cổng và trọng số"))
+        self.scan=PreviewCanvas(Figure(layout="constrained"))
+        self.tabs.addTab(self.scan,"Quét 3 dải")
         self.summary = QLabel()
         self.summary.setStyleSheet("background:#143c5d;color:white;padding:7px")
         self.summary.setWordWrap(True)
@@ -263,7 +297,7 @@ class ArrayPro(QDialog):
         root.addLayout(buttons)
 
         def btn(name, fn):
-            w = QPushButton(name)
+            w = QPushButton(_vi(name))
             w.setAutoDefault(False)
             w.clicked.connect(lambda checked=False: fn())
             buttons.addWidget(w)
@@ -284,6 +318,34 @@ class ArrayPro(QDialog):
         self.busy = False
         self.rebuild()
 
+    def open_feed(self):
+        if self.arr is None or self.arr.settings["layout"]!="Linear" or len(self.arr.xyz)!=8:
+            QMessageBox.warning(self,"Mạng cấp","Chọn 1 × 8 tuyến tính và tính lại trước khi mở mạng cấp.")
+            return
+        from gui.feed import Designer
+        dialog=Designer(self.host,self.arr,self.e)
+        dialog.exec()
+        dialog.deleteLater()
+
+    def station(self,n):
+        from dataclasses import replace
+        from gui.station import Editor
+        if n:
+            settings=self.settings()
+        elif self.arr is None:
+            self.rebuild()
+            if self.arr is None:
+                return
+        if n:
+            d=replace(Station(**self.e.snapshot),reflector_x=100+48*(n-1))
+            settings=dict(settings,layout="Linear",nx=n,ny=1,unit="mm",dx=48.,dy=48.)
+            self.restore(model.build(settings,2),d.element())
+        else:
+            editor=Editor(self)
+            if editor.exec():
+                self.restore(self.arr,editor.design.element())
+            editor.deleteLater()
+
     def convert_unit(self, new):
         if not self.busy and new != self.last_unit:
             wave = 299.792458 / self.fields["frequency"].value()
@@ -294,7 +356,7 @@ class ArrayPro(QDialog):
 
     def import_element(self):
         path, _ = QFileDialog.getOpenFileName(
-            self, "Nạp phần tử thư viện", "", "JSON (*.json)"
+            self, _vi("Nạp phần tử thư viện"), "", _vi("JSON (*.json)")
         )
         if path:
             try:
@@ -305,9 +367,13 @@ class ArrayPro(QDialog):
                 else:
                     self.choose.setCurrentIndex(self.choose.findData(e.key))
             except Exception as exc:
-                QMessageBox.warning(self, "Array", str(exc))
+                QMessageBox.warning(self, _vi("Array"), _vi(str(exc)))
 
     def defaults(self):
+        if self.e.key==KEY:
+            for k,v in [("layout","Linear"),("unit","mm")]:
+                self.fields[k].setCurrentText(v)
+            self.fields["nx"].setValue(8 if self.e.snapshot["reflector_x"]>=380 else 1)
         self.fields["frequency"].setValue(self.e.frequency)
         self.fields["ohms"].setValue(
             self.e.data.get("fractal_recipe", {}).get("ohms", 50)
@@ -319,13 +385,20 @@ class ArrayPro(QDialog):
                 max(0.5, dims[axis] * 1.07 / wave)
                 * (wave if self.fields["unit"].currentText() == "mm" else 1)
             )
+        if self.e.key==KEY:
+            self.fields["dx"].setValue(48)
         self.describe()
 
     def describe(self):
+        self.station_box.setVisible(self.e.key==KEY)
+        self.feed_btn.setVisible(self.e.key==KEY and self.host is not None)
+        self.tabs.setTabVisible(4,self.e.key==KEY)
         dims = self.e.bounds[1] - self.e.bounds[0]
         self.info.setText(
-            f"{self.e.key}   •   {self.e.frequency:g} GHz\n{dims[0]:.2f} × {dims[1]:.2f} × {dims[2]:.2f} mm. Đổi f giữ nguyên hình học."
+            _vi(f"{self.e.key}   •   {self.e.frequency:g} GHz\n{dims[0]:.2f} × {dims[1]:.2f} × {dims[2]:.2f} mm. Đổi f giữ nguyên hình học.")
         )
+        if self.e.key==KEY:
+            self.info.setText(self.info.text()+" • "+self.e.snapshot['shape']+"\nCST 3,2–5,2 GHz • f bên dưới dùng cho pha AF.")
         self.channel.clear()
         self.channel.addItems(["+45°", "−45°"] if len(self.e.ports) == 2 else ["A"])
 
@@ -335,12 +408,12 @@ class ArrayPro(QDialog):
         self.busy = True
         try:
             k = self.choose.currentData()
-            self.e = self.sources.get(k) or element(k)
+            self.e = self.sources.get(k) or (Station(reflector_x=436,auto_cut=True).element() if k==KEY else element(k))
             self.arr = None
             self.defaults()
         except Exception as ex:
             self.choose.setCurrentIndex(self.choose.findData(self.e.key))
-            self.status.setText(str(ex))
+            self.status.setText(_vi(str(ex)))
             return
         finally:
             self.busy = False
@@ -365,15 +438,15 @@ class ArrayPro(QDialog):
         )
         self.state(False, False)
         self.arr = None
-        self.summary.setText("Hình và bảng chưa cập nhật")
+        self.summary.setText(_vi("Hình và bảng chưa cập nhật"))
         self.status.setText(
-            "Tính từ thông số sẽ thay các trọng số nhập tay bằng phân bố đã chọn."
+            _vi("Tính từ thông số sẽ thay các trọng số nhập tay bằng phân bố đã chọn.")
         )
 
     def edited(self, *_):
         if not self.busy and self.apply.isEnabled():
             self.state(False, True)
-            self.summary.setText("Đã sửa trọng số. Nhấn Áp dụng bảng trước khi xuất.")
+            self.summary.setText(_vi("Đã sửa trọng số. Nhấn Áp dụng bảng trước khi xuất."))
             self.arr = None
 
     def settings(self):
@@ -395,7 +468,7 @@ class ArrayPro(QDialog):
             )
             self.rebuild(v.reshape(-1, len(self.e.ports), 2))
         except ValueError:
-            self.status.setText("Nhập số vào hai cột biên độ và pha.")
+            self.status.setText(_vi("Nhập số vào hai cột biên độ và pha."))
 
     def rebuild(self, weights=None):
         self.dirty()
@@ -427,15 +500,15 @@ class ArrayPro(QDialog):
                 output.guard(self.arr, self.e)
             except ValueError as ex:
                 self.send.setEnabled(False)
-                self.status.setText(f"{ex} Vẫn xuất được JSON, CSV và hình AF.")
+                self.status.setText(_vi(f"{ex} Vẫn xuất được JSON, CSV và hình AF."))
             else:
                 self.status.setText(
-                    "AF đẳng hướng, chưa tính ghép tương hỗ. CST tạo cổng độc lập. Áp trọng số ports.csv riêng trong CST."
+                    _vi("AF đẳng hướng, chưa tính ghép tương hỗ. CST tạo cổng độc lập. Áp trọng số ports.csv riêng trong CST.")
                 )
         except Exception as ex:
             self.arr = None
             self.state(False, weights is not None)
-            self.status.setText(str(ex))
+            self.status.setText(_vi(str(ex)))
         finally:
             self.busy = False
 
@@ -448,6 +521,17 @@ class ArrayPro(QDialog):
             self.arr,
             self.channel.currentIndex(),
         )
+        if self.e.key==KEY:
+            fig=self.scan.figure
+            fig.clear()
+            ax=fig.add_subplot()
+            angles,rows=sweep(self.arr,self.channel.currentIndex())
+            for i,(f,peak,hpbw,sll,y) in enumerate(rows):
+                ax.plot(angles,y,['--','-',':'][i%3],color=['#107979','#c77820','#5454a7'][i//3],label=f"{f:g} GHz")
+            ax.set(xlabel="θ (°)",ylabel="AF (dB)",ylim=(-45,2),title="Pha cố định • Không tính ghép tương hỗ")
+            ax.legend(ncol=3,fontsize=8)
+            ax.grid(alpha=.2)
+            self.scan.draw_idle()
         for v in self.views[1:]:
             v.draw_idle()
 
@@ -455,7 +539,7 @@ class ArrayPro(QDialog):
             return "—" if x is None else f"{x:.2f}{unit}"
 
         self.summary.setText(
-            f"{len(self.arr.xyz)} vị trí   •   {self.table.rowCount()} cổng   •   λ {self.arr.wavelength:.3f} mm   |   Đỉnh lát cắt {fmt(stats[0],'°')}   •   HPBW {fmt(stats[1],'°')}   •   SLL {fmt(stats[2],' dB')}"
+            _vi(f"{len(self.arr.xyz)} vị trí   •   {self.table.rowCount()} cổng   •   λ {self.arr.wavelength:.3f} mm   |   Đỉnh lát cắt {fmt(stats[0],'°')}   •   HPBW {fmt(stats[1],'°')}   •   SLL {fmt(stats[2],' dB')}")
         )
 
     def restore(self, arr, e):
@@ -478,18 +562,18 @@ class ArrayPro(QDialog):
 
     def open_file(self):
         name, _ = QFileDialog.getOpenFileName(
-            self, "Mở cấu hình mảng", "", "JSON (*.json)"
+            self, _vi("Mở cấu hình mảng"), "", _vi("JSON (*.json)")
         )
         if name:
             try:
                 self.restore(*output.load(name))
             except Exception as exc:
-                QMessageBox.warning(self, "Array", str(exc))
+                QMessageBox.warning(self, _vi("Array"), _vi(str(exc)))
 
     def export(self):
         if self.arr is None:
             return
-        directory = QFileDialog.getExistingDirectory(self, "Chọn nơi tạo thư mục mới")
+        directory = QFileDialog.getExistingDirectory(self, _vi("Chọn nơi tạo thư mục mới"))
         if not directory:
             return
         try:
@@ -500,20 +584,22 @@ class ArrayPro(QDialog):
                 i += 1
                 dest = base.with_name(base.name + f"_{i}")
             note = output.export(dest, self.arr, self.e)
+            if self.e.key==KEY:
+                self.scan.figure.savefig(dest/"sweep.png",dpi=140)
             for v, name in zip(self.views, ["geometry", "af2d", "af3d"]):
                 v.figure.savefig(dest / (name + ".png"), dpi=140)
-            self.status.setText(str(dest) + " • " + note)
+            self.status.setText(_vi(str(dest) + " • " + note))
         except Exception as ex:
-            QMessageBox.warning(self, "Export", str(ex))
+            QMessageBox.warning(self, _vi("Export"), _vi(str(ex)))
 
     def generate(self):
         if not self.send.isEnabled() or self.arr is None:
             return
         file, _ = QFileDialog.getSaveFileName(
             self,
-            "Tạo project CST mới",
+            _vi("Tạo project CST mới"),
             str(Path(self.host.project_dir) / "Array.cst"),
-            "CST (*.cst)",
+            _vi("CST (*.cst)"),
         )
         if not file:
             return
@@ -522,8 +608,8 @@ class ArrayPro(QDialog):
             if (
                 QMessageBox.question(
                     self,
-                    "CST",
-                    f"Tạo {target} với {self.table.rowCount()} cổng độc lập? Chưa áp trọng số và chưa chạy solver.",
+                    _vi("CST"),
+                    _vi(f"Tạo {target} với {self.table.rowCount()} cổng độc lập? Chưa áp trọng số và chưa chạy solver."),
                     QMessageBox.Yes | QMessageBox.No,
                     QMessageBox.No,
                 )
@@ -545,9 +631,9 @@ class ArrayPro(QDialog):
                 self.unsetCursor()
                 self.setEnabled(True)
                 self.host.sync()
-            self.status.setText(result["warning"] or str(result["project"]))
+            self.status.setText(_vi(result["warning"] or str(result["project"])))
         except Exception as ex:
-            QMessageBox.warning(self, "CST", str(ex))
+            QMessageBox.warning(self, _vi("CST"), _vi(str(ex)))
 
 
 def show_cross(preview):
@@ -555,7 +641,7 @@ def show_cross(preview):
     a = model.build(dict(nx=1), 2)
     preview.exaggerate_z.hide()
     preview.solids = []
-    preview.tabs.setTabText(0, "TOP")
+    preview.tabs.setTabText(0, _vi("TOP"))
     preview.figure2d.clear()
     ax = preview.figure2d.add_subplot()
     for j, (u, v) in enumerate(e.ports):
@@ -566,7 +652,7 @@ def show_cross(preview):
                 lw=6,
                 color=["#e49b38", "#338db3"][j],
             )
-        ax.text(9, 10 if j == 0 else -10, ["+45°", "−45°"][j])
+        ax.text(9, 10 if j == 0 else -10, _vi(["+45°", "−45°"][j]))
     ax.set_aspect("equal")
     ax.set(xlabel="X (mm)", ylabel="Y (mm)")
     preview.figure2d.set_facecolor("#f4f8fb")

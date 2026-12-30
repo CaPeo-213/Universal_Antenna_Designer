@@ -1,4 +1,5 @@
 """Local PDF batch dialog with isolated, cancellable extraction workers."""
+from core.vi import vi as _vi
 
 import csv, json, sys
 from pathlib import Path
@@ -22,7 +23,7 @@ class BatchDialog(QDialog):
         super().__init__(parent)
         self.queue = list(map(Path, files))
         self.output = Path(folder)
-        self.setWindowTitle("UAD • Batch PDF")
+        self.setWindowTitle(_vi("UAD • Batch PDF"))
         self.resize(930, 465)
         layout = QVBoxLayout(self)
         self.label = QLabel()
@@ -37,12 +38,12 @@ class BatchDialog(QDialog):
         layout.addWidget(self.table)
         bar = QHBoxLayout()
         layout.addLayout(bar)
-        reveal = QPushButton("Mở thư mục kết quả")
+        reveal = QPushButton(_vi("Mở thư mục kết quả"))
         reveal.clicked.connect(
             lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.output)))
         )
         bar.addWidget(reveal)
-        self.stop = QPushButton("Dừng")
+        self.stop = QPushButton(_vi("Dừng"))
         self.stop.clicked.connect(self.reject)
         bar.addWidget(self.stop)
         self.worker = QProcess(self)
@@ -65,15 +66,15 @@ class BatchDialog(QDialog):
             return
         if not self.queue:
             self.label.setText(
-                "Đã xử lý xong. Xem summary.csv và thư mục theo số thứ tự. Kiểm tra kích thước trước khi dựng."
+                _vi("Đã xử lý xong. Xem summary.csv và thư mục theo số thứ tự. Kiểm tra kích thước trước khi dựng.")
             )
-            self.stop.setText("Đóng")
+            self.stop.setText(_vi("Đóng"))
             return
         self.current = self.queue.pop(0)
         self.index = self.table.rowCount() + 1
         self.target = self.output / f"{self.index:03}"
         self.label.setText(
-            f"{self.index}/{self.progress.maximum()} • {self.current.name}"
+            _vi(f"{self.index}/{self.progress.maximum()} • {self.current.name}")
         )
         self.worker.setStandardOutputFile(str(self.target) + ".log")
         self.worker.setProcessChannelMode(QProcess.MergedChannels)
@@ -105,8 +106,8 @@ class BatchDialog(QDialog):
             ) as fp:
                 csv.DictWriter(fp, fieldnames=FIELDS).writerow(row)
         except OSError as exc:
-            self.label.setText(str(exc))
-            self.stop.setText("Đóng")
+            self.label.setText(_vi(str(exc)))
+            self.stop.setText(_vi("Đóng"))
             return
         i = self.table.rowCount()
         self.table.insertRow(i)

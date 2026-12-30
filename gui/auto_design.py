@@ -1,4 +1,6 @@
 """Automatic Antenna Design, sharing library previews and CST simulation setup."""
+from core.vi import vi as _vi, labels as _labels
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -31,7 +33,7 @@ class AutoDesignDialog(QDialog):
     def __init__(self, host):
         super().__init__(host)
         self.host = host
-        self.setWindowTitle(f"UAD {VERSION}   |   Automatic Antenna Design")
+        self.setWindowTitle(_vi(f"UAD {VERSION}   |   Automatic Antenna Design"))
         self.resize(1100, 705)
         self.fields = {}
         self.report = None
@@ -46,7 +48,7 @@ class AutoDesignDialog(QDialog):
 
         def page(title):
             w = QWidget()
-            inputs.addTab(w, title)
+            inputs.addTab(w, _vi(title))
             form = QFormLayout(w)
             form.setVerticalSpacing(10)
             return form
@@ -59,16 +61,16 @@ class AutoDesignDialog(QDialog):
             box.setValue(getattr(Requirements, key))
             box.valueChanged.connect(self.invalidate)
             self.fields[key] = box
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
             return box
 
         def combo(key, label, items):
-            box = QComboBox()
+            box = _VN_QComboBox()
             for item, code in items:
                 box.addItem(item, code)
             self.fields[key] = box
             box.currentIndexChanged.connect(self.invalidate)
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
             return box
 
         form = page("Yêu cầu")
@@ -103,18 +105,18 @@ class AutoDesignDialog(QDialog):
             number(
                 "max_" + axis + "_mm", "Max " + axis.upper() + " (mm)", 0, 100000, 1
             ).setSpecialValueText("Không giới hạn")
-        form.addRow(QLabel("Phân cực tuyến tính   •   Chỉnh cổng khi mô phỏng"))
+        form.addRow(_vi(QLabel(_vi("Phân cực tuyến tính   •   Chỉnh cổng khi mô phỏng"))))
         self.summary = QLabel()
         self.summary.setWordWrap(True)
         self.summary.setStyleSheet(
             "padding: 8px; border: 1px solid #638fa7; border-radius: 4px"
         )
-        form.addRow(self.summary)
+        form.addRow(_vi(self.summary))
         form = page("Vật liệu")
         metal = combo("conductor", "Kim loại", [(n, n) for n in METALS])
         metal.setCurrentText("Copper")
         form.addRow(
-            QLabel("Cu • Đồng    Al • Nhôm    Ag • Bạc\nAu • Vàng    Brass • Đồng thau")
+            _vi(QLabel(_vi("Cu • Đồng    Al • Nhôm    Ag • Bạc\nAu • Vàng    Brass • Đồng thau")))
         )
         self.materials = {
             m["name"]: m
@@ -130,14 +132,14 @@ class AutoDesignDialog(QDialog):
         number("tan_delta", "tan δ", 0, 0.999999, 0.001, 6)
         number("substrate_height_mm", "Độ dày đế (mm)", 0.0001, 100, 0.1, 5)
         number("copper_thickness_mm", "Dày kim loại (mm)", 0.0001, 10, 0.005, 5)
-        form.addRow(QLabel("Điện môi và độ dày chỉ áp dụng cho PCB."))
+        form.addRow(_vi(QLabel(_vi("Điện môi và độ dày chỉ áp dụng cho PCB."))))
         self.material.currentIndexChanged.connect(self.apply_material)
         self.material.setCurrentIndex(max(0, self.material.findData("FR4")))
         from gui.shared_settings import remember
 
         remember(metal, host.project_dir, "metal")
         remember(self.material, host.project_dir, "substrate")
-        self.calculate_button = QPushButton("Tính và chọn anten")
+        self.calculate_button = QPushButton(_vi("Tính và chọn anten"))
         self.calculate_button.setDefault(True)
         self.calculate_button.setMinimumHeight(38)
         self.calculate_button.clicked.connect(self.calculate)
@@ -147,7 +149,7 @@ class AutoDesignDialog(QDialog):
         right.addWidget(self.status)
         self.table = QTableWidget(0, 5)
         self.table.setHorizontalHeaderLabels(
-            ["Loại anten", "X (mm)", "Y (mm)", "Z (mm)", "Kết quả"]
+            _labels(["Loại anten", "X (mm)", "Y (mm)", "Z (mm)", "Kết quả"])
         )
         self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
@@ -168,18 +170,18 @@ class AutoDesignDialog(QDialog):
         self.preview.side_by_side = True
         self.details = QPlainTextEdit()
         self.details.setReadOnly(True)
-        self.tabs.addTab(self.preview, "Hình học")
-        self.tabs.addTab(self.details, "Kích thước và cách chọn")
+        self.tabs.addTab(self.preview, _vi("Hình học"))
+        self.tabs.addTab(self.details, _vi("Kích thước và cách chọn"))
         right.addWidget(self.tabs, 1)
         actions = QHBoxLayout()
         right.addLayout(actions)
-        self.save_button = QPushButton("Lưu thiết kế + bảng chọn")
-        self.setup_button = QPushButton("Simulation Setup…")
+        self.save_button = QPushButton(_vi("Lưu thiết kế + bảng chọn"))
+        self.setup_button = QPushButton(_vi("Simulation Setup…"))
         self.save_button.clicked.connect(lambda: self.export(False))
         self.setup_button.clicked.connect(lambda: self.export(True))
         actions.addWidget(self.save_button)
         actions.addWidget(self.setup_button)
-        self.optimize_button = QPushButton("Optimize in CST…")
+        self.optimize_button = QPushButton(_vi("Optimize in CST…"))
         self.optimize_button.clicked.connect(self.optimize)
         actions.addWidget(self.optimize_button)
         self.calculate()
@@ -196,7 +198,7 @@ class AutoDesignDialog(QDialog):
             return
         self.report = None
         self.table.setRowCount(0)
-        self.status.setText("Đầu vào đã thay đổi. Bấm Tính và chọn anten.")
+        self.status.setText(_vi("Đầu vào đã thay đổi. Bấm Tính và chọn anten."))
         self.reason.clear()
         self.summary.clear()
         self.details.clear()
@@ -214,13 +216,13 @@ class AutoDesignDialog(QDialog):
         try:
             self.report = recommend(Requirements(**values))
         except ValueError as exc:
-            self.status.setText(str(exc))
+            self.status.setText(_vi(str(exc)))
             return
         low, high = self.report["band_ghz"]
         name = self.report["recommended"]
         title = "Đề xuất " + REGISTRY.get(name).name if name else "Không có mẫu phù hợp"
         self.status.setText(
-            f"<b>{title}</b>   •   {low:g} – {high:g} GHz   •   Cần mô phỏng để xác nhận gain, S11 và băng thông."
+            _vi(f"<b>{title}</b>   •   {low:g} – {high:g} GHz   •   Cần mô phỏng để xác nhận gain, S11 và băng thông.")
         )
         self.table.setRowCount(len(self.report["candidates"]))
         for i, row in enumerate(self.report["candidates"]):
@@ -230,7 +232,7 @@ class AutoDesignDialog(QDialog):
             result = "Loại" if row["errors"] else ("Đề xuất" if i == 0 else "Thay thế")
             for j, val in enumerate([REGISTRY.get(row["kind"]).name, *sizes, result]):
                 item = QTableWidgetItem(val)
-                item.setToolTip(", ".join(row["errors"]) or row["note"])
+                item.setToolTip(_vi(", ".join(row["errors"]) or row["note"]))
                 self.table.setItem(i, j, item)
         self.table.selectRow(0)
 
@@ -243,7 +245,7 @@ class AutoDesignDialog(QDialog):
         self.setup_button.setEnabled(valid)
         self.optimize_button.setEnabled(valid)
         self.reason.setText(
-            row["note"] + (" Loại vì " + ", ".join(row["errors"]) if not valid else "")
+            _vi(row["note"] + (" Loại vì " + ", ".join(row["errors"]) if not valid else ""))
         )
         design = row["design"]
         lines = [self.report["rule"], self.reason.text(), ""]
@@ -270,17 +272,17 @@ class AutoDesignDialog(QDialog):
                 "yagi": ["reflector_mm", "driven_mm", "director_mm"],
             }[row["kind"]]
             self.summary.setText(
-                "<b>"
+                _vi("<b>"
                 + REGISTRY.get(row["kind"]).name
                 + "</b><br>"
                 + "<br>".join(
                     f"{key[:-3].replace('_', ' ')} &nbsp; {dims[key]:.4f} mm"
                     for key in keys
-                )
+                ))
             )
         if not design:
             self.summary.clear()
-        self.details.setPlainText("\n".join(lines))
+        self.details.setPlainText(_vi("\n".join(lines)))
 
     def sync_material(self, dialog):
         controls = dialog.materials
@@ -327,7 +329,7 @@ class AutoDesignDialog(QDialog):
             )
             self.host.note(str(path))
             if not simulate:
-                QMessageBox.information(self, "Đã lưu", str(path))
+                QMessageBox.information(self, _vi("Đã lưu"), _vi(str(path)))
                 return
             dialog = Setup(self.host)
             try:
@@ -351,4 +353,4 @@ class AutoDesignDialog(QDialog):
             finally:
                 dialog.deleteLater()
         except Exception as exc:
-            QMessageBox.warning(self, "Automatic Design", str(exc))
+            QMessageBox.warning(self, _vi("Automatic Design"), _vi(str(exc)))

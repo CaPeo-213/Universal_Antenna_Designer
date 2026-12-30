@@ -19,7 +19,7 @@ Nếu thiếu các gói cũ, dùng cùng Python chạy `-m pip install -r requir
 
 ## Thử ngay
 
-- Chọn Research → Open PDF… → assets/demo/demo_research.pdf. Khi tab PDF đang mở, nhấn Research → Extract PDF. Hoặc vào Paper Library, chọn một bài rồi nhấn Extract PDF. Khi đang ở Overview, lệnh mở hộp chọn file.
+- Chọn Nghiên cứu → Open PDF… → assets/demo/demo_research.pdf. Khi tab PDF đang mở, nhấn Nghiên cứu → Extract PDF. Hoặc vào Paper Library, chọn một bài rồi nhấn Extract PDF. Khi đang ở Overview, lệnh mở hộp chọn file.
 - Kiểm tra tổng 3 trang, 3 bảng và 3 hình. Ở trang 1, bảng phải có Feed width bằng 3 mm. Tab Figures hiển thị hình vector đã chuyển sang PNG cùng chú thích Fig. 1.
 - Dùng nút ‹ và › để chuyển trang. Source PDF mở trang tương ứng. Chọn lại tab Extract để tiếp tục. Sections & equations liệt kê dòng tiêu đề, chú thích và biểu thức nghi vấn trên trang.
 - Nhấn Export all… rồi chọn thư mục cha. Xuất lại tạo thư mục có hậu tố _1, _2. **Đóng tab sẽ xóa kết quả tạm**. Nếu đã hủy hoặc PDF thay đổi, đóng tab rồi chạy lại. Không cần kết nối CST.

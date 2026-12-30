@@ -63,7 +63,7 @@ class ReportTest(unittest.TestCase):
                 )
             )
         )
-        self.assertIn(("Bán kính patch", 11, "mm"), snapshot(design=file)[2][1])
+        self.assertIn(("Bán kính miếng bức xạ", 11, "mm"), snapshot(design=file)[2][1])
 
     def test_cst_adapter(self):
         project = self.root / "test.cst"

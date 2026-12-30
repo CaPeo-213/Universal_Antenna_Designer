@@ -59,7 +59,7 @@ class ResearchTests(unittest.TestCase):
         self.addCleanup(dispose_window, self.w)
 
     def test_ribbon(self):
-        self.assertEqual(self.w.groups.tabText(5), "Research")
+        self.assertEqual(self.w.groups.tabText(5), "Nghiên cứu")
         page = self.w.show_research()
         self.assertIs(page, self.w.show_research())
         self.assertFalse(self.w.is_connected())
@@ -141,7 +141,7 @@ class ResearchTests(unittest.TestCase):
         r.go(1)
         self.w.close_current()
         self.assertEqual(home.list.rowCount(), 1)
-        self.assertIn("Recent papers", self.w.props.toPlainText())
+        self.assertIn("Bài báo gần đây", self.w.props.toPlainText())
         home.resume(0)
         self.assertEqual(self.w.tabs.currentWidget().widget().index, 1)
         self.assertEqual(len(self.w.history.items), 1)
@@ -168,7 +168,7 @@ class ResearchTests(unittest.TestCase):
         c.showPage()
         c.save()
         r = self.w.open_file(p)
-        self.assertIn("no text", r.status.text())
+        self.assertIn("không tìm thấy văn bản", r.status.text())
         self.assertFalse(r.paper.pixmap().isNull())
 
     def test_invalid(self):

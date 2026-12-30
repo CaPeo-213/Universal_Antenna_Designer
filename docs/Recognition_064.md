@@ -2,7 +2,7 @@
 
 ## Thử nhanh
 
-1. Chọn Research → Open PDF và mở assets/demo/demo_research.pdf.
+1. Chọn Nghiên cứu → Open PDF và mở assets/demo/demo_research.pdf.
 2. Chọn Extract PDF, đợi xử lý xong rồi mở tab Antenna Type trong cửa sổ trích xuất. Cũng có thể chọn tài liệu trong Paper Library và nhấn Extract PDF.
 3. Kết quả mẫu là Fractal Patch. Chọn dòng này, sau đó chọn một đoạn dẫn. Sierpinski xuất hiện ở trang 1, Vicsek ở trang 2 và H-Tree ở trang 3. Nhấp đúp đoạn dẫn hoặc chọn Open PDF page. Dòng chỉ có metadata sẽ không có số trang.
 4. Quay lại tab trích xuất và chọn Export all… trước khi đóng. File antenna_type.json gồm tên PDF, SHA-256, family, status và candidates. Mỗi ứng viên có score, tags, evidence. File extraction.json cũng có trường recognition. Nội dung trích dẫn có thể chứa văn bản của tài liệu gốc.

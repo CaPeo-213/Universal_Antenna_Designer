@@ -1,4 +1,4 @@
-# UAD 1.5.0 | Python 3.9.13, Windows x64, CST Studio Suite 2024
+# UAD 1.8.5 | Python 3.9.13, Windows x64, CST Studio Suite 2024
 PySide6==6.6.3
 shiboken6==6.6.3
 PyYAML==6.0.2
@@ -12,3 +12,6 @@ Pillow==11.3.0
 Shapely==2.0.7
 mapbox-earcut==1.0.3
 scipy==1.13.1
+
+psutil==7.2.2
+scikit-rf==1.5.0

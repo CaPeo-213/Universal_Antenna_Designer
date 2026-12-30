@@ -1,0 +1,13 @@
+{
+  "source": "Synthetic data",
+  "z_ohm": 50,
+  "ports": 4,
+  "phases_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "model": "lossless S approximation, isotropic unpolarized, equal incident amplitudes",
+  "db_floor": -300
+}

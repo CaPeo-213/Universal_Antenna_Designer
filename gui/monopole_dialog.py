@@ -1,3 +1,5 @@
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 from gui.shared_settings import defaults_for, remember
 from materials.metals import METALS
 from pathlib import Path
@@ -31,7 +33,7 @@ class MonopoleDialog(ConductorDialog):
         super().__init__(window)
         self.host = window
         self.folder = Path(window.project_dir) / "antenna_designs"
-        self.setWindowTitle(f"UAD {VERSION}   /   Monopole Designer")
+        self.setWindowTitle(_vi(f"UAD {VERSION}   /   Monopole Designer"))
         self.resize(1220, 820)
         self.timer = QTimer(self)
         self.timer.setSingleShot(True)
@@ -45,24 +47,24 @@ class MonopoleDialog(ConductorDialog):
         panel.setWidget(inner)
         row.addWidget(panel)
         side = QVBoxLayout(inner)
-        side.addWidget(QLabel("<h2>Vertical monopole</h2>"))
+        side.addWidget(QLabel(_vi("<h2>Vertical monopole</h2>")))
         form = QFormLayout()
         side.addLayout(form)
         self.boxes = {}
         self.name = QLineEdit()
-        self.name.setPlaceholderText("Optional design name")
-        form.addRow("Name", self.name)
-        self.template = QComboBox()
+        self.name.setPlaceholderText(_vi("Optional design name"))
+        form.addRow(_vi("Name"), self.name)
+        self.template = _VN_QComboBox()
         for key, (title, _, _) in TEMPLATES.items():
             self.template.addItem(title, key)
-        form.addRow("Template", self.template)
+        form.addRow(_vi("Template"), self.template)
 
         def choice(key, label, options):
-            box = QComboBox()
+            box = _VN_QComboBox()
             box.addItems(options)
             box.currentTextChanged.connect(self.schedule)
             self.boxes[key] = box
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
 
         def number(key, label):
             box = QDoubleSpinBox()
@@ -72,7 +74,7 @@ class MonopoleDialog(ConductorDialog):
             box.setKeyboardTracking(False)
             box.valueChanged.connect(self.schedule)
             self.boxes[key] = box
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
 
         choice("geometry_mode", "Mode", ["automatic", "manual"])
         choice("material", "Rod + ground", list(METALS))
@@ -81,7 +83,7 @@ class MonopoleDialog(ConductorDialog):
         number("rod_length_mm", "Rod length (mm)")
         number("radius_mm", "Rod radius (mm)")
         number("gap_mm", "Feed gap (mm)")
-        form.addRow(QLabel("<b>Ground plane  /  XY</b>"))
+        form.addRow(_vi(QLabel(_vi("<b>Ground plane  /  XY</b>"))))
         choice("ground_shape", "Shape", ["rectangular", "circular"])
         number("ground_thickness_mm", "Thickness (mm)")
         number("ground_length_mm", "Length X (mm)")
@@ -92,7 +94,7 @@ class MonopoleDialog(ConductorDialog):
         self.summary.setWordWrap(True)
         side.addWidget(self.summary)
         note = QLabel(
-            "Automatic uses k × λ₀ / 4 for the rod alone. Verify resonance in CST. For a port, load the saved JSON in Simulation Setup."
+            _vi("Automatic uses k × λ₀ / 4 for the rod alone. Verify resonance in CST. For a port, load the saved JSON in Simulation Setup.")
         )
         note.setWordWrap(True)
         side.addWidget(note)
@@ -104,7 +106,7 @@ class MonopoleDialog(ConductorDialog):
             ("Generate Geometry in CST", self.submit, "generate_btn"),
             ("Close", self.reject, "close_btn"),
         ]:
-            btn = QPushButton(label)
+            btn = QPushButton(_vi(label))
             btn.setAutoDefault(False)
             btn.clicked.connect(fn)
             setattr(self, key, btn)
@@ -113,7 +115,7 @@ class MonopoleDialog(ConductorDialog):
         row.addWidget(self.preview, 1)
         self.code = QPlainTextEdit()
         self.code.setReadOnly(True)
-        self.preview.tabs.addTab(self.code, "VBA")
+        self.preview.tabs.addTab(self.code, _vi("VBA"))
         self.template.currentIndexChanged.connect(self.reset)
         self.load(kind, defaults_for(self.host.project_dir,defaults(kind)), "")
 
@@ -163,13 +165,13 @@ class MonopoleDialog(ConductorDialog):
             self.preview.set_geometry(d)
             self.code.setPlainText(code)
             self.summary.setText(
-                f"λ₀ = {d['wavelength_mm']:.4f} mm\nRod = {d['rod_length_mm']:.6f} mm\nTip above ground = {d['tip_height_mm']:.6f} mm"
+                _vi(f"λ₀ = {d['wavelength_mm']:.4f} mm\nRod = {d['rod_length_mm']:.6f} mm\nTip above ground = {d['tip_height_mm']:.6f} mm")
             )
             self.save_btn.setEnabled(True)
             self.generate_btn.setEnabled(self.host.has_project())
             return record
         except Exception as exc:
-            self.summary.setText(str(exc))
+            self.summary.setText(_vi(str(exc)))
             self.preview.clear_preview("Check input parameters")
             self.code.clear()
             self.generate_btn.setEnabled(False)

@@ -1,4 +1,6 @@
 """Compare extracted figures, candidate boundaries and indexed region masks."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
@@ -23,16 +25,16 @@ class GeometryView(QWidget):
         layout = QVBoxLayout(self)
         bar = QHBoxLayout()
         layout.addLayout(bar)
-        self.choice = QComboBox()
+        self.choice = _VN_QComboBox()
         self.choice.setMinimumContentsLength(24)
         self.choice.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
-        self.mode = QComboBox()
+        self.mode = _VN_QComboBox()
         self.mode.addItems(["Boundaries", "Original", "Region mask", "Vector"])
-        self.open_button = QPushButton("Open PDF page")
+        self.open_button = QPushButton(_vi("Open PDF page"))
         bar.addWidget(self.choice, 1)
         bar.addWidget(self.mode)
         bar.addWidget(self.open_button)
-        self.crop = QPushButton("Khoanh vùng PDF…")
+        self.crop = QPushButton(_vi("Khoanh vùng PDF…"))
         self.crop.setEnabled(False)
         bar.addWidget(self.crop)
         split = QSplitter(Qt.Horizontal)
@@ -84,7 +86,7 @@ class GeometryView(QWidget):
         self.open_button.setEnabled(i >= 0)
         if i < 0:
             self.mode.setEnabled(False)
-            self.info.setText("No figures extracted. Check the source PDF.")
+            self.info.setText(_vi("No figures extracted. Check the source PDF."))
             return
         item = self.records[i]
         self.mode.setEnabled(bool(item["overlay"]))
@@ -97,7 +99,7 @@ class GeometryView(QWidget):
         if key == "vector_image" and not item.get(key):
             pix = QPixmap()
         if pix.isNull():
-            self.image.setText("Preview unavailable")
+            self.image.setText(_vi("Preview unavailable"))
         else:
             self.image.setPixmap(
                 pix.scaled(520, 400, Qt.KeepAspectRatio, Qt.SmoothTransformation)
@@ -116,7 +118,7 @@ class GeometryView(QWidget):
             )
         populate(self.table, rows)
         self.info.setText(
-            "  •  ".join(
+            _vi("  •  ".join(
                 x
                 for x in [
                     item["status"],
@@ -130,5 +132,5 @@ class GeometryView(QWidget):
                     "Boxes use analysis pixels, not mm. Check the source before designing.",
                 ]
                 if x
-            )
+            ))
         )

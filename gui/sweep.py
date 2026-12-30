@@ -1,4 +1,6 @@
 """Run one CST project per combination. Offline mode validates geometry only."""
+from core.vi import vi as _vi, labels as _labels
+from gui.vi_qt import Choice as _VN_QComboBox
 
 import json, sys
 from dataclasses import replace, asdict
@@ -39,8 +41,8 @@ def launch(parent, seed, root):
         and "pdf_port" not in seed["calculated_dimensions"]
     ):
         picker = FeedPicker(parent, seed["parameters"])
-        picker.setWindowTitle("Chọn cổng cho Parameter Sweep")
-        picker.ok.setText("Xác nhận và mở Sweep")
+        picker.setWindowTitle(_vi("Chọn cổng cho Parameter Sweep"))
+        picker.ok.setText(_vi("Xác nhận và mở Sweep"))
         try:
             if not picker.exec():
                 return
@@ -57,21 +59,21 @@ def launch(parent, seed, root):
 def choose(host):
     path, _ = QFileDialog.getOpenFileName(
         host,
-        "Chọn design.json • Hoặc mở Sweep từ Antenna Library",
+        _vi("Chọn design.json • Hoặc mở Sweep từ Antenna Library"),
         str(host.project_dir),
-        "Design (*.json)",
+        _vi("Design (*.json)"),
     )
     if path:
         try:
             launch(host, DM.load_design(path), host.project_dir)
         except Exception as ex:
-            QMessageBox.warning(host, "Sweep", str(ex))
+            QMessageBox.warning(host, _vi("Sweep"), _vi(str(ex)))
 
 
 class SweepDialog(QDialog):
     def __init__(self, parent, seed, root):
         super().__init__(parent)
-        self.setWindowTitle("UAD 1.5.0   •   Automatic Parameter Sweep")
+        self.setWindowTitle(_vi("UAD 1.8.5   •   Automatic Parameter Sweep"))
         self.resize(1140, 790)
         self.seed = seed
         self.root = Path(root).resolve() / "sweeps"
@@ -85,7 +87,7 @@ class SweepDialog(QDialog):
         top = QVBoxLayout(self.panel)
         top.setContentsMargins(0, 0, 0, 0)
         self.title = QLabel(
-            f"{seed['name']}   •   {self.req.frequency_ghz:g} GHz    |    Chọn biến và nhập đầu, cuối, bước theo đơn vị của biến"
+            _vi(f"{seed['name']}   •   {self.req.frequency_ghz:g} GHz    |    Chọn biến và nhập đầu, cuối, bước theo đơn vị của biến")
         )
         self.title.setStyleSheet(
             "background:#e5f0f4;color:#164861;padding:8px;font-weight:bold"
@@ -93,7 +95,7 @@ class SweepDialog(QDialog):
         top.addWidget(self.title)
         axes = AXES[seed["antenna_type"]]
         self.grid = QTableWidget(len(axes), 5)
-        self.grid.setHorizontalHeaderLabels(["Biến", "Gốc", "Đầu", "Cuối", "Bước"])
+        self.grid.setHorizontalHeaderLabels(_labels(["Biến", "Gốc", "Đầu", "Cuối", "Bước"]))
         self.grid.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.grid.horizontalHeader().setSectionResizeMode(
             0, QHeaderView.ResizeToContents
@@ -105,7 +107,7 @@ class SweepDialog(QDialog):
         self.params = {}
         for i, k in enumerate(axes):
             base = seed["calculated_dimensions"][k]
-            check = QCheckBox(k)
+            check = QCheckBox(_vi(k.replace("_"," ")))
             check.setChecked(i == 0)
             self.grid.setCellWidget(i, 0, check)
             self.grid.setItem(i, 1, QTableWidgetItem(f"{base:.8g}"))
@@ -142,13 +144,13 @@ class SweepDialog(QDialog):
             w.setRange(lo, hi)
             w.setValue(v)
             self.inputs[k] = w
-            goals.addWidget(QLabel(title))
+            goals.addWidget(QLabel(_vi(title)))
             goals.addWidget(w)
         self.controls = SolverControls(root)
         top.addWidget(self.controls)
         options = QHBoxLayout()
         top.addLayout(options)
-        self.objective = QComboBox()
+        self.objective = _VN_QComboBox()
         for label, key in [
             ("Sai lệch S11 / VSWR / Gain", "targets"),
             ("S11 xấu nhất thấp nhất", "s11"),
@@ -156,7 +158,7 @@ class SweepDialog(QDialog):
             ("Hiệu suất bức xạ cao nhất", "efficiency"),
         ]:
             self.objective.addItem(label, key)
-        options.addWidget(QLabel("Xếp hạng"))
+        options.addWidget(QLabel(_vi("Xếp hạng")))
         options.addWidget(self.objective)
         self.total = QLabel()
         options.addWidget(self.total, 1)
@@ -171,7 +173,7 @@ class SweepDialog(QDialog):
         self.table.cellDoubleClicked.connect(self.case)
         main.addWidget(self.table, 1)
         self.status = QLabel(
-            "Kiểm tra ngoại tuyến tạo từng design.json. Chạy CST sẽ tạo và giải một dự án riêng cho mỗi tổ hợp."
+            _vi("Kiểm tra ngoại tuyến tạo từng design.json. Chạy CST sẽ tạo và giải một dự án riêng cho mỗi tổ hợp.")
         )
         self.status.setWordWrap(True)
         main.addWidget(self.status)
@@ -179,7 +181,7 @@ class SweepDialog(QDialog):
         main.addLayout(buttons)
 
         def btn(name, fn):
-            b = QPushButton(name)
+            b = QPushButton(_vi(name))
             b.setAutoDefault(False)
             b.clicked.connect(lambda *_: fn())
             buttons.addWidget(b)
@@ -211,10 +213,10 @@ class SweepDialog(QDialog):
     def count(self, *_):
         try:
             n = len(grid(self.seed, self.axes()))
-            self.total.setText(f"{n} tổ hợp   •   Giới hạn 256")
+            self.total.setText(_vi(f"{n} tổ hợp   •   Giới hạn 256"))
             ok = True
         except Exception as ex:
-            self.total.setText(str(ex))
+            self.total.setText(_vi(str(ex)))
             ok = False
         for b in (self.run, self.preview):
             b.setEnabled(ok and self.panel.isEnabled())
@@ -254,7 +256,7 @@ class SweepDialog(QDialog):
                 ),
             )
         except Exception as ex:
-            self.status.setText(str(ex))
+            self.status.setText(_vi(str(ex)))
             return
         self.folder = folder
         self.rows = []
@@ -273,9 +275,9 @@ class SweepDialog(QDialog):
         self.table.setRowCount(0)
         self.table.setColumnCount(len(self.keys))
         self.table.setHorizontalHeaderLabels(
-            [
+            _labels([
                 "Lượt",
-                *axes,
+                *[name.replace("_"," ") for name in axes],
                 "Trạng thái",
                 "S11 max dB",
                 "VSWR",
@@ -284,14 +286,16 @@ class SweepDialog(QDialog):
                 "Sai lệch",
                 "Giây",
                 "Ghi chú",
-            ]
+            ])
         )
         self.progress.setRange(0, n)
         self.progress.setValue(0)
         self.busy(True)
         self.draw()
-        self.status.setText("Kết nối CST…" if cst else "Đang kiểm tra hình học…")
+        self.status.setText(_vi("Kết nối CST…" if cst else "Đang kiểm tra hình học…"))
         self.proc.setStandardErrorFile(str(folder / "worker.log"))
+        from simulation.telemetry import configure_worker
+        configure_worker(self.proc, self.root.parent, "Parameter Sweep")
         self.proc.start(
             sys.executable, ["-X", "utf8", "-u", "-m", "simulation.sweep", str(folder)]
         )
@@ -301,7 +305,7 @@ class SweepDialog(QDialog):
             line = bytes(self.proc.readLine()).decode("utf8", "replace").strip()
             if not line.startswith("RESULT "):
                 if line:
-                    self.status.setText(line)
+                    self.status.setText(_vi(line))
                 continue
             r = json.loads(line[7:])
             i = len(self.rows)
@@ -311,7 +315,7 @@ class SweepDialog(QDialog):
                 x = r[key]
                 s = "—" if x is None else f"{x:.6g}" if isinstance(x, float) else str(x)
                 cell = QTableWidgetItem(s[:65])
-                cell.setToolTip(s)
+                cell.setToolTip(_vi(s))
                 self.table.setItem(i, col, cell)
             self.table.scrollToBottom()
             self.progress.setValue(i + 1)
@@ -326,25 +330,25 @@ class SweepDialog(QDialog):
         if data:
             for k, label in [("s11_db", "S11 max (dB)"), ("gain_dbi", "Gain (dBi)")]:
                 ax.plot(
-                    [r["run"] for r in data], [r[k] for r in data], ".-", label=label
+                    [r["run"] for r in data], [r[k] for r in data], ".-", label=_vi(label)
                 )
             ax.legend()
         else:
             ax.text(
                 0.5,
                 0.5,
-                "S11 và Gain sẽ hiển thị sau khi có kết quả CST",
+                _vi("S11 và Gain sẽ hiển thị sau khi có kết quả CST"),
                 ha="center",
                 transform=ax.transAxes,
             )
-        ax.set_xlabel("Lượt")
+        ax.set_xlabel(_vi("Lượt"))
         self.plot.draw_idle()
 
     def cancel(self):
         if self.folder:
             (self.folder / "STOP").touch()
         self.stop.setEnabled(False)
-        self.status.setText("Sẽ dừng sau lượt đang chạy.")
+        self.status.setText(_vi("Sẽ dừng sau lượt đang chạy."))
 
     def reject(self):
         if self.proc.state() == QProcess.NotRunning:
@@ -362,7 +366,7 @@ class SweepDialog(QDialog):
     def failure(self, error):
         if error == QProcess.FailedToStart:
             self.busy(False)
-            self.status.setText(self.proc.errorString())
+            self.status.setText(_vi(self.proc.errorString()))
 
     def finish(self, code, *_):
         self.read()
@@ -370,9 +374,9 @@ class SweepDialog(QDialog):
         try:
             if code:
                 self.status.setText(
-                    json.loads((self.folder / "error.json").read_text(encoding="utf8"))[
+                    _vi(json.loads((self.folder / "error.json").read_text(encoding="utf8"))[
                         "message"
-                    ][:220]
+                    ][:220])
                 )
                 return
             d = json.loads((self.folder / "summary.json").read_text(encoding="utf8"))
@@ -385,16 +389,16 @@ class SweepDialog(QDialog):
             }[d["state"]]
             label = f"{state}   •   {d['processed']}/{d['total']}   •   Offline {c['planned']}   •   CST {c['solved']}   •   Lỗi {c['error']+c['invalid']}"
             self.status.setText(
-                label
+                _vi(label
                 + (
                     f"   •   Tốt nhất #{best['run']}"
                     if best
                     else "   •   Chưa xếp hạng"
                 )
-                + "   |   Nhấp đúp để mở từng lượt"
+                + "   |   Nhấp đúp để mở từng lượt")
             )
         except Exception:
-            self.status.setText("Kiểm tra worker.log trong " + str(self.folder))
+            self.status.setText(_vi("Kiểm tra worker.log trong " + str(self.folder)))
 
     def browse(self, path):
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(path)))

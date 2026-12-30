@@ -1,3 +1,4 @@
+from core.vi import vi as _vi
 import logging
 from pathlib import Path
 
@@ -45,14 +46,14 @@ class MainWindow(QMainWindow):
 
         message = str(message)
 
-        self.console_out.appendPlainText(message)
+        self.console_out.appendPlainText(_vi(message))
         logger.info(message)
 
     def show_error(self, title, error):
 
         self.log(f"[ERROR] {title}: {error}")
 
-        QMessageBox.critical(self, title, str(error))
+        QMessageBox.critical(self, _vi(title), _vi(str(error)))
 
     @staticmethod
     def format_result(result):
@@ -93,7 +94,7 @@ class MainWindow(QMainWindow):
 
         if not self.has_project():
             QMessageBox.warning(
-                self, "CST Project", "Connect CST and create or open a project first."
+                self, _vi("CST Project"), _vi("Connect CST and create or open a project first.")
             )
 
             return False
@@ -105,7 +106,7 @@ class MainWindow(QMainWindow):
         connected = self.is_connected()
         has_project = self.has_project()
 
-        self.state.setText("CST CONNECTED" if connected else "CST DISCONNECTED")
+        self.state.setText(_vi("CST CONNECTED" if connected else "CST DISCONNECTED"))
 
         self.state.setStyleSheet(
             "color: #08785A; font-weight: bold;"
@@ -138,7 +139,7 @@ class MainWindow(QMainWindow):
         try:
             self.connection.detect_api()
 
-            self.log("[OK] CST Python API detected.")
+            self.log("[Thành công] CST Python API detected.")
 
         except Exception as error:
             self.show_error("API Detection", error)
@@ -150,7 +151,7 @@ class MainWindow(QMainWindow):
         try:
             self.connection.connect()
 
-            self.log("[OK] CST DesignEnvironment initialized.")
+            self.log("[Thành công] CST DesignEnvironment initialized.")
 
         except Exception as error:
             self.show_error("CST Connection", error)
@@ -165,9 +166,9 @@ class MainWindow(QMainWindow):
 
         path, _ = QFileDialog.getSaveFileName(
             self,
-            "Create CST Project",
+            _vi("Create CST Project"),
             str(self.project_dir / "UAD_Project_001.cst"),
-            "CST Project (*.cst)",
+            _vi("CST Project (*.cst)"),
         )
 
         if not path:
@@ -176,11 +177,11 @@ class MainWindow(QMainWindow):
         try:
             result = self.controller.new_project(path)
 
-            self.active.setText(f"Project:\n{result}")
+            self.active.setText(_vi(f"Project:\n{result}"))
 
             self.log("New CST project created.")
 
-            self.log(f"[OK] New project: {result}")
+            self.log(f"[Thành công] New project: {result}")
 
         except Exception as error:
             self.show_error("New Project", error)
@@ -190,7 +191,7 @@ class MainWindow(QMainWindow):
     def open_project(self):
 
         path, _ = QFileDialog.getOpenFileName(
-            self, "Open CST Project", str(self.project_dir), "CST Project (*.cst)"
+            self, _vi("Open CST Project"), str(self.project_dir), _vi("CST Project (*.cst)")
         )
 
         if not path:
@@ -199,11 +200,11 @@ class MainWindow(QMainWindow):
         try:
             result = self.controller.open_project(path)
 
-            self.active.setText(f"Project:\n{result}")
+            self.active.setText(_vi(f"Project:\n{result}"))
 
             self.log("Existing CST project opened.")
 
-            self.log(f"[OK] Project opened: {result}")
+            self.log(f"[Thành công] Project opened: {result}")
 
         except Exception as error:
             self.show_error("Open Project", error)
@@ -215,7 +216,7 @@ class MainWindow(QMainWindow):
         try:
             result = self.controller.save_project()
 
-            self.log(f"[OK] Project saved: {result}")
+            self.log(f"[Thành công] Project saved: {result}")
 
         except Exception as error:
             self.show_error("Save Project", error)
@@ -234,7 +235,7 @@ class MainWindow(QMainWindow):
         try:
             callback()
 
-            self.log(f"[OK] {title} command submitted.")
+            self.log(f"[Thành công] {title} command submitted.")
 
             return True
 
@@ -313,7 +314,7 @@ class MainWindow(QMainWindow):
                 "Quick Rectangular Test",
             )
             dialog = QDialog(self)
-            dialog.setWindowTitle("Quick Rectangular Test • 3.8 GHz")
+            dialog.setWindowTitle(_vi("Quick Rectangular Test • 3.8 GHz"))
             layout = QVBoxLayout(dialog)
             controls = MaterialControls(self.project_dir)
             controls.load(seed)
@@ -392,12 +393,12 @@ class MainWindow(QMainWindow):
 
         confirm = QMessageBox.question(
             self,
-            "Confirm Antenna Design",
-            f"Design: {design['name']}\n"
+            _vi("Confirm Antenna Design"),
+            _vi(f"Design: {design['name']}\n"
             f"Mode: {design['geometry_mode']}\n"
             f"Substrate: {material_name} • Conductor: {parameters.get('conductor','PEC')}\n\n"
             f"{preview}\n\n"
-            "Generate in a new empty CST project?",
+            "Generate in a new empty CST project?"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,
         )
@@ -413,7 +414,7 @@ class MainWindow(QMainWindow):
             design["antenna_type"], design["parameters"]
         )
 
-        self.log("[OK] Geometry submitted to CST.")
+        self.log("[Thành công] Geometry submitted to CST.")
 
         self.display_result(result)
 
@@ -442,12 +443,12 @@ class MainWindow(QMainWindow):
 
             return
 
-        self.log(f"[OK] Design record: {path}")
+        self.log(f"[Thành công] Design record: {path}")
 
         QMessageBox.information(
             self,
-            "Patch Generator",
-            "Geometry command submitted.\n\n"
+            _vi("Patch Generator"),
+            _vi("Geometry command submitted.\n\n"
             f"Design record:\n{path}\n\n"
-            "Verify and save the CST project.",
+            "Verify and save the CST project."),
         )

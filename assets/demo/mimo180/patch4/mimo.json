@@ -1,0 +1,16 @@
+{
+  "format": "uad-mimo-1",
+  "version": "1.8.0",
+  "design": {
+    "kind": "rectangular",
+    "count": 4,
+    "layout": "Hai hàng",
+    "center": 3.8,
+    "low": 3.6,
+    "high": 4.0,
+    "pitch": 60,
+    "ohms": 50,
+    "alternate": true,
+    "positions": []
+  }
+}

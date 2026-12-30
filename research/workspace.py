@@ -1,4 +1,5 @@
 """Ribbon workspace for the planar editor. Shares its history and validated data."""
+from core.vi import vi as _vi
 
 import math
 from copy import deepcopy
@@ -65,7 +66,7 @@ QDialog#studio {background:#e5ebf1;color:#172e46;}
 
 
 def title(text):
-    q = QLabel(text)
+    q = QLabel(_vi(text))
     q.setObjectName("title")
     return q
 
@@ -102,7 +103,7 @@ class Workspace:
         ]:
             if role == "Ground" and not (p["full_ground"] or p.get("back_tiles_px")):
                 continue
-            check = QCheckBox(text)
+            check = QCheckBox(_vi(text))
             check.setChecked(True)
             check.toggled.connect(self.visibility)
             self.layers[role] = check
@@ -126,7 +127,7 @@ class Workspace:
             field = spin(minv, maxv, p[key], "", 6)
             field.setSingleStep(0.001 if minv < 0.001 else 0.1)
             self.thickness[key] = field
-            form.addRow(text, field)
+            form.addRow(_vi(text), field)
         side.addLayout(form)
         side.addWidget(button("Cập nhật độ dày", self.update_stack))
         self.original_stack = {k: p[k] for k in self.thickness}
@@ -136,8 +137,8 @@ class Workspace:
         self.metrics.setMinimumHeight(64)
         side.addWidget(self.metrics)
         self.views = QTabBar()
-        self.views.addTab(icon("2D"), "2D Sketch")
-        self.views.addTab(icon("3D"), "3D Model")
+        self.views.addTab(icon("2D"), _vi("2D Sketch"))
+        self.views.addTab(icon("3D"), _vi("3D Model"))
         self.views.setExpanding(False)
         self.viewport = QStackedWidget()
         self.viewport.setMinimumSize(260, 190)
@@ -154,8 +155,8 @@ class Workspace:
         left.insertWidget(1, self.viewport, 1)
         self.toolbar.hide()
         self.tabs.setFixedWidth(355)
-        self.tabs.setTabText(0, "Properties")
-        self.tabs.setTabText(1, "Modeling")
+        self.tabs.setTabText(0, _vi("Properties"))
+        self.tabs.setTabText(1, _vi("Modeling"))
         self.tabs.setTabIcon(0, icon("select"))
         self.tabs.setTabIcon(1, icon("3D"))
         self.status.setObjectName("hint")
@@ -173,7 +174,7 @@ class Workspace:
         sizebox.setContentsMargins(0, 0, 0, 0)
         self.num_a = spin(-1e5, 1e5, 10, "", 5)
         self.num_b = spin(-1e5, 1e5, 5, "", 5)
-        self.la, self.lb = QLabel("W"), QLabel("H")
+        self.la, self.lb = QLabel(_vi("W")), QLabel(_vi("H"))
         self.exact = button("Vẽ theo số", self.exact_draw)
         line(sizebox, self.la, self.num_a, self.lb, self.num_b, self.exact)
         left.insertWidget(2, self.size_panel)
@@ -182,7 +183,7 @@ class Workspace:
         self.canvas.figure.subplots_adjust(
             left=0.095, right=0.96, top=0.96, bottom=0.12
         )
-        self.setWindowTitle("UAD 1.5.0   |   Professional CAD Workspace    •    mm")
+        self.setWindowTitle(_vi("UAD 1.8.5   |   Professional CAD Workspace    •    mm"))
         root.setContentsMargins(4, 4, 4, 4)
         root.setSpacing(4)
         row.setSpacing(5)
@@ -213,12 +214,12 @@ class Workspace:
         try:
             design(dict(self.editor.parameters(), **values))
         except ValueError as e:
-            self.status.setText(str(e))
+            self.status.setText(_vi(str(e)))
             return
         self.editor.p.update(values)
         self.apply.setEnabled(bool(self.editor.past) or values != self.original_stack)
         self.set_view(1)
-        self.status.setText("Đã cập nhật độ dày • Nhấn Áp dụng để giữ thay đổi.")
+        self.status.setText(_vi("Đã cập nhật độ dày • Nhấn Áp dụng để giữ thay đổi."))
 
     def switch_layer(self, face):
         self.set_view(0)
@@ -233,7 +234,7 @@ class Workspace:
             try:
                 render(self.editor.parameters(), True, self.canvas3.figure)
             except ValueError as e:
-                self.status.setText(str(e))
+                self.status.setText(_vi(str(e)))
                 index = 0
         self.viewport.setCurrentIndex(index)
         self.views.blockSignals(True)
@@ -265,7 +266,7 @@ class Workspace:
             return
         self.activate_tool("rect")
         self.operation.setCurrentIndex(self.operation.findData(name))
-        self.status.setText("Chọn dạng hình B để vẽ hoặc dùng B có sẵn trong Modeling.")
+        self.status.setText(_vi("Chọn dạng hình B để vẽ hoặc dùng B có sẵn trong Modeling."))
 
     def mode_changed(self, *_):
         self.set_view(0)
@@ -273,8 +274,8 @@ class Workspace:
         rect = t in ("rect", "box")
         circle = t in ("disk", "circle")
         self.size_panel.setVisible(rect or circle or t == "trace")
-        self.la.setText("R (mm)" if circle else "L (mm)" if t == "trace" else "W (mm)")
-        self.lb.setText("Góc (°)" if t == "trace" else "H (mm)")
+        self.la.setText(_vi("R (mm)" if circle else "L (mm)" if t == "trace" else "W (mm)"))
+        self.lb.setText(_vi("Góc (°)" if t == "trace" else "H (mm)"))
         self.lb.setVisible(not circle)
         self.num_b.setVisible(not circle)
 
@@ -284,13 +285,13 @@ class Workspace:
         self.num_a.setFocus()
         self.num_a.selectAll()
         self.status.setText(
-            "Chọn điểm đầu trên bản vẽ, nhập kích thước rồi nhấn Vẽ theo số."
+            _vi("Chọn điểm đầu trên bản vẽ, nhập kích thước rồi nhấn Vẽ theo số.")
         )
 
     def exact_draw(self):
         if not self.sketch:
             self.status.setText(
-                "Nhấp điểm đầu hoặc tâm trên bản vẽ trước khi vẽ theo số."
+                _vi("Nhấp điểm đầu hoặc tâm trên bản vẽ trước khi vẽ theo số.")
             )
             return
         a = self.sketch[0]
@@ -302,7 +303,7 @@ class Workspace:
             or (mode in ("rect", "box") and not h)
         ):
             self.status.setText(
-                "Kiểm tra kích thước. Chiều dài và bán kính phải dương."
+                _vi("Kiểm tra kích thước. Chiều dài và bán kính phải dương.")
             )
             return
         b = (
@@ -393,7 +394,7 @@ class Workspace:
         for s in self.ax.spines.values():
             s.set_color("#a5b9c9")
         self.dim = self.ax.annotate(
-            "",
+            _vi(""),
             (0, 0),
             xytext=(10, 12),
             textcoords="offset points",
@@ -409,13 +410,13 @@ class Workspace:
 
     def info_selection(self):
         if self.key[0] is None:
-            self.metrics.setText(self.active_face.upper() + " • 0 vùng • 0 mm²")
+            self.metrics.setText(_vi(self.active_face.upper() + " • 0 vùng • 0 mm²"))
             return
         ids = self.multi or {self.key[0]}
         geom = union_all([geo.shape(self.editor.data[i]) for i in ids])
         x, y, u, v = geom.bounds
         self.metrics.setText(
-            f" {self.editor.data[self.key[0]]['layer'].upper()}    •    {len(ids)} vùng\n {u-x:.3f} × {v-y:.3f} mm\n {geom.area:.3f} mm²"
+            _vi(f" {self.editor.data[self.key[0]]['layer'].upper()}    •    {len(ids)} vùng\n {u-x:.3f} × {v-y:.3f} mm\n {geom.area:.3f} mm²")
         )
 
     def copy_shapes(self):
@@ -424,12 +425,12 @@ class Workspace:
         ids = sorted(self.multi or {self.key[0]})
         self.clip = union_all([geo.shape(self.editor.data[i]) for i in ids])
         self.status.setText(
-            f"Đã sao chép {len(ids)} vùng gồm các khe. Ctrl+V rồi nhấp để đặt tâm."
+            _vi(f"Đã sao chép {len(ids)} vùng gồm các khe. Ctrl+V rồi nhấp để đặt tâm.")
         )
 
     def paste_shapes(self):
         if self.clip is None:
-            self.status.setText("Hãy sao chép vùng trước.")
+            self.status.setText(_vi("Hãy sao chép vùng trước."))
             return
         self.activate_tool("paste")
 
@@ -443,8 +444,8 @@ class Workspace:
         if (
             QMessageBox.question(
                 self,
-                "UAD",
-                f"Xóa {len(self.multi)} vùng đang chọn?",
+                _vi("UAD"),
+                _vi(f"Xóa {len(self.multi)} vùng đang chọn?"),
                 QMessageBox.Yes | QMessageBox.No,
                 QMessageBox.No,
             )
@@ -456,7 +457,7 @@ class Workspace:
                 [p for i, p in enumerate(self.editor.data) if i not in self.multi]
             )
         except ValueError as e:
-            self.status.setText(str(e))
+            self.status.setText(_vi(str(e)))
             return
         self.clear_transient()
         self.show_face(self.active_face, True)
@@ -524,12 +525,12 @@ class Workspace:
             "measure",
         ):
             self.status.setText(
-                "Mặt trống • Chọn Rectangle, Circle, Line hoặc Polygon để vẽ."
+                _vi("Mặt trống • Chọn Rectangle, Circle, Line hoặc Polygon để vẽ.")
             )
             return
         if t == "paste":
             if self.clip is None:
-                self.status.setText("Ctrl+C để sao chép vùng trước.")
+                self.status.setText(_vi("Ctrl+C để sao chép vùng trước."))
                 return
             self.transaction(
                 geo.boolean,
@@ -605,7 +606,7 @@ class Workspace:
                     ),
                 )
             )
-            self.dim.set_text(txt)
+            self.dim.set_text(_vi(txt))
             self.dim.set_visible(True)
             self.canvas.draw_idle()
 
@@ -629,7 +630,7 @@ class Workspace:
             else:
                 self.paint_scene()
             self.status.setText(
-                f"Đã chọn {len(self.multi)} vùng. M để dịch, Ctrl+C để sao chép, Delete để xóa."
+                _vi(f"Đã chọn {len(self.multi)} vùng. M để dịch, Ctrl+C để sao chép, Delete để xóa.")
             )
         else:
             self.paint_scene()

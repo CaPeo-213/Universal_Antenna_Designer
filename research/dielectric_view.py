@@ -1,4 +1,5 @@
 """Document-level evidence for substrate properties."""
+from core.vi import vi as _vi
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
@@ -25,14 +26,14 @@ class DielectricView(QWidget):
         self.detail.setReadOnly(True)
         self.detail.setMaximumHeight(125)
         layout.addWidget(self.detail)
-        note = QLabel("Select one row and verify its source. Missing or conflicting values stay blank in Patch. "
-                      "Export all… includes materials.json.")
+        note = QLabel(_vi("Select one row and verify its source. Missing or conflicting values stay blank in Patch. "
+                      "Export all… includes materials.json."))
         note.setWordWrap(True)
         layout.addWidget(note)
         bar = QHBoxLayout()
         layout.addLayout(bar)
-        self.open_button = QPushButton("Open PDF page")
-        self.use = QPushButton("Use in rectangular Patch…")
+        self.open_button = QPushButton(_vi("Open PDF page"))
+        self.use = QPushButton(_vi("Use in rectangular Patch…"))
         bar.addStretch()
         for button in self.open_button, self.use:
             bar.addWidget(button)
@@ -50,7 +51,7 @@ class DielectricView(QWidget):
         else:
             msg = (f'{len(report["materials"])} materials   •   {len(self.records)} source records'
                    '   •   h is substrate thickness. Values come from the PDF.')
-        self.summary.setText(msg)
+        self.summary.setText(_vi(msg))
         rows = []
         for hit in self.records:
             cells = [" / ".join(f"{n:.12g}" for n in hit["values"].get(k, [])) or "—"

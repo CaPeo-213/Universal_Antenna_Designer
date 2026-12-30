@@ -184,6 +184,7 @@ def main(root):
     req = Requirements(**job["requirements"])
     settings = Settings(**job["settings"])
     conn = None
+    controller = None
 
     def solve(folder, design, req, settings):
         try:
@@ -213,7 +214,11 @@ def main(root):
         )
     finally:
         if conn:
-            conn.disconnect()
+            from simulation.acceleration import shutdown_worker
+            if controller is not None:
+                shutdown_worker(controller)
+            else:
+                conn.disconnect()
 
 
 if __name__ == "__main__":

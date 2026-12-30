@@ -10,7 +10,7 @@ python main.py
 
 ## Thử nhanh trong hai phút
 
-1. Vào **Research → Open reconstruction…**, mở `assets/demo/param086/design.json`. Mẫu này có khe U với W = 7,5 mm và L = 13 mm.
+1. Vào **Nghiên cứu → Mở mô hình dựng lại…**, mở `assets/demo/param086/design.json`. Mẫu này có khe U với W = 7,5 mm và L = 13 mm.
 2. Chỉ vào góc trong của khe U, lăn lên vài nấc. Lăn xuống để thu nhỏ. Kéo nút giữa để dịch khung. Nhấp đúp nút giữa để đặt lại mức zoom và độ dịch. Góc xoay 3D hiện tại được giữ lại. Kéo trái trên mô hình 3D để xoay.
 3. Chọn **Tham số hình học…** cạnh **Update preview**. Chọn dòng **W** trong bảng và đổi ô ngay dưới bảng thành 8. Nhấn Enter. Quan sát đường kích thước và hình dạng khe. Nếu sửa sai, chọn **Khôi phục khi mở**.
 4. Với W đang chọn, nhập 7, 9 và 5 vào ba ô quét rồi nhấn **Kiểm tra và xuất CSV…**. Mỗi dòng chứa tên biến, giá trị, trạng thái hình học, số lỗ và diện tích kim loại Pattern. Các giá trị thử không thay đổi thiết kế đang mở.

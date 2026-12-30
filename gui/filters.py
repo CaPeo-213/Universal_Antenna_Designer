@@ -1,4 +1,6 @@
 """LC filter workbench. Edits only replace numeric component values."""
+from core.vi import vi as _vi, labels as _labels
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from pathlib import Path
 import json
@@ -46,10 +48,16 @@ def diagram(c, stages):
         else:
             u = np.linspace(-0.5, 0.5, 160)
             stroke(u, 0.19 * abs(np.sin(4 * np.pi * u)))
-        ax.text(x+(0.29 if vert else 0), y + (0.75 if vert else 0.4), k + str(i), ha="center", fontsize=9)
+        ax.text(
+            x + (0.29 if vert else 0),
+            y + (0.75 if vert else 0.4),
+            _vi(k + str(i)),
+            ha="center",
+            fontsize=9,
+        )
 
     x = 0
-    ax.text(-0.25, 0, "IN", ha="right", va="center")
+    ax.text(-0.25, 0, "Vào", ha="right", va="center")
     for i, (mode, l, cap) in enumerate(stages, 1):
         ks = [k for k, val in [("L", l), ("C", cap)] if val]
         if mode == "S":
@@ -70,7 +78,7 @@ def diagram(c, stages):
                     h = 0.3 - r * 0.1
                     line([u - h, u + h], [-2.7 - r * 0.12] * 2)
             x += 2.4
-    ax.text(x + 0.25, 0, "OUT", va="center")
+    ax.text(x + 0.25, 0, "Ra", va="center")
     ax.set(xlim=(-1.5, x + 1.8), ylim=(-3.5, 1.2))
     c.draw_idle()
 
@@ -78,9 +86,11 @@ def diagram(c, stages):
 class FilterDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("UAD 1.5.0   •   RF Filter Designer")
+        self.setWindowTitle(_vi("UAD 1.8.5   •   RF Filter Designer Pro"))
         self.resize(1150, 680)
         main = QVBoxLayout(self)
+        from gui.compute import add_indicator
+        self.compute_label = add_indicator(self, main)
         body = QHBoxLayout()
         main.addLayout(body, 1)
         left = QVBoxLayout()
@@ -90,10 +100,10 @@ class FilterDialog(QDialog):
         self.w = {}
 
         def combo(k, label, names, values):
-            box = QComboBox()
+            box = _VN_QComboBox()
             for name, value in zip(names, values):
                 box.addItem(name, value)
-            form.addRow(label, box)
+            form.addRow(_vi(label), box)
             self.w[k] = box
             return box
 
@@ -126,15 +136,15 @@ class FilterDialog(QDialog):
             w.setValue(val)
             w.setKeyboardTracking(False)
             self.w[k] = w
-            form.addRow(label, w)
+            form.addRow(_vi(label), w)
         self.table = QTableWidget(0, 3)
-        self.table.setHorizontalHeaderLabels(["Nhánh", "L (nH)", "C (pF)"])
+        self.table.setHorizontalHeaderLabels(_labels(["Nhánh", "L (nH)", "C (pF)"]))
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.table.setMinimumWidth(345)
         self.table.setMaximumWidth(395)
 
         def btn(l, name, fn):
-            b = QPushButton(name)
+            b = QPushButton(_vi(name))
             b.setAutoDefault(False)
             b.clicked.connect(lambda *_: fn())
             l.addWidget(b)
@@ -162,6 +172,11 @@ class FilterDialog(QDialog):
         foot.addWidget(self.status, 1)
         btn(foot, "Mở filter.json…", self.restore)
         self.save = btn(foot, "Xuất S2P / SPICE / BOM…", self.export)
+        self.ms_button = btn(foot, "Microstrip…", self.open_ms)
+        self.pro_button = btn(foot, "Linh kiện Pro…", self.open_pro)
+        self.pro_button.setStyleSheet(
+            "background:#15647a;color:white;padding:7px 12px;font-weight:bold"
+        )
         self.table.itemChanged.connect(self.dirty)
         self.band.currentIndexChanged.connect(self.preset)
         for k, w in self.w.items():
@@ -188,10 +203,12 @@ class FilterDialog(QDialog):
 
     def dirty(self, *_):
         self.save.setEnabled(False)
+        self.pro_button.setEnabled(False)
+        self.ms_button.setEnabled(False)
         self.status.setText(
-            "Áp dụng bảng trước khi xuất. Đổi thông số sẽ tính lại linh kiện."
+            _vi("Áp dụng bảng trước khi xuất. Đổi thông số sẽ tính lại linh kiện.")
         )
-        self.summary.setText("Chưa cập nhật")
+        self.summary.setText(_vi("Chưa cập nhật"))
         for c in [self.graph, self.circuit]:
             c.figure.clear()
             c.draw_idle()
@@ -223,7 +240,7 @@ class FilterDialog(QDialog):
                     self.table.setItem(i, j, item)
             self.manual()
         except Exception as ex:
-            self.status.setText(str(ex))
+            self.status.setText(_vi(str(ex)))
         finally:
             self.table.blockSignals(False)
 
@@ -249,8 +266,8 @@ class FilterDialog(QDialog):
             ax = fig.add_subplot()
             fig.subplots_adjust(0.13, 0.16, 0.96, 0.92)
             ax.grid(alpha=0.2)
-            ax.plot(f, rf.db(t), label="S21", color="#117878", lw=2)
-            ax.plot(f, rf.db(a), label="S11", color="#c27620")
+            ax.plot(f, rf.db(t), label=_vi("S21"), color="#117878", lw=2)
+            ax.plot(f, rf.db(a), label=_vi("S11"), color="#c27620")
             lo, hi = p["low"], p["high"]
             edges = [lo, hi] if p["kind"] == "BP" else [hi if p["kind"] == "LP" else lo]
             if len(edges) == 2:
@@ -264,7 +281,7 @@ class FilterDialog(QDialog):
             self.graph.draw_idle()
             diagram(self.circuit, self.stages)
             self.summary.setText(
-                p["family"]
+                _vi(p["family"]
                 + "   •   "
                 + p["kind"]
                 + "   •   "
@@ -273,17 +290,33 @@ class FilterDialog(QDialog):
                 + "    |    ".join(
                     f"{e:g} MHz   {rf.db(t[np.searchsorted(f,e)]):.3f} dB"
                     for e in edges
-                )
+                ))
             )
             self.status.setText(
-                "Mô hình LC lý tưởng. Đổi thông số sẽ thay bảng sửa tay. Cần kiểm tra Q, SRF và ký sinh PCB trước khi chế tạo."
+                _vi("Mô hình LC lý tưởng. Đổi thông số sẽ thay bảng sửa tay. Cần kiểm tra Q, SRF và ký sinh PCB trước khi chế tạo.")
             )
             self.save.setEnabled(True)
+            self.pro_button.setEnabled(True)
+            self.ms_button.setEnabled(True)
         except Exception as ex:
-            self.status.setText(str(ex))
+            self.status.setText(_vi(str(ex)))
+
+    def open_ms(self):
+        from gui.microstrip import launch
+
+        launch(self, self.p, self.stages)
+
+    def open_pro(self):
+        from gui.filter_pro import ProDialog
+
+        d = ProDialog(self, self.p, self.stages)
+        try:
+            d.exec()
+        finally:
+            d.deleteLater()
 
     def restore(self):
-        f, _ = QFileDialog.getOpenFileName(self, "Filter", "", "JSON (*.json)")
+        f, _ = QFileDialog.getOpenFileName(self, _vi("Filter"), "", _vi("JSON (*.json)"))
         if not f:
             return
         try:
@@ -305,10 +338,10 @@ class FilterDialog(QDialog):
                     w.blockSignals(False)
             self.calculate(d["stages"])
         except Exception as ex:
-            self.status.setText(str(ex))
+            self.status.setText(_vi(str(ex)))
 
     def export(self):
-        directory = QFileDialog.getExistingDirectory(self, "Tạo thư mục lọc")
+        directory = QFileDialog.getExistingDirectory(self, _vi("Tạo thư mục lọc"))
         if not directory:
             return
         try:
@@ -321,6 +354,6 @@ class FilterDialog(QDialog):
             rf.save(path, self.p, self.stages)
             for c, k in [(self.graph, "response"), (self.circuit, "schematic")]:
                 c.figure.savefig(path / (k + ".png"), dpi=150)
-            self.status.setText(str(path))
+            self.status.setText(_vi(str(path)))
         except Exception as ex:
-            self.status.setText(str(ex))
+            self.status.setText(_vi(str(ex)))

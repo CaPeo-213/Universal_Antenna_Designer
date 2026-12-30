@@ -13,7 +13,7 @@ Set-Location D:\Universal_Antenna_Designer
 
 ## Thử với tài liệu mẫu
 
-1. Chọn Research → Sample paper và chuyển đến trang 2. Nhấn Add current PDF. UAD mở Paper Library. Đợi xuất hiện Added trong thanh trạng thái.
+1. Chọn Nghiên cứu → Sample paper và chuyển đến trang 2. Nhấn Add current PDF. UAD mở Paper Library. Đợi xuất hiện Added trong thanh trạng thái.
 2. Nhấn Import PDFs và chọn lại assets/demo/demo_research.pdf. Thư viện báo Duplicate và chỉ giữ một mục.
 3. Chọn Edit / Notes, nhập Collection là Fractal, đặt Tags là FR4, S11 và ghi chú “Điện môi cần kiểm tra”. Đánh dấu Favorite rồi Save. Gõ dien moi vào ô tìm kiếm để tìm ghi chú tiếng Việt không dấu.
 4. Nhấp đúp để đọc tiếp trang 2. Khi mở lại ứng dụng, dùng Ctrl+Shift+L để kiểm tra ghi chú. Clear history trong Research Dashboard chỉ xóa lịch sử đọc, không xóa thư viện.
@@ -22,7 +22,7 @@ Set-Location D:\Universal_Antenna_Designer
 
 ## Quản lý tài liệu nghiên cứu
 
-- Research → Paper Library hoặc Ctrl+Shift+L mở một tab duy nhất. Open PDF chỉ mở để đọc. Add current PDF thêm tài liệu đang đọc vào thư viện.
+- Nghiên cứu → Paper Library hoặc Ctrl+Shift+L mở một tab duy nhất. Open PDF chỉ mở để đọc. Add current PDF thêm tài liệu đang đọc vào thư viện.
 - Import PDFs cho phép chọn nhiều tệp. Có thể kéo nhóm PDF vào Paper Library. Stop import dừng giữa các tệp. Các tệp đã nhập được giữ. Đóng tab sẽ dừng phần hàng đợi chưa xử lý. Tệp rất lớn hoặc ổ mạng chậm có thể làm giao diện tạm chờ trong lúc xử lý một tệp.
 - Import log liệt kê đường dẫn và trạng thái của lần nhập gần nhất. PDF không đọc được, bị khóa hoặc không còn tồn tại sẽ báo lỗi riêng.
 - Bản giống hệt về nội dung nhị phân được phát hiện qua SHA-256. PDF khác nội dung nhưng cùng DOI được giữ riêng và báo Added • same DOI. Với tài liệu đổi vị trí, chọn bản ghi cũ và dùng Relink PDF để chỉ đến bản giống hệt. Với bản đã chỉnh sửa, nhập dưới tên mới để giữ cả hai.

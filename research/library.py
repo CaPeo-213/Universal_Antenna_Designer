@@ -1,4 +1,6 @@
 """Paper catalog UI. All PDF and CST links are local references."""
+from core.vi import vi as _vi, labels as _labels
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from pathlib import Path
 
@@ -29,7 +31,7 @@ from .database import RULES, PaperStore, digest, matches
 
 
 def button(row, label, action):
-    b = QPushButton(label)
+    b = QPushButton(_vi(label))
     b.clicked.connect(action)
     row.addWidget(b)
     return b
@@ -37,7 +39,7 @@ def button(row, label, action):
 
 def table(labels):
     t = QTableWidget(0, len(labels))
-    t.setHorizontalHeaderLabels(labels)
+    t.setHorizontalHeaderLabels(_labels(labels))
     t.setEditTriggers(QAbstractItemView.NoEditTriggers)
     t.setSelectionBehavior(QAbstractItemView.SelectRows)
     t.verticalHeader().hide()
@@ -53,11 +55,11 @@ class PaperEditor(QDialog):
         super().__init__(parent)
         self.store = parent.store
         self.record = record
-        self.setWindowTitle("Paper details • review imported metadata")
+        self.setWindowTitle(_vi("Paper details • review imported metadata"))
         self.resize(620, 570)
         layout = QVBoxLayout(self)
         hint = QLabel(
-            "Check the suggested DOI and antenna family against the paper. Changes stay in SQLite."
+            _vi("Check the suggested DOI and antenna family against the paper. Changes stay in SQLite.")
         )
         hint.setWordWrap(True)
         layout.addWidget(hint)
@@ -74,7 +76,7 @@ class PaperEditor(QDialog):
             ("tags", "Tags"),
         ]:
             if key in ("family", "collection"):
-                f = QComboBox()
+                f = _VN_QComboBox()
                 f.setEditable(True)
                 f.addItems(
                     ["Unclassified", *RULES]
@@ -87,18 +89,18 @@ class PaperEditor(QDialog):
             else:
                 f = QLineEdit(record[key])
             self.fields[key] = f
-            form.addRow(label, f)
+            form.addRow(_vi(label), f)
         self.cst = QLineEdit(record["cst"])
-        self.cst.setPlaceholderText("Optional local .cst path")
+        self.cst.setPlaceholderText(_vi("Optional local .cst path"))
         self.cst.setClearButtonEnabled(True)
         row = QHBoxLayout()
         row.addWidget(self.cst)
         button(row, "Browse…", self.link)
-        form.addRow("CST project", row)
-        self.favorite = QCheckBox("Favorite")
+        form.addRow(_vi("CST project"), row)
+        self.favorite = QCheckBox(_vi("Favorite"))
         self.favorite.setChecked(bool(record["favorite"]))
-        form.addRow("", self.favorite)
-        layout.addWidget(QLabel("Research notes"))
+        form.addRow(_vi(""), self.favorite)
+        layout.addWidget(QLabel(_vi("Research notes")))
         self.notes = QPlainTextEdit()
         self.notes.setPlainText(record["notes"])
         layout.addWidget(self.notes)
@@ -110,9 +112,9 @@ class PaperEditor(QDialog):
     def link(self):
         name, _ = QFileDialog.getOpenFileName(
             self,
-            "Link CST project",
+            _vi("Link CST project"),
             str(self.parent().host.root),
-            "CST Project (*.cst)",
+            _vi("CST Project (*.cst)"),
         )
         if name:
             self.cst.setText(name)
@@ -131,7 +133,7 @@ class PaperEditor(QDialog):
                 favorite=self.favorite.isChecked(),
             )
         except Exception as exc:
-            QMessageBox.warning(self, "Could not save", str(exc))
+            QMessageBox.warning(self, _vi("Could not save"), _vi(str(exc)))
             return
         self.accept()
 
@@ -162,7 +164,7 @@ class PaperLibrary(QWidget):
         layout.setContentsMargins(16, 12, 16, 10)
         head = QHBoxLayout()
         layout.addLayout(head)
-        title = QLabel("Paper Library")
+        title = QLabel(_vi("Paper Library"))
         title.setStyleSheet("font-weight:bold;font-size:23px")
         head.addWidget(title)
         head.addStretch()
@@ -175,17 +177,17 @@ class PaperLibrary(QWidget):
         filters = QHBoxLayout()
         layout.addLayout(filters)
         self.search = QLineEdit()
-        self.search.setPlaceholderText("Search title, DOI, authors, tags, notes…")
+        self.search.setPlaceholderText(_vi("Search title, DOI, authors, tags, notes…"))
         self.search.setClearButtonEnabled(True)
         self.search.textChanged.connect(self.filter)
         filters.addWidget(self.search, 1)
-        self.family = QComboBox()
-        self.collection = QComboBox()
+        self.family = _VN_QComboBox()
+        self.collection = _VN_QComboBox()
         for field in self.family, self.collection:
             field.setMaximumWidth(175)
             filters.addWidget(field)
             field.currentIndexChanged.connect(self.filter)
-        self.fav = QCheckBox("Favorites")
+        self.fav = QCheckBox(_vi("Favorites"))
         self.fav.toggled.connect(self.filter)
         filters.addWidget(self.fav)
         button(filters, "Reset", self.reset)
@@ -215,7 +217,7 @@ class PaperLibrary(QWidget):
         foot = QHBoxLayout()
         layout.addLayout(foot)
         self.status = QLabel(
-            "Drop PDF files here or use Import PDFs. Double-click to read."
+            _vi("Drop PDF files here or use Import PDFs. Double-click to read.")
         )
         self.status.setTextFormat(Qt.PlainText)
         self.status.setWordWrap(True)
@@ -230,7 +232,7 @@ class PaperLibrary(QWidget):
         self.refresh()
 
     def warn(self, exc):
-        QMessageBox.warning(self, "Paper Library", str(exc))
+        QMessageBox.warning(self, _vi("Paper Library"), _vi(str(exc)))
 
     def selection(self):
         return [
@@ -261,7 +263,7 @@ class PaperLibrary(QWidget):
             )
         else:
             info = "Select 2–4 papers with Ctrl or Shift to compare their metadata."
-        self.source.setText(info)
+        self.source.setText(_vi(info))
 
     def refresh(self, pk=None):
         try:
@@ -327,7 +329,7 @@ class PaperLibrary(QWidget):
                 self.grid.setItem(i, j, item)
         self.grid.blockSignals(False)
         self.summary.setText(
-            f"{len(self.visible_rows)} of {len(self.rows)} papers    •    {sum(r['favorite'] for r in self.rows)} favorites    •    Local SQLite"
+            _vi(f"{len(self.visible_rows)} of {len(self.rows)} papers    •    {sum(r['favorite'] for r in self.rows)} favorites    •    Local SQLite")
         )
         if self.visible_rows:
             self.grid.selectRow(0)
@@ -335,7 +337,7 @@ class PaperLibrary(QWidget):
 
     def choose(self):
         paths, _ = QFileDialog.getOpenFileNames(
-            self, "Import papers", str(self.host.root), "PDF documents (*.pdf *.PDF)"
+            self, _vi("Import papers"), str(self.host.root), _vi("PDF documents (*.pdf *.PDF)")
         )
         if paths:
             self.begin(paths)
@@ -355,7 +357,7 @@ class PaperLibrary(QWidget):
         self.cancel.show()
         self.add.setEnabled(False)
         self.details.setEnabled(False)
-        self.status.setText("Reading local PDFs…")
+        self.status.setText(_vi("Reading local PDFs…"))
         self.timer.start(1)
 
     def step(self):
@@ -369,7 +371,7 @@ class PaperLibrary(QWidget):
             self.results.append(("Error", f"{path} — {exc}"))
         self.progress.setValue(len(self.results))
         if self.queue:
-            self.status.setText(f"Imported or checked {len(self.results)} files…")
+            self.status.setText(_vi(f"Imported or checked {len(self.results)} files…"))
             self.timer.start(1)
         else:
             self.stop()
@@ -392,12 +394,12 @@ class PaperLibrary(QWidget):
         if remaining:
             totals.append(f"Skipped  {remaining}")
         self.status.setText(
-            "    |    ".join(totals) + "    •    Check DOI and family in Edit / Notes."
+            _vi("    |    ".join(totals) + "    •    Check DOI and family in Edit / Notes.")
         )
 
     def log(self):
         dialog = QDialog(self)
-        dialog.setWindowTitle("Last import")
+        dialog.setWindowTitle(_vi("Last import"))
         dialog.resize(690, 370)
         layout = QVBoxLayout(dialog)
         view = QPlainTextEdit()
@@ -462,8 +464,8 @@ class PaperLibrary(QWidget):
             if (
                 QMessageBox.question(
                     self,
-                    "Remove paper",
-                    "Delete this catalog record, notes and links? PDF and CST files will stay in place.",
+                    _vi("Remove paper"),
+                    _vi("Delete this catalog record, notes and links? PDF and CST files will stay in place."),
                     QMessageBox.Yes | QMessageBox.No,
                     QMessageBox.No,
                 )
@@ -477,7 +479,7 @@ class PaperLibrary(QWidget):
     def relink(self):
         def locate(r):
             p, _ = QFileDialog.getOpenFileName(
-                self, "Locate identical PDF", str(self.host.root), "PDF (*.pdf *.PDF)"
+                self, _vi("Locate identical PDF"), str(self.host.root), _vi("PDF (*.pdf *.PDF)")
             )
             if p:
                 self.store.relink(r, p)
@@ -491,7 +493,7 @@ class PaperLibrary(QWidget):
             return
         dialog = QDialog(self)
         dialog.resize(960, 540)
-        dialog.setWindowTitle("Compare paper records")
+        dialog.setWindowTitle(_vi("Compare paper records"))
         layout = QVBoxLayout(dialog)
         grid = table(["Field"] + [f"Paper {i + 1}" for i in range(len(rows))])
         for j in range(len(rows)):
@@ -521,15 +523,15 @@ class PaperLibrary(QWidget):
     def backup(self):
         name, _ = QFileDialog.getSaveFileName(
             self,
-            "Save new database backup",
+            _vi("Save new database backup"),
             str(self.host.root / "papers-backup.sqlite3"),
-            "SQLite (*.sqlite3)",
+            _vi("SQLite (*.sqlite3)"),
         )
         if name:
             try:
                 self.store.backup(name)
                 self.status.setText(
-                    "Catalog backup saved. Original PDF and CST files remain separate."
+                    _vi("Catalog backup saved. Original PDF and CST files remain separate.")
                 )
             except Exception as exc:
                 self.warn(exc)

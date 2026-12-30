@@ -1,0 +1,59 @@
+{
+  "format": "uad-ms-1",
+  "filter": {
+    "kind": "BP",
+    "low": 2400,
+    "high": 2485,
+    "z0": 50,
+    "n": 3,
+    "family": "Butterworth",
+    "ripple": 0.5
+  },
+  "pcb": {
+    "kind": "Parallel Coupled",
+    "material": "Rogers RO4003C",
+    "er": 3.55,
+    "loss": 0.0027,
+    "h": 0.508,
+    "t": 0.035,
+    "gap": 0.25,
+    "fold": 1.5,
+    "via": 0.3,
+    "margin": 3.0,
+    "feed": 5.0,
+    "high_z": 100.0,
+    "low_z": 22.0,
+    "line_z": 50.0,
+    "scale": 1.0,
+    "minimum": 0.12
+  },
+  "lc": null,
+  "bounds_mm": [
+    -5.0,
+    78.35117830396555,
+    -3.5487005,
+    8.93830449
+  ],
+  "f0_MHz": 2442.130217658346,
+  "notes": [
+    "Khe ghép nhập tay. Qe và k là mục tiêu băng hẹp. Cần hiệu chỉnh bằng mô phỏng EM."
+  ],
+  "targets": [
+    [
+      "Qe in",
+      28.730943737157006
+    ],
+    [
+      "Qe out",
+      28.730943737157006
+    ],
+    [
+      "k1,2",
+      0.02461133151961396
+    ],
+    [
+      "k2,3",
+      0.02461133151961396
+    ]
+  ]
+}

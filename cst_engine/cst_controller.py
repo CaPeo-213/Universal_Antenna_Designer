@@ -1,4 +1,5 @@
 import logging
+import os
 from pathlib import Path
 
 logger = logging.getLogger("UAD.CST.Controller")
@@ -8,6 +9,8 @@ class CSTController:
     def __init__(self, connection):
 
         self.connection = connection
+        self.resource_root = os.environ.get("UAD_RESOURCE_DIR")
+        self.resource_source = os.environ.get("UAD_RESOURCE_SOURCE")
 
         self.project = None
 
@@ -169,8 +172,8 @@ class CSTController:
 
         project = self.project
 
-        if hasattr(project, "close"):
-            project.close()
+        if not callable(getattr(project, "close", None)) or project.close() is False:
+            raise RuntimeError("CST refused to close the active project.")
 
         self.project = None
 

@@ -1,4 +1,5 @@
 """Shared actions for the two-conductor antenna editors."""
+from core.vi import vi as _vi
 
 from PySide6.QtWidgets import QComboBox, QDialog, QFileDialog, QMessageBox
 
@@ -22,14 +23,14 @@ class ConductorDialog(QDialog):
 
     def choose(self):
         path, _ = QFileDialog.getOpenFileName(
-            self, f"Open {self.family}", str(self.folder), "Design (*.json)"
+            self, _vi(f"Open {self.family}"), str(self.folder), _vi("Design (*.json)")
         )
         if path:
             try:
                 d = DesignManager.load_design(path)
                 self.load(d["antenna_type"], d["parameters"], d["name"])
             except Exception as exc:
-                QMessageBox.warning(self, "Open design", str(exc))
+                QMessageBox.warning(self, _vi("Open design"), _vi(str(exc)))
 
     def save(self):
         record = self.refresh()
@@ -37,9 +38,9 @@ class ConductorDialog(QDialog):
             try:
                 path = DesignManager.save_unique(self.folder, record)
                 self.host.log("Saved " + str(path))
-                QMessageBox.information(self, "Design saved", str(path))
+                QMessageBox.information(self, _vi("Design saved"), _vi(str(path)))
             except Exception as exc:
-                QMessageBox.warning(self, "Save design", str(exc))
+                QMessageBox.warning(self, _vi("Save design"), _vi(str(exc)))
 
     def optimize(self):
         from gui.library_opt import launch
@@ -55,8 +56,8 @@ class ConductorDialog(QDialog):
         if (
             QMessageBox.question(
                 self,
-                f"Generate {self.family}",
-                "Confirm the active CST project is empty. Add antenna geometry without a port?",
+                _vi(f"Generate {self.family}"),
+                _vi("Confirm the active CST project is empty. Add antenna geometry without a port?"),
                 QMessageBox.Yes | QMessageBox.No,
                 QMessageBox.No,
             )
@@ -79,8 +80,8 @@ class ConductorDialog(QDialog):
             self.host.log(f"{self.family} geometry submitted. " + str(path))
             QMessageBox.information(
                 self,
-                "Geometry submitted",
-                f"Check geometry in CST and save the project.\n{path}",
+                _vi("Geometry submitted"),
+                _vi(f"Check geometry in CST and save the project.\n{path}"),
             )
         except Exception as exc:
             self.host.show_error("Geometry submitted, JSON save failed", exc)

@@ -1,4 +1,7 @@
+from gui.vi_qt import toolbar as _toolbar
 """Interactive board-space editor. Changes are committed only on Apply."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 import math
 from shapely import Polygon
@@ -34,7 +37,7 @@ from .workspace import Workspace
 class EditDialog(Workspace, SketchControls, CadControls, QDialog):
     def __init__(self, parent, p):
         super().__init__(parent)
-        self.setWindowTitle("UAD • CAD Sketch & Boolean")
+        self.setWindowTitle(_vi("UAD • CAD Sketch & Boolean"))
         self.resize(1390, 850)
         self.editor = Editor(p)
         self.k = 0
@@ -47,12 +50,12 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
         self.canvas = PreviewCanvas(Figure(figsize=(6, 5)))
         self.canvas.enable_pointer_zoom()
         self.ax = self.canvas.figure.add_subplot()
-        self.toolbar = NavigationToolbar2QT(self.canvas, self)
+        self.toolbar = _toolbar(self.canvas, self)
         left.addWidget(self.toolbar)
 
         left.addWidget(
             QLabel(
-                "Kéo đỉnh • Lăn để zoom • Giữ nút giữa để dịch • Nhấp đúp nút giữa để đặt lại"
+                _vi("Kéo đỉnh • Lăn để zoom • Giữ nút giữa để dịch • Nhấp đúp nút giữa để đặt lại")
             )
         )
         panel = QWidget()
@@ -67,18 +70,18 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
         side = QVBoxLayout(panel)
         form = QFormLayout()
         side.addLayout(form)
-        self.outline = QComboBox()
-        form.addRow("Đường bao", self.outline)
+        self.outline = _VN_QComboBox()
+        form.addRow(_vi("Đường bao"), self.outline)
         self.outline.currentIndexChanged.connect(self.select)
         side.addLayout(right)
-        self.axis = QCheckBox("Giữ cạnh ngang / dọc liền kề")
+        self.axis = QCheckBox(_vi("Giữ cạnh ngang / dọc liền kề"))
         self.axis.setChecked(True)
         side.addWidget(self.axis)
-        self.axis.setToolTip("Dịch đỉnh kề khi cần để giữ hướng cạnh ngang hoặc dọc.")
+        self.axis.setToolTip(_vi("Dịch đỉnh kề khi cần để giữ hướng cạnh ngang hoặc dọc."))
 
         def pair(label):
             line = QHBoxLayout()
-            side.addWidget(QLabel(label))
+            side.addWidget(QLabel(_vi(label)))
             side.addLayout(line)
             fields = []
             for _ in range(2):
@@ -95,7 +98,7 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
             side.addLayout(line)
             result = []
             for name, fn in items:
-                b = QPushButton(name)
+                b = QPushButton(_vi(name))
                 b.setAutoDefault(False)
                 b.clicked.connect(lambda checked=False, callback=fn: callback())
                 line.addWidget(b)
@@ -116,7 +119,7 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
         self.length = QDoubleSpinBox()
         self.length.setRange(0, 1e7)
         self.length.setDecimals(6)
-        side.addWidget(QLabel("Chiều dài đến đỉnh kế tiếp"))
+        side.addWidget(QLabel(_vi("Chiều dài đến đỉnh kế tiếp")))
         side.addWidget(self.length)
         buttons(
             ("Đặt chiều dài", lambda: self.run("length", self.length.value())),
@@ -138,7 +141,7 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
             ("Xóa vùng / khe", self.delete_shapes),
         )
         buttons(("Sao chép theo ΔX / ΔY", self.copy_region))
-        side.addWidget(QLabel("Lật toàn bộ thiết kế qua trục"))
+        side.addWidget(QLabel(_vi("Lật toàn bộ thiết kế qua trục")))
         buttons(
             ("Qua X", lambda: self.cad_action("mirror_x")),
             ("Qua Y", lambda: self.cad_action("mirror_y")),
@@ -234,7 +237,7 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
             self.key = (None, 0)
             self.xy = []
             self.k = 0
-            self.info.setText("Mặt trống")
+            self.info.setText(_vi("Mặt trống"))
         else:
             self.key = i, j = tuple(self.outline.currentData())
             q = self.editor.data[i]
@@ -243,7 +246,7 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
             self.k %= len(xy)
             a, b = xy[self.k]
             u, v = xy[(self.k + 1) % len(xy)]
-            self.info.setText(f"Đỉnh {self.k+1} / {len(xy)}")
+            self.info.setText(_vi(f"Đỉnh {self.k+1} / {len(xy)}"))
             self.x.setValue(a)
             self.y.setValue(b)
             self.length.setValue(math.hypot(u - a, v - b))
@@ -257,8 +260,8 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
         self.apply.setEnabled(bool(self.editor.past))
         ax.clear()
         ax.set_aspect("equal")
-        ax.set_xlabel("X (mm)")
-        ax.set_ylabel("Y (mm)")
+        ax.set_xlabel(_vi("X (mm)"))
+        ax.set_ylabel(_vi("Y (mm)"))
         ax.set_facecolor("#f4f8fb")
         ax.grid(alpha=0.18)
         ax.set_axisbelow(True)
@@ -313,7 +316,7 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
             )
         except ValueError as exc:
             self.paint_scene()
-            self.status.setText("Không thể sửa • " + str(exc))
+            self.status.setText(_vi("Không thể sửa • " + str(exc)))
             return
         if op == "insert":
             self.k += 1
@@ -326,7 +329,7 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
 
     def delete(self):
         if self.key[0] is None:
-            self.status.setText("Mặt trống. Không có vùng để xóa.")
+            self.status.setText(_vi("Mặt trống. Không có vùng để xóa."))
             return
         title = (
             "Lấp khe đã chọn?"
@@ -335,7 +338,7 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
         )
         if (
             QMessageBox.question(
-                self, "UAD", title, QMessageBox.Yes | QMessageBox.No, QMessageBox.No
+                self, _vi("UAD"), _vi(title), QMessageBox.Yes | QMessageBox.No, QMessageBox.No
             )
             == QMessageBox.Yes
         ):
@@ -347,6 +350,6 @@ class EditDialog(Workspace, SketchControls, CadControls, QDialog):
         try:
             scene(self.editor.parameters())
         except ValueError as exc:
-            self.status.setText(str(exc))
+            self.status.setText(_vi(str(exc)))
             return
         self.accept()

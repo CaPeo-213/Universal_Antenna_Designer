@@ -1,3 +1,4 @@
+from core.vi import vi as _vi, labels as _labels
 from pathlib import Path
 
 from PySide6.QtCore import Qt
@@ -33,14 +34,14 @@ class ResearchHome(QWidget):
         """)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(24, 22, 24, 20)
-        title = QLabel("RESEARCH    /    PDF WORKSPACE")
+        title = QLabel(_vi("RESEARCH    /    PDF WORKSPACE"))
         title.setStyleSheet("font-size:12px;color:#08736e;font-weight:bold")
         layout.addWidget(title)
-        head = QLabel("Read antenna papers")
+        head = QLabel(_vi("Read antenna papers"))
         head.setStyleSheet("font-size:26px;font-weight:bold")
         layout.addWidget(head)
         sub = QLabel(
-            "Open a local PDF or drop one here. Your original file stays in place."
+            _vi("Open a local PDF or drop one here. Your original file stays in place.")
         )
         sub.setWordWrap(True)
         layout.addWidget(sub)
@@ -52,7 +53,7 @@ class ResearchHome(QWidget):
             ("Sample paper", lambda: host.open_file(DEMO)),
             ("Clear history", self.clear),
         ]:
-            button = QPushButton(name)
+            button = QPushButton(_vi(name))
             if name.startswith("Open"):
                 button.setObjectName("primary")
             button.clicked.connect(fn)
@@ -62,7 +63,7 @@ class ResearchHome(QWidget):
         layout.addSpacing(12)
         layout.addWidget(self.summary)
         self.list = QTableWidget(0, 3)
-        self.list.setHorizontalHeaderLabels(["Document", "Page", "Folder"])
+        self.list.setHorizontalHeaderLabels(_labels(["Document", "Page", "Folder"]))
         self.list.setSelectionBehavior(QAbstractItemView.SelectRows)
         self.list.setSelectionMode(QAbstractItemView.SingleSelection)
         self.list.setEditTriggers(QAbstractItemView.NoEditTriggers)
@@ -90,13 +91,13 @@ class ResearchHome(QWidget):
             ):
                 self.list.setItem(i, j, QTableWidgetItem(value))
         self.summary.setText(
-            f"Recent papers   /   {len(history.items)}     •     Double-click to resume"
+            _vi(f"Recent papers   /   {len(history.items)}     •     Double-click to resume"
             if history.items
-            else "No recent papers. Open the sample to try the reader."
+            else "No recent papers. Open the sample to try the reader.")
         )
         self.status.setText(
-            history.warning
-            or "Offline   •   Last 20 file paths and page positions saved in this workspace."
+            _vi(history.warning
+            or "Offline   •   Last 20 file paths and page positions saved in this workspace.")
         )
 
     def resume(self, row, *_):
@@ -106,8 +107,8 @@ class ResearchHome(QWidget):
         if (
             QMessageBox.question(
                 self,
-                "Clear history",
-                "Remove all recent paths and reading positions? PDF files will stay in place.",
+                _vi("Clear history"),
+                _vi("Remove all recent paths and reading positions? PDF files will stay in place."),
                 QMessageBox.Yes | QMessageBox.No,
                 QMessageBox.No,
             )

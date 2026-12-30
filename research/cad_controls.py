@@ -1,4 +1,6 @@
 """Mouse tools for the vector editor. All edits go through Editor validation."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 import math
 import numpy as np
@@ -43,7 +45,7 @@ def spin(low, high, value, unit, decimals=2):
 
 
 def button(label, callback):
-    b = QPushButton(label)
+    b = QPushButton(_vi(label))
     b.setAutoDefault(False)
     b.clicked.connect(lambda checked=False: callback())
     return b
@@ -61,16 +63,16 @@ class CadControls:
         self.selected = set()
         self.sketch = []
         self.latch = AngleLatch()
-        self.mode = QComboBox()
+        self.mode = _VN_QComboBox()
         for code, (label, _) in MODES.items():
             self.mode.addItem(label, code)
-        self.snap_angle = QCheckBox("Bắt góc")
+        self.snap_angle = QCheckBox(_vi("Bắt góc"))
         self.snap_angle.setChecked(True)
         self.band = spin(0.5, 15, 4, "°", 1)
-        self.band.setToolTip("Bắt trong ngưỡng này. Nhả khi vượt gấp đôi ngưỡng.")
-        self.snap_points = QCheckBox("Bắt đỉnh")
+        self.band.setToolTip(_vi("Bắt trong ngưỡng này. Nhả khi vượt gấp đôi ngưỡng."))
+        self.snap_points = QCheckBox(_vi("Bắt đỉnh"))
         self.snap_points.setChecked(True)
-        self.grid = QCheckBox("Bám lưới")
+        self.grid = QCheckBox(_vi("Bám lưới"))
         self.pitch = spin(0.001, 1000, 0.5, " mm", 3)
         self.pitch.setSingleStep(0.1)
         line(
@@ -91,13 +93,13 @@ class CadControls:
         line(
             left, self.readout, self.finish, button("Hủy chọn / Esc", self.cancel_tool)
         )
-        self.reference = QComboBox()
+        self.reference = _VN_QComboBox()
         self.reference.addItems(["Góc theo trục +X", "Góc rẽ từ cạnh trước"])
         self.angle = spin(-180, 180, 0, "°", 4)
         line(right, self.reference)
         line(right, self.angle, button("Đặt góc", self.set_angle))
         self.angle.setToolTip(
-            "Giữ chiều dài cạnh và cố định đỉnh đỏ. Góc dương ngược chiều kim đồng hồ."
+            _vi("Giữ chiều dài cạnh và cố định đỉnh đỏ. Góc dương ngược chiều kim đồng hồ.")
         )
         self.mode.currentIndexChanged.connect(self.change_tool)
         self.grid.toggled.connect(self.refresh_grid)
@@ -110,7 +112,7 @@ class CadControls:
         a, b = self.xy[self.k], self.xy[(self.k + 1) % len(self.xy)]
         self.angle.setValue(signed(bearing(a, b) - self.base_angle()))
         self.readout.setText(
-            f"Cạnh {self.k+1}   •   {self.angle.value():g}°   •   {math.dist(a,b):.4f} mm   •   Chọn {len(self.selected)} đỉnh"
+            _vi(f"Cạnh {self.k+1}   •   {self.angle.value():g}°   •   {math.dist(a,b):.4f} mm   •   Chọn {len(self.selected)} đỉnh")
         )
 
     def base_angle(self):
@@ -170,13 +172,13 @@ class CadControls:
         self.ax.callbacks.connect("ylim_changed", self.refresh_grid)
         self.refresh_grid()
         if not self.xy:
-            self.readout.setText(self.active_face.upper() + " • 0 vùng")
+            self.readout.setText(_vi(self.active_face.upper() + " • 0 vùng"))
             self.status.setText(
-                "Mặt trống • Vẽ Rectangle, Circle, Line, Polygon hoặc dán hình. Ctrl+Z để hoàn tác."
+                _vi("Mặt trống • Vẽ Rectangle, Circle, Line, Polygon hoặc dán hình. Ctrl+Z để hoàn tác.")
             )
         else:
             self.show_angle()
-            self.status.setText(MODES[self.mode.currentData()][1])
+            self.status.setText(_vi(MODES[self.mode.currentData()][1]))
             a, b = self.xy[self.k], self.xy[(self.k + 1) % len(self.xy)]
             self.handle = [(x + y) / 2 for x, y in zip(a, b)]
             self.ax.plot(
@@ -195,7 +197,7 @@ class CadControls:
         self.guide.set_linewidth(2)
         self.marker.set_zorder(9)
         self.badge = self.ax.annotate(
-            "",
+            _vi(""),
             (0, 0),
             xytext=(12, 12),
             textcoords="offset points",
@@ -215,7 +217,7 @@ class CadControls:
             self.editor.cad(self.key, self.k, op, **kwargs)
         except ValueError as exc:
             self.cancel_tool()
-            self.status.setText("Không thể sửa • " + str(exc))
+            self.status.setText(_vi("Không thể sửa • " + str(exc)))
             return False
         self.clear_transient()
         if op == "copy" and j == 0:
@@ -239,7 +241,7 @@ class CadControls:
 
     def close_polygon(self):
         if len(self.sketch) < 3:
-            self.status.setText("Cần ít nhất 3 đỉnh.")
+            self.status.setText(_vi("Cần ít nhất 3 đỉnh."))
         else:
             self.cad_action("polygon", points=self.sketch)
 
@@ -283,10 +285,10 @@ class CadControls:
                 -24 if e.y > self.ax.bbox.y1 - 38 else 12,
             )
         )
-        self.badge.set_text(f"BẮT {deg:+g}°")
+        self.badge.set_text(_vi(f"BẮT {deg:+g}°"))
         self.badge.set_visible(locked)
         self.readout.setText(
-            f"{'ĐÃ BẮT' if locked else 'Góc'}  {deg:+.3f}°    •    {radius:.5f} mm"
+            _vi(f"{'ĐÃ BẮT' if locked else 'Góc'}  {deg:+.3f}°    •    {radius:.5f} mm")
         )
         return (
             endpoint(start, radius, base + deg) if locked or length is not None else pt
@@ -323,7 +325,7 @@ class CadControls:
         self.guide.set_data(*zip(*path))
         if mode != "polygon":
             self.readout.setText(
-                f"D {math.dist(a,pt):.4f} mm • ΔX {pt[0]-a[0]:.4f} • ΔY {pt[1]-a[1]:.4f} • {bearing(a,pt):+.2f}°"
+                _vi(f"D {math.dist(a,pt):.4f} mm • ΔX {pt[0]-a[0]:.4f} • ΔY {pt[1]-a[1]:.4f} • {bearing(a,pt):+.2f}°")
             )
         self.canvas.draw_idle()
 
@@ -410,7 +412,7 @@ class CadControls:
                 )
                 pt = self.constrain(xy[k - 1], pt, base, e)
             else:
-                self.readout.setText(f"X {pt[0]:.5f} mm • Y {pt[1]:.5f} mm")
+                self.readout.setText(_vi(f"X {pt[0]:.5f} mm • Y {pt[1]:.5f} mm"))
             self.marker.set_data([pt[0]], [pt[1]])
             preview = [list(p) for p in xy]
             move_corner(preview, k, *pt, self.axis.isChecked())

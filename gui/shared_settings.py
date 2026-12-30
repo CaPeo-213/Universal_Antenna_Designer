@@ -1,4 +1,6 @@
 """Project preferences for new designs and solver runs. Loaded designs take priority."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from pathlib import Path
 
@@ -6,6 +8,7 @@ from PySide6.QtCore import QSettings, Signal
 from PySide6.QtWidgets import (
     QWidget,
     QHBoxLayout,
+    QVBoxLayout,
     QLabel,
     QComboBox,
     QSpinBox,
@@ -80,12 +83,14 @@ class DensityBox(QSpinBox):
 class SolverControls(QWidget):
     def __init__(self, root):
         super().__init__()
-        row = QHBoxLayout(self)
-        row.setContentsMargins(0, 0, 0, 0)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        row = QHBoxLayout()
+        outer.addLayout(row)
         config = prefs(root)
-        self.gpu = QCheckBox("GPU")
+        self.gpu = QCheckBox(_vi("GPU"))
         self.gpu.setToolTip(
-            "CST Time Domain batch. Kiểm tra solver log để xác nhận GPU thực sự được dùng."
+            _vi("CST Time Domain. Batch hoặc GPU cùng phiên CST. Kiểm tra solver log để xác nhận.")
         )
         self.gpu.setChecked(config.value("gpu", False, type=bool))
         row.addWidget(self.gpu)
@@ -108,26 +113,40 @@ class SolverControls(QWidget):
             box.setSpecialValueText(zero)
             box.setValue(config.value(key, lo, type=int))
             box.valueChanged.connect(lambda n, k=key: save(k, n))
-            row.addWidget(QLabel(label))
+            row.addWidget(QLabel(_vi(label)))
             row.addWidget(box)
             setattr(self, key, box)
         self.gpu.toggled.connect(self.gpu_count.setEnabled)
         self.gpu_count.setEnabled(self.gpu.isChecked())
         self.cells_per_wave.setToolTip(
-            "0 = CST mặc định, hoặc bắt đầu với 20 khi có giới hạn. Tùy chỉnh 6–100 ô/λ."
+            _vi("0 = CST mặc định, hoặc bắt đầu với 20 khi có giới hạn. Tùy chỉnh 6–100 ô/λ.")
         )
-        self.update_mesh = QCheckBox("Mesh.Update")
+        self.update_mesh = QCheckBox(_vi("Mesh.Update"))
         self.update_mesh.setToolTip(
-            "Cập nhật lưới mặc định kể cả khi không đặt giới hạn."
+            _vi("Cập nhật lưới mặc định kể cả khi không đặt giới hạn.")
         )
         self.update_mesh.setChecked(config.value("update_mesh", False, type=bool))
         self.update_mesh.toggled.connect(lambda v: save("update_mesh", v))
         row.addWidget(self.update_mesh)
+        modes = QHBoxLayout()
+        self.gpu_mode = QComboBox()
+        self.gpu_mode.addItem("Batch • giải phóng phiên trống an toàn", "batch")
+        self.gpu_mode.addItem("API cùng phiên CST • thử nghiệm", "session")
+        choice = config.value("gpu_mode", "batch", type=str)
+        self.gpu_mode.setCurrentIndex(max(0, self.gpu_mode.findData(choice)))
+        self.gpu_mode.setToolTip("API cùng phiên: yêu cầu GPU qua Solver VBA, không chạy thêm batch. Cần kiểm tra CST 2024. Batch là đường tương thích.")
+        self.gpu_mode.currentIndexChanged.connect(lambda _: save("gpu_mode", self.gpu_mode.currentData()))
+        self.gpu_mode.setEnabled(self.gpu.isChecked())
+        self.gpu.toggled.connect(self.gpu_mode.setEnabled)
+        modes.addWidget(QLabel("Cách chạy GPU CST"))
+        modes.addWidget(self.gpu_mode, 1)
+        outer.addLayout(modes)
 
     def values(self):
         return dict(
             gpu=self.gpu.isChecked(),
             gpu_count=self.gpu_count.value(),
+            gpu_mode=self.gpu_mode.currentData(),
             cells_per_wave=self.cells_per_wave.value(),
             max_cells=self.max_cells.value(),
             update_mesh=self.update_mesh.isChecked(),
@@ -142,12 +161,12 @@ class MaterialControls(QWidget):
         self.root = root
         row = QHBoxLayout(self)
         row.setContentsMargins(0, 0, 0, 0)
-        self.metal = QComboBox()
+        self.metal = _VN_QComboBox()
         self.metal.addItems(list(METALS))
-        self.board = QComboBox()
-        row.addWidget(QLabel("Kim loại"))
+        self.board = _VN_QComboBox()
+        row.addWidget(QLabel(_vi("Kim loại")))
         row.addWidget(self.metal, 1)
-        row.addWidget(QLabel("Điện môi"))
+        row.addWidget(QLabel(_vi("Điện môi")))
         row.addWidget(self.board, 2)
         self.setEnabled(False)
         self.metal.currentTextChanged.connect(self.change)

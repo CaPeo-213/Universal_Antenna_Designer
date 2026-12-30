@@ -1,4 +1,6 @@
 """Single-page raster reader. No web engine, embedded actions or external links."""
+from core.vi import vi as _vi
+from gui.vi_qt import Choice as _VN_QComboBox
 
 import math
 from pathlib import Path
@@ -64,7 +66,7 @@ class Reader(QWidget):
         main.addLayout(tools)
 
         def button(row, text, fn):
-            b = QPushButton(text)
+            b = QPushButton(_vi(text))
             b.clicked.connect(fn)
             row.addWidget(b)
             return b
@@ -76,10 +78,10 @@ class Reader(QWidget):
         self.page.setKeyboardTracking(False)
         self.page.valueChanged.connect(lambda n: self.go(n - 1))
         tools.addWidget(self.page)
-        tools.addWidget(QLabel(f"/ {self.pages}"))
+        tools.addWidget(QLabel(_vi(f"/ {self.pages}")))
         self.next = button(tools, "›", lambda: self.go(self.index + 1))
         tools.addStretch()
-        self.zoom = QComboBox()
+        self.zoom = _VN_QComboBox()
         self.zoom.addItems(
             [
                 "Fit width",
@@ -102,7 +104,7 @@ class Reader(QWidget):
         main.addLayout(search)
         self.query = QLineEdit()
         self.query.setClearButtonEnabled(True)
-        self.query.setPlaceholderText("Find text in this PDF   •   Ctrl+F")
+        self.query.setPlaceholderText(_vi("Find text in this PDF   •   Ctrl+F"))
         self.query.setMaxLength(256)
         search.addWidget(self.query, 1)
         self.counter = QLabel()
@@ -122,10 +124,10 @@ class Reader(QWidget):
         self.outline.clicked.connect(
             lambda ix: self.go(ix.data(int(QPdfBookmarkModel.Role.Page)))
         )
-        self.panel.addTab(self.outline, "Outline")
+        self.panel.addTab(self.outline, _vi("Outline"))
         self.text = QPlainTextEdit()
         self.text.setReadOnly(True)
-        self.panel.addTab(self.text, "Page text")
+        self.panel.addTab(self.text, _vi("Page text"))
         if not self.bookmarks.rowCount(QModelIndex()):
             self.panel.setTabEnabled(0, False)
             self.panel.setCurrentIndex(1)
@@ -141,7 +143,7 @@ class Reader(QWidget):
         self.status = QLabel()
         self.status.setTextFormat(Qt.PlainText)
         main.addWidget(self.status)
-        self.source = QLabel(str(self.path), self)
+        self.source = QLabel(_vi(str(self.path)), self)
         self.source.setTextFormat(Qt.PlainText)
         self.source.hide()
         fields = QPdfDocument.MetaDataField
@@ -149,7 +151,7 @@ class Reader(QWidget):
         self.summary.setTextFormat(Qt.PlainText)
         self.summary.setText(
             "\n".join(
-                f"{f.name}: {v}"
+                f"{_vi(f.name)}: {v}"
                 for f in (fields.Title, fields.Author, fields.Subject, fields.Keywords)
                 if (v := self.doc.metaData(f))
             )
@@ -213,7 +215,7 @@ class Reader(QWidget):
             content = self.doc.getAllText(index).text().strip()
             self.text.setPlainText(content)
             self.text.setPlaceholderText(
-                "No text layer detected. Scanned pages require OCR."
+                _vi("No text layer detected. Scanned pages require OCR.")
             )
             self.history.remember(self.path, index + 1, self.pages)
             self.canvas.verticalScrollBar().setValue(0)
@@ -235,7 +237,7 @@ class Reader(QWidget):
         self.percent = 100
         if not (0 < w < 1e7 and 0 < h < 1e7):
             self.paper.clear()
-            self.status.setText("Invalid PDF page size")
+            self.status.setText(_vi("Invalid PDF page size"))
             return
         area = self.canvas
         scale = max(80, area.width() - 27) / w
@@ -248,7 +250,7 @@ class Reader(QWidget):
         size = QSize(max(1, round(w * scale)), max(1, round(h * scale)))
         image = self.doc.render(self.index, size)
         if image.isNull():
-            self.status.setText("Page could not be rendered")
+            self.status.setText(_vi("Page could not be rendered"))
             self.paper.clear()
             return
         focus = None
@@ -277,13 +279,13 @@ class Reader(QWidget):
                 int(focus.x() * scale), int(focus.y() * scale), 70, 65
             )
         self.status.setText(
-            f"Page {self.index + 1} of {self.pages}   •   {self.percent:.0f}%   •   "
+            _vi(f"Trang {self.index + 1} / {self.pages}   •   {self.percent:.0f}%   •   "
             + (
                 "Text available"
                 if self.text.toPlainText()
                 else "Image only / no text detected"
             )
-            + ("   •   History not saved" if self.history.warning else "")
+            + ("   •   History not saved" if self.history.warning else ""))
         )
 
     def count(self):
@@ -291,7 +293,7 @@ class Reader(QWidget):
 
     def changed(self, *_):
         self.current_hit = -1
-        self.counter.setText("…" if self.query.text().strip() else "")
+        self.counter.setText(_vi("…" if self.query.text().strip() else ""))
         self.delay.start(260)
 
     def enter(self):
@@ -318,7 +320,7 @@ class Reader(QWidget):
             self.hit(1)
             return
         self.counter.setText(
-            f"{self.current_hit + 1} / {total}" if self.finder.searchString() else ""
+            _vi(f"{self.current_hit + 1} / {total}" if self.finder.searchString() else "")
         )
 
     def hit(self, delta):
@@ -328,7 +330,7 @@ class Reader(QWidget):
         if self.closed or not self.count():
             return
         self.current_hit = (self.current_hit + delta) % self.count()
-        self.counter.setText(f"{self.current_hit + 1} / {self.count()}")
+        self.counter.setText(_vi(f"{self.current_hit + 1} / {self.count()}"))
         self.go(self.finder.resultAtIndex(self.current_hit).page())
 
     def release(self):

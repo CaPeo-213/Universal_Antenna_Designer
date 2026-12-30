@@ -1,4 +1,6 @@
 """Browse templates offline. Geometry is submitted only through the designer."""
+from core.vi import vi as _vi, labels as _labels
+from gui.vi_qt import Choice as _VN_QComboBox
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
@@ -38,12 +40,12 @@ class AntennaLibrary(QWidget):
         self.current = None
         layout = QVBoxLayout(self)
         top = QHBoxLayout()
-        top.addWidget(QLabel("<b>Antenna Library Pro</b>"))
+        top.addWidget(QLabel(_vi("<b>Antenna Library Pro</b>")))
         self.search = QLineEdit()
         self.search.setClearButtonEnabled(True)
-        self.search.setPlaceholderText("Search by name, ID or keyword…")
+        self.search.setPlaceholderText(_vi("Search by name, ID or keyword…"))
         top.addWidget(self.search, 1)
-        self.family = QComboBox()
+        self.family = _VN_QComboBox()
         self.family.addItem("All families", None)
         for family in sorted(
             {s.family for s in registry.search()}
@@ -51,13 +53,13 @@ class AntennaLibrary(QWidget):
         ):
             self.family.addItem(family, family)
         top.addWidget(self.family)
-        self.fractal_pro = QPushButton("Fractal Pro…")
+        self.fractal_pro = QPushButton(_vi("Fractal Pro…"))
         self.fractal_pro.setStyleSheet(
             "background:#146581;color:white;padding:6px 12px;font-weight:bold"
         )
         self.fractal_pro.clicked.connect(self.open_fractal_pro)
         top.addWidget(self.fractal_pro)
-        self.array_button = QPushButton("Array Pro…")
+        self.array_button = QPushButton(_vi("Array Pro…"))
         self.array_button.setStyleSheet(
             "background:#164e81;color:white;padding:6px 12px;font-weight:bold"
         )
@@ -70,7 +72,7 @@ class AntennaLibrary(QWidget):
         self.header = QStackedWidget()
         self.header.addWidget(self.inputs)
         self.info = ProControls(self)
-        self.info.setToolTip("Thông số tham khảo. Chỉnh trong Designer.")
+        self.info.setToolTip(_vi("Thông số tham khảo. Chỉnh trong Designer."))
         for box in (
             self.info.frequency,
             self.info.h,
@@ -80,7 +82,7 @@ class AntennaLibrary(QWidget):
             box.blockSignals(True)
             box.setEnabled(False)
             box.setStyleSheet("color:#334e63;background:#edf3f6")
-        self.info.refresh.setText("Chỉ đọc")
+        self.info.refresh.setText(_vi("Chỉ đọc"))
         self.info.refresh.setEnabled(False)
         self.info.show()
         self.header.addWidget(self.info)
@@ -94,6 +96,8 @@ class AntennaLibrary(QWidget):
         self.count = QLabel()
         side.addWidget(self.count)
         self.items = QListWidget()
+        self.items.setWordWrap(True)
+        self.items.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.items.setStyleSheet(
             "QListWidget::item {padding:10px;} QListWidget::item:selected {background:#175878;color:white;}"
         )
@@ -105,44 +109,44 @@ class AntennaLibrary(QWidget):
             label.setWordWrap(True)
             label.setTextInteractionFlags(Qt.TextSelectableByMouse)
             side.addWidget(label)
-        self.open_button = QPushButton("Open Designer…")
+        self.open_button = QPushButton(_vi("Open Designer…"))
         self.open_button.setStyleSheet(
             "QPushButton {padding:9px;} QPushButton:enabled {background:#146581;color:white;border-radius:4px;}"
         )
         side.addWidget(self.open_button)
-        self.optimize_button = QPushButton("Optimize in CST…")
+        self.optimize_button = QPushButton(_vi("Optimize in CST…"))
         self.optimize_button.clicked.connect(self.optimize)
-        self.sweep_button = QPushButton("Sweep…")
+        self.sweep_button = QPushButton(_vi("Sweep…"))
         self.sweep_button.clicked.connect(lambda *_: self.optimize(sweep=True))
         tools = QHBoxLayout()
         tools.addWidget(self.optimize_button)
         tools.addWidget(self.sweep_button)
         side.addLayout(tools)
-        saved = QPushButton("Optimize design JSON / PDF…")
+        saved = QPushButton(_vi("Optimize design JSON / PDF…"))
         saved.clicked.connect(self.optimize_saved)
         side.addWidget(saved)
         split.addWidget(left)
         self.preview = AntennaPreviewWidget()
-        self.preview.tabs.setTabText(0, "TOP")
+        self.preview.tabs.setTabText(0, _vi("TOP"))
         self.rear_index = self.preview.tabs.count()
         self.rear = page(self.preview.tabs, "BOTTOM")
         self.side_view = page(self.preview.tabs, "FRONT")
-        self.match_button = QPushButton("Matching…")
+        self.match_button = QPushButton(_vi("Matching…"))
         self.match_button.clicked.connect(
             lambda: self.host.open_matching(self.current_frequency)
         )
         top.addWidget(self.match_button)
         self.dimensions = QTableWidget(0, 2)
-        self.dimensions.setHorizontalHeaderLabels(["Parameter", "Value"])
+        self.dimensions.setHorizontalHeaderLabels(_labels(["Parameter", "Value"]))
         self.dimensions.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.dimensions.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.code = QPlainTextEdit()
         self.code.setReadOnly(True)
         self.code.setLineWrapMode(QPlainTextEdit.NoWrap)
-        self.preview.tabs.addTab(self.dimensions, "Dimensions")
-        self.preview.tabs.addTab(self.code, "VBA")
+        self.preview.tabs.addTab(self.dimensions, _vi("Dimensions"))
+        self.preview.tabs.addTab(self.code, _vi("VBA"))
         split.addWidget(self.preview)
-        split.setSizes([230, 630])
+        split.setSizes([270, 630])
         split.setCollapsible(0, False)
         split.setCollapsible(1, False)
         split.setStretchFactor(1, 1)
@@ -168,7 +172,7 @@ class AntennaLibrary(QWidget):
             finally:
                 dialog.deleteLater()
         except Exception as exc:
-            QMessageBox.warning(self, "Array Pro", str(exc))
+            QMessageBox.warning(self, _vi("Array Pro"), _vi(str(exc)))
 
     def open_fractal_pro(self):
         from gui.fractal_pro import FractalPro
@@ -187,15 +191,15 @@ class AntennaLibrary(QWidget):
             self.search.text(), self.family.currentData(), self.registry
         )
         self.count.setText(
-            f"{len(matches)} / {len(self.registry.search())+len(self.extra)} templates"
+            _vi(f"{len(matches)} / {len(self.registry.search())+len(self.extra)} templates")
         )
         self.items.blockSignals(True)
         self.items.clear()
         row = 0
         for i, spec in enumerate(matches):
-            item = QListWidgetItem(spec.name)
+            item = QListWidgetItem(_vi(spec.name))
             item.setData(Qt.UserRole, spec.key)
-            item.setToolTip(spec.description)
+            item.setToolTip(_vi(spec.description))
             self.items.addItem(item)
             if spec.key == key:
                 row = i
@@ -210,7 +214,7 @@ class AntennaLibrary(QWidget):
         self.array_button.setEnabled(False)
         self.optimize_button.setEnabled(False)
         self.sweep_button.setEnabled(False)
-        self.status.setText("Thông số đã thay đổi. Nhấn Tính lại trước khi tiếp tục.")
+        self.status.setText(_vi("Thông số đã thay đổi. Nhấn Tính lại trước khi tiếp tục."))
         self.preview.clear_preview("Nhấn Tính lại")
         self.match_button.setEnabled(False)
         for canvas in (self.rear, self.side_view):
@@ -238,7 +242,7 @@ class AntennaLibrary(QWidget):
         self.status.clear()
         if item is None:
             self.preview.clear_preview("No matching templates")
-            self.status.setText("Thử từ khóa khác hoặc xóa bộ lọc.")
+            self.status.setText(_vi("Thử từ khóa khác hoặc xóa bộ lọc."))
             return
         key = item.data(Qt.UserRole)
         is_pro = key in self.extra
@@ -289,7 +293,7 @@ class AntennaLibrary(QWidget):
             self.code.setPlainText(vba)
             self.dimensions.setRowCount(len(values))
             for i, (name, value) in enumerate(values.items()):
-                self.dimensions.setItem(i, 0, QTableWidgetItem(name))
+                self.dimensions.setItem(i, 0, QTableWidgetItem(_vi(name.replace("_", " "))))
                 self.dimensions.setItem(
                     i,
                     1,
@@ -298,16 +302,16 @@ class AntennaLibrary(QWidget):
                     ),
                 )
             self.current = spec
-            self.summary.setText(f"{spec.family}  /  {spec.key}\n\n{spec.description}")
+            self.summary.setText(_vi(spec.family)+"  /  "+spec.key+"\n\n"+_vi(spec.description))
             freq = values.get("frequency_ghz")
             prefix = f"{freq:g} GHz  •  " if isinstance(freq, (int, float)) else ""
             self.status.setText(
-                prefix
-                + "Mẫu mặc định. Kiểm tra thông số trong Designer trước khi tạo trên CST."
+                _vi(prefix
+                + "Mẫu mặc định. Kiểm tra thông số trong Designer trước khi tạo trên CST.")
             )
             if is_pro:
                 self.status.setText(
-                    prefix + "Hình học khởi tạo. Cần kiểm tra cổng và mô phỏng RF."
+                    _vi(prefix + "Hình học khởi tạo. Cần kiểm tra cổng và mô phỏng RF.")
                 )
             self.array_button.setEnabled(key in library.ENTRIES)
             self.open_button.setEnabled(is_pro or spec.designer is not None)
@@ -321,7 +325,7 @@ class AntennaLibrary(QWidget):
             )
         except Exception as exc:
             self.preview.clear_preview("Preview unavailable")
-            self.status.setText(str(exc))
+            self.status.setText(_vi(str(exc)))
 
     def launch(self, *_):
         if self.current and self.current.key == library.CROSS:
@@ -342,7 +346,7 @@ class AntennaLibrary(QWidget):
             try:
                 self.current.designer(self.host)
             except Exception as exc:
-                QMessageBox.warning(self, "Open Designer", str(exc))
+                QMessageBox.warning(self, _vi("Open Designer"), _vi(str(exc)))
 
     def optimize(self, *_, sweep=False):
         from designs.design_manager import DesignManager
@@ -382,7 +386,7 @@ class AntennaLibrary(QWidget):
                 )
             launch(self, seed, self.host.project_dir)
         except Exception as exc:
-            QMessageBox.warning(self, "Optimize", str(exc))
+            QMessageBox.warning(self, _vi("Optimize"), _vi(str(exc)))
 
     def optimize_saved(self):
         from PySide6.QtWidgets import QFileDialog
@@ -391,12 +395,12 @@ class AntennaLibrary(QWidget):
 
         name, _ = QFileDialog.getOpenFileName(
             self,
-            "Open design.json or best_design.json",
+            _vi("Open design.json or best_design.json"),
             str(self.host.project_dir),
-            "Design (*.json)",
+            _vi("Design (*.json)"),
         )
         if name:
             try:
                 launch(self, DesignManager.load_design(name), self.host.project_dir)
             except Exception as exc:
-                QMessageBox.warning(self, "Optimize", str(exc))
+                QMessageBox.warning(self, _vi("Optimize"), _vi(str(exc)))

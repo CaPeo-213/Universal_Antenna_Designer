@@ -1,4 +1,5 @@
 """Select a planar region from the original page and review its indexed mask."""
+from core.vi import vi as _vi
 
 from pathlib import Path
 import numpy as np
@@ -67,12 +68,12 @@ class CropDialog(QDialog):
             raise ValueError("PDF đã thay đổi. Hãy trích xuất lại.")
         self.path, self.data, self.out, self.num = path, data, out, num
         self.image = None
-        self.setWindowTitle(f"UAD • Chọn vùng anten • Trang {num}")
+        self.setWindowTitle(_vi(f"UAD • Chọn vùng anten • Trang {num}"))
         self.resize(1140, 660)
         layout = QVBoxLayout(self)
         layout.addWidget(
             QLabel(
-                "1   Kéo khung quanh một mặt anten trên trang bên trái.     2   Bấm màu kim loại trên hình giữa.     3   Kiểm tra mặt nạ bên phải."
+                _vi("1   Kéo khung quanh một mặt anten trên trang bên trái.     2   Bấm màu kim loại trên hình giữa.     3   Kiểm tra mặt nạ bên phải.")
             )
         )
         fig = Figure()
@@ -84,7 +85,7 @@ class CropDialog(QDialog):
             a.axis("off")
         w, h = data["pages"][num - 1]["size_pt"]
         self.full.imshow(self.read([0, 0, w, h], 1500), extent=(0, w, h, 0))
-        self.full.set_title("Trang PDF")
+        self.full.set_title(_vi("Trang PDF"))
         self.selector = RectangleSelector(
             self.full,
             self.select,
@@ -97,24 +98,24 @@ class CropDialog(QDialog):
         self.canvas.mpl_connect("button_press_event", self.pick)
         bar = QHBoxLayout()
         layout.addLayout(bar)
-        bar.addWidget(QLabel("Dung sai RGB"))
+        bar.addWidget(QLabel(_vi("Dung sai RGB")))
         self.tol = QSpinBox()
         self.tol.setRange(1, 180)
         self.tol.setValue(34)
         bar.addWidget(self.tol)
         self.tol.valueChanged.connect(self.render)
-        self.board = QCheckBox("Khung là bo mạch")
-        self.bottom = QCheckBox("Mặt dưới")
-        self.clean = QCheckBox("Nối nét đứt ≤ 4 px")
+        self.board = QCheckBox(_vi("Khung là bo mạch"))
+        self.bottom = QCheckBox(_vi("Mặt dưới"))
+        self.clean = QCheckBox(_vi("Nối nét đứt ≤ 4 px"))
         for c in [self.board, self.bottom, self.clean]:
             bar.addWidget(c)
             c.toggled.connect(self.render)
         bar.addStretch()
-        self.save = QPushButton("Thêm vào Geometry")
+        self.save = QPushButton(_vi("Thêm vào Geometry"))
         self.save.setEnabled(False)
         self.save.clicked.connect(self.commit)
         bar.addWidget(self.save)
-        self.note = QLabel("Chọn vùng từ bản vẽ phẳng. Không nối nét khi có khe hẹp.")
+        self.note = QLabel(_vi("Chọn vùng từ bản vẽ phẳng. Không nối nét khi có khe hẹp."))
         layout.addWidget(self.note)
         if initial:
             l, t, r, b = initial
@@ -142,14 +143,14 @@ class CropDialog(QDialog):
             self.src.clear()
             self.src.axis("off")
             self.src.imshow(self.image)
-            self.src.set_title("Chọn màu ở đây")
+            self.src.set_title(_vi("Chọn màu ở đây"))
             try:
                 self.color = metal_color(self.image)
             except (ValueError, IndexError):
                 self.color = [0, 0, 0]
             self.render()
         except Exception as e:
-            self.note.setText(str(e))
+            self.note.setText(_vi(str(e)))
 
     def pick(self, event):
         if event.inaxes == self.src and self.image is not None and event.button == 1:
@@ -184,13 +185,13 @@ class CropDialog(QDialog):
                 m, [i for i, p in enumerate(parts, 1) if p[0] not in ("Board", "Slot")]
             )
             self.mask.imshow(ink, cmap="Blues", vmin=0, vmax=1, interpolation="nearest")
-            self.mask.set_title("Xanh đậm = kim loại")
+            self.mask.set_title(_vi("Xanh đậm = kim loại"))
             self.note.setText(
-                f"RGB {self.color}   •   {title}   •   Cần hiệu chuẩn lại theo kích thước thật."
+                _vi(f"RGB {self.color}   •   {title}   •   Cần hiệu chuẩn lại theo kích thước thật.")
             )
             self.save.setEnabled(True)
         except ValueError as exc:
-            self.note.setText(str(exc))
+            self.note.setText(_vi(str(exc)))
         self.canvas.draw_idle()
 
     def commit(self):
@@ -202,4 +203,4 @@ class CropDialog(QDialog):
             )
             self.accept()
         except Exception as exc:
-            QMessageBox.warning(self, "PDF", str(exc))
+            QMessageBox.warning(self, _vi("PDF"), _vi(str(exc)))
