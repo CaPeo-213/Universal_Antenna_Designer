@@ -163,7 +163,7 @@ class ArrayPro(QDialog):
     def __init__(self, host, key="rectangular", snapshot=None):
         super().__init__(host)
         self.host = host
-        self.setWindowTitle(_vi("UAD 1.8.5   •   Array Antenna Designer Pro"))
+        self.setWindowTitle(_vi("UAD 1.9.4   •   Array Antenna Designer Pro"))
         self.resize(1220, 765)
         self.arr = None
         self.busy = True
@@ -209,7 +209,7 @@ class ArrayPro(QDialog):
         self.station_box=QWidget()
         presets=QHBoxLayout(self.station_box)
         presets.setContentsMargins(0,0,0,0)
-        for label,n in [("Đơn",1),("1 × 8",8),("Sửa kích thước…",0)]:
+        for label,n in [("Đơn",1),("1 × 8",8),("Kích thước / Vật liệu…",0)]:
             button=QPushButton(label)
             button.setAutoDefault(False)
             button.clicked.connect(lambda _,n=n:self.station(n))
@@ -219,6 +219,12 @@ class ArrayPro(QDialog):
         self.feed_btn.setAutoDefault(False)
         self.feed_btn.clicked.connect(self.open_feed)
         form.addRow(self.feed_btn)
+        from gui.rf_materials import select
+        self.rf_form=form
+        self.sub=select(form,"Đế PCB")
+        self.metal=select(form,"Kim loại",True)
+        self.sub.currentIndexChanged.connect(self.change_rf)
+        self.metal.currentIndexChanged.connect(self.change_rf)
         self.info = QLabel()
         self.info.setWordWrap(True)
         form.addRow(_vi(self.info))
@@ -389,7 +395,22 @@ class ArrayPro(QDialog):
             self.fields["dx"].setValue(48)
         self.describe()
 
+    def change_rf(self,*_):
+        if self.busy or self.e.key==KEY:
+            return
+        from materials.rf import apply
+        self.e=apply(self.e,self.sub.currentData(),self.metal.currentData())
+        self.sources[self.e.key]=self.e
+        self.dirty()
+
     def describe(self):
+        from gui.rf_materials import choose
+        selection=getattr(self.e,'rf_choice',{})
+        for combo,k in [(self.sub,'substrate'),(self.metal,'metal')]:
+            combo.setVisible(self.e.key!=KEY)
+            self.rf_form.labelForField(combo).setVisible(self.e.key!=KEY)
+            choose(combo,selection.get(k,''))
+        self.sub.setEnabled(any(p.dielectric for p in self.e.parts))
         self.station_box.setVisible(self.e.key==KEY)
         self.feed_btn.setVisible(self.e.key==KEY and self.host is not None)
         self.tabs.setTabVisible(4,self.e.key==KEY)

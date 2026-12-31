@@ -17,7 +17,7 @@ class MimoDialog(QDialog):
         super().__init__(host)
         self.host=host
         self.root=Path(host.project_dir)
-        self.setWindowTitle("UAD 1.8.5  •  MIMO Designer")
+        self.setWindowTitle("UAD 1.9.4  •  MIMO Designer")
         self.resize(1130,745)
         outer=QVBoxLayout(self)
         header=QLabel("MIMO Designer    /    Phần tử và cổng độc lập")
@@ -40,6 +40,11 @@ class MimoDialog(QDialog):
         for key,title in CATALOG.items():
             self.kind.addItem(title,key)
         form.addRow("Phần tử",self.kind)
+        from gui.rf_materials import select
+        self.sub=select(form,"Đế PCB")
+        self.metal=select(form,"Kim loại",True)
+        self.sub.currentIndexChanged.connect(self.dirty)
+        self.metal.currentIndexChanged.connect(self.dirty)
         self.count=QSpinBox()
         self.count.setRange(2,16)
         form.addRow("Số phần tử",self.count)
@@ -169,6 +174,9 @@ class MimoDialog(QDialog):
     def restore(self,d):
         self.loading=True
         try:
+            from gui.rf_materials import choose
+            choose(self.sub,d.substrate)
+            choose(self.metal,d.metal)
             self.snapshot=d.snapshot
             self.kind.setCurrentIndex(self.kind.findData(d.kind))
             self.count.setValue(d.count)
@@ -183,7 +191,7 @@ class MimoDialog(QDialog):
         self.refresh()
 
     def current(self):
-        return Design(snapshot=self.snapshot,kind=self.kind.currentData(),count=self.count.value(),layout=LAYOUTS[self.layout_choice.currentIndex()],
+        return Design(substrate=self.sub.currentData(),metal=self.metal.currentData(),snapshot=self.snapshot,kind=self.kind.currentData(),count=self.count.value(),layout=LAYOUTS[self.layout_choice.currentIndex()],
                       alternate=self.alt.isChecked(),positions=self.positions() if self.layout_choice.currentIndex()==3 else (),
                       **{k:w.value() for k,w in self.fields.items()})
 

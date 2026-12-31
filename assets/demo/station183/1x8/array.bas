@@ -1,5 +1,6 @@
 Sub Main()
 Call Batch0
+Call Batch200
 End Sub
 Sub Item0()
 With Units
@@ -223,208 +224,718 @@ With Extrude
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "3.75"
  .Twist "0"
  .Taper "0"
- .Origin "-168.282842712", "0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-15.75", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "20"
- .LineTo "0.55", "20"
- .LineTo "0.55", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
+ .Origin "-168", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "-10.8540890912"
  .Create
 End With
 End Sub
 Sub Item7()
 With Extrude
  .Reset
+ .Name "E1_B5_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B5", "UAD_Array:E1_B5_Slice1"
+End Sub
+Sub Item8()
+With Extrude
+ .Reset
+ .Name "E1_B5_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-0.0247487373415", "-0.590434162291"
+ .LineTo "-0.590434162291", "-0.0247487373415"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B5", "UAD_Array:E1_B5_Slice2"
+End Sub
+Sub Item9()
+With Extrude
+ .Reset
+ .Name "E1_B5_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B5", "UAD_Array:E1_B5_Slice3"
+End Sub
+Sub Item10()
+With Extrude
+ .Reset
+ .Name "E1_B5_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B5", "UAD_Array:E1_B5_Slice4"
+End Sub
+Sub Item11()
+With Extrude
+ .Reset
+ .Name "E1_B5_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B5", "UAD_Array:E1_B5_Slice5"
+End Sub
+Sub Item12()
+With Extrude
+ .Reset
+ .Name "E1_B5_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B5", "UAD_Array:E1_B5_Slice6"
+End Sub
+Sub Item13()
+With Extrude
+ .Reset
  .Name "E1_B6"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-168.30759145", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "-168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-6.32860569162", "-5.71342279199"
+ .LineTo "-6.30385695428", "-5.73817152933"
+ .LineTo "-0.647002704786", "-0.0813172798365"
+ .LineTo "-0.671751442127", "-0.0565685424949"
+ .LineTo "-6.32860569162", "-5.71342279199"
  .Create
 End With
 End Sub
-Sub Item8()
+Sub Item14()
+With Extrude
+ .Reset
+ .Name "E1_B6_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-4.56083873865", "-3.94565583902"
+ .LineTo "-4.53609000131", "-3.97040457636"
+ .LineTo "-2.41476965775", "-1.8490842328"
+ .LineTo "-2.43951839509", "-1.82433549546"
+ .LineTo "-4.56083873865", "-3.94565583902"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B6", "UAD_Array:E1_B6_Slice1"
+End Sub
+Sub Item15()
 With Extrude
  .Reset
  .Name "E1_B7"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-168.30759145", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "-168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.0565685424949", "0.671751442127"
+ .LineTo "0.0813172798365", "0.647002704786"
+ .LineTo "5.73817152933", "6.30385695428"
+ .LineTo "5.71342279199", "6.32860569162"
+ .LineTo "0.0565685424949", "0.671751442127"
  .Create
 End With
 End Sub
-Sub Item9()
+Sub Item16()
+With Extrude
+ .Reset
+ .Name "E1_B7_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "1.82433549546", "2.43951839509"
+ .LineTo "1.8490842328", "2.41476965775"
+ .LineTo "3.97040457636", "4.53609000131"
+ .LineTo "3.94565583902", "4.56083873865"
+ .LineTo "1.82433549546", "2.43951839509"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B7", "UAD_Array:E1_B7_Slice1"
+End Sub
+Sub Item17()
 With Extrude
  .Reset
  .Name "E1_B8"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.8"
  .Twist "0"
  .Taper "0"
- .Origin "-167.717157288", "-0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.55", "21.1"
- .LineTo "4.55", "21.1"
- .LineTo "4.55", "9.1"
- .LineTo "4.3", "9.1"
- .LineTo "4.3", "0.7"
- .LineTo "5.6", "0.7"
- .LineTo "5.6", "9.1"
- .LineTo "5.35", "9.1"
- .LineTo "5.35", "21.9"
- .LineTo "-5.35", "21.9"
- .LineTo "-5.35", "10"
- .LineTo "-4.55", "10"
- .LineTo "-4.55", "21.1"
+ .Origin "-168", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
  .Create
 End With
 End Sub
-Sub Item10()
+Sub Item18()
+With Extrude
+ .Reset
+ .Name "E1_B8_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "-2.90974440458", "-3.52492730421"
+ .LineTo "-2.93449314192", "-3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B8", "UAD_Array:E1_B8_Slice1"
+End Sub
+Sub Item19()
+With Extrude
+ .Reset
+ .Name "E1_B8_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B8", "UAD_Array:E1_B8_Slice2"
+End Sub
+Sub Item20()
+With Extrude
+ .Reset
+ .Name "E1_B8_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "0.9"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "9.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B8", "UAD_Array:E1_B8_Slice3"
+End Sub
+Sub Item21()
+With Extrude
+ .Reset
+ .Name "E1_B8_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "8.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.32340187158", "2.75771644663"
+ .LineTo "3.34815060892", "2.73296770929"
+ .LineTo "4.26738942446", "3.65220652483"
+ .LineTo "4.24264068712", "3.67695526217"
+ .LineTo "3.32340187158", "2.75771644663"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B8", "UAD_Array:E1_B8_Slice4"
+End Sub
+Sub Item22()
 With Extrude
  .Reset
  .Name "E1_B9"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "19.75"
  .Twist "0"
  .Taper "0"
- .Origin "-167.717157288", "0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "15.75", "23.5"
- .LineTo "0.55", "23.5"
- .LineTo "0.55", "19.5"
- .LineTo "-0.55", "19.5"
- .LineTo "-0.55", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
+ .Origin "-168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "11.4197745162"
  .Create
 End With
 End Sub
-Sub Item11()
+Sub Item23()
+With Extrude
+ .Reset
+ .Name "E1_B9_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B9", "UAD_Array:E1_B9_Slice1"
+End Sub
+Sub Item24()
+With Extrude
+ .Reset
+ .Name "E1_B9_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B9", "UAD_Array:E1_B9_Slice2"
+End Sub
+Sub Item25()
+With Extrude
+ .Reset
+ .Name "E1_B9_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.590434162291", "-0.0247487373415"
+ .LineTo "0.0247487373415", "-0.590434162291"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.590434162291", "-0.0247487373415"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B9", "UAD_Array:E1_B9_Slice3"
+End Sub
+Sub Item26()
+With Extrude
+ .Reset
+ .Name "E1_B9_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B9", "UAD_Array:E1_B9_Slice4"
+End Sub
+Sub Item27()
+With Extrude
+ .Reset
+ .Name "E1_B9_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B9", "UAD_Array:E1_B9_Slice5"
+End Sub
+Sub Item28()
+With Extrude
+ .Reset
+ .Name "E1_B9_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B9", "UAD_Array:E1_B9_Slice6"
+End Sub
+Sub Item29()
 With Extrude
  .Reset
  .Name "E1_B10"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-167.69240855", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "-168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-5.71342279199", "6.32860569162"
+ .LineTo "-5.73817152933", "6.30385695428"
+ .LineTo "-0.0813172798365", "0.647002704786"
+ .LineTo "-0.0565685424949", "0.671751442127"
+ .LineTo "-5.71342279199", "6.32860569162"
  .Create
 End With
 End Sub
-Sub Item12()
+Sub Item30()
+With Extrude
+ .Reset
+ .Name "E1_B10_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.94565583902", "4.56083873865"
+ .LineTo "-3.97040457636", "4.53609000131"
+ .LineTo "-1.8490842328", "2.41476965775"
+ .LineTo "-1.82433549546", "2.43951839509"
+ .LineTo "-3.94565583902", "4.56083873865"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B10", "UAD_Array:E1_B10_Slice1"
+End Sub
+Sub Item31()
 With Extrude
  .Reset
  .Name "E1_B11"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-167.69240855", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "-168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.671751442127", "-0.0565685424949"
+ .LineTo "0.647002704786", "-0.0813172798365"
+ .LineTo "6.30385695428", "-5.73817152933"
+ .LineTo "6.32860569162", "-5.71342279199"
+ .LineTo "0.671751442127", "-0.0565685424949"
  .Create
 End With
 End Sub
-Sub Item13()
+Sub Item32()
+With Extrude
+ .Reset
+ .Name "E1_B11_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.43951839509", "-1.82433549546"
+ .LineTo "2.41476965775", "-1.8490842328"
+ .LineTo "4.53609000131", "-3.97040457636"
+ .LineTo "4.56083873865", "-3.94565583902"
+ .LineTo "2.43951839509", "-1.82433549546"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B11", "UAD_Array:E1_B11_Slice1"
+End Sub
+Sub Item33()
 With Extrude
  .Reset
  .Name "E1_B12"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.7"
  .Twist "0"
  .Taper "0"
- .Origin "-168.282842712", "-0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.075", "17.65"
- .LineTo "4.075", "17.65"
- .LineTo "4.075", "7.9"
- .LineTo "3.775", "7.9"
- .LineTo "3.775", "0.7"
- .LineTo "5.075", "0.7"
- .LineTo "5.075", "7.9"
- .LineTo "4.775", "7.9"
- .LineTo "4.775", "18.35"
- .LineTo "-4.775", "18.35"
- .LineTo "-4.775", "6.5"
- .LineTo "-4.075", "6.5"
- .LineTo "-4.075", "17.65"
+ .Origin "-168", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "-3.65927759264", "3.09359216769"
  .Create
 End With
 End Sub
-Sub Item14()
+Sub Item34()
+With Extrude
+ .Reset
+ .Name "E1_B12_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B12", "UAD_Array:E1_B12_Slice1"
+End Sub
+Sub Item35()
+With Extrude
+ .Reset
+ .Name "E1_B12_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B12", "UAD_Array:E1_B12_Slice2"
+End Sub
+Sub Item36()
+With Extrude
+ .Reset
+ .Name "E1_B12_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.59861742086", "-3.16430284581"
+ .LineTo "2.57386868352", "-3.18905158315"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "2.59861742086", "-3.16430284581"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B12", "UAD_Array:E1_B12_Slice3"
+End Sub
+Sub Item37()
+With Extrude
+ .Reset
+ .Name "E1_B12_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B12", "UAD_Array:E1_B12_Slice4"
+End Sub
+Sub Item38()
+With Extrude
+ .Reset
+ .Name "E1_B12_Slice5"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "5.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-168", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E1_B12", "UAD_Array:E1_B12_Slice5"
+End Sub
+Sub Item39()
 With Extrude
  .Reset
  .Name "E2_B0"
@@ -445,7 +956,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item15()
+Sub Item40()
 With Extrude
  .Reset
  .Name "E2_B1"
@@ -488,7 +999,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item16()
+Sub Item41()
 With Extrude
  .Reset
  .Name "E2_B2"
@@ -531,7 +1042,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item17()
+Sub Item42()
 With Extrude
  .Reset
  .Name "E2_B3"
@@ -574,7 +1085,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item18()
+Sub Item43()
 With Extrude
  .Reset
  .Name "E2_B4"
@@ -617,215 +1128,725 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item19()
+Sub Item44()
 With Extrude
  .Reset
  .Name "E2_B5"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "3.75"
  .Twist "0"
  .Taper "0"
- .Origin "-120.282842712", "0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-15.75", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "20"
- .LineTo "0.55", "20"
- .LineTo "0.55", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
+ .Origin "-120", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "-10.8540890912"
  .Create
 End With
 End Sub
-Sub Item20()
+Sub Item45()
+With Extrude
+ .Reset
+ .Name "E2_B5_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B5", "UAD_Array:E2_B5_Slice1"
+End Sub
+Sub Item46()
+With Extrude
+ .Reset
+ .Name "E2_B5_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-0.0247487373415", "-0.590434162291"
+ .LineTo "-0.590434162291", "-0.0247487373415"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B5", "UAD_Array:E2_B5_Slice2"
+End Sub
+Sub Item47()
+With Extrude
+ .Reset
+ .Name "E2_B5_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B5", "UAD_Array:E2_B5_Slice3"
+End Sub
+Sub Item48()
+With Extrude
+ .Reset
+ .Name "E2_B5_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B5", "UAD_Array:E2_B5_Slice4"
+End Sub
+Sub Item49()
+With Extrude
+ .Reset
+ .Name "E2_B5_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B5", "UAD_Array:E2_B5_Slice5"
+End Sub
+Sub Item50()
+With Extrude
+ .Reset
+ .Name "E2_B5_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B5", "UAD_Array:E2_B5_Slice6"
+End Sub
+Sub Item51()
 With Extrude
  .Reset
  .Name "E2_B6"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-120.30759145", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "-120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-6.32860569162", "-5.71342279199"
+ .LineTo "-6.30385695428", "-5.73817152933"
+ .LineTo "-0.647002704786", "-0.0813172798365"
+ .LineTo "-0.671751442127", "-0.0565685424949"
+ .LineTo "-6.32860569162", "-5.71342279199"
  .Create
 End With
 End Sub
-Sub Item21()
+Sub Item52()
+With Extrude
+ .Reset
+ .Name "E2_B6_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-4.56083873865", "-3.94565583902"
+ .LineTo "-4.53609000131", "-3.97040457636"
+ .LineTo "-2.41476965775", "-1.8490842328"
+ .LineTo "-2.43951839509", "-1.82433549546"
+ .LineTo "-4.56083873865", "-3.94565583902"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B6", "UAD_Array:E2_B6_Slice1"
+End Sub
+Sub Item53()
 With Extrude
  .Reset
  .Name "E2_B7"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-120.30759145", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "-120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.0565685424949", "0.671751442127"
+ .LineTo "0.0813172798365", "0.647002704786"
+ .LineTo "5.73817152933", "6.30385695428"
+ .LineTo "5.71342279199", "6.32860569162"
+ .LineTo "0.0565685424949", "0.671751442127"
  .Create
 End With
 End Sub
-Sub Item22()
+Sub Item54()
+With Extrude
+ .Reset
+ .Name "E2_B7_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "1.82433549546", "2.43951839509"
+ .LineTo "1.8490842328", "2.41476965775"
+ .LineTo "3.97040457636", "4.53609000131"
+ .LineTo "3.94565583902", "4.56083873865"
+ .LineTo "1.82433549546", "2.43951839509"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B7", "UAD_Array:E2_B7_Slice1"
+End Sub
+Sub Item55()
 With Extrude
  .Reset
  .Name "E2_B8"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.8"
  .Twist "0"
  .Taper "0"
- .Origin "-119.717157288", "-0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.55", "21.1"
- .LineTo "4.55", "21.1"
- .LineTo "4.55", "9.1"
- .LineTo "4.3", "9.1"
- .LineTo "4.3", "0.7"
- .LineTo "5.6", "0.7"
- .LineTo "5.6", "9.1"
- .LineTo "5.35", "9.1"
- .LineTo "5.35", "21.9"
- .LineTo "-5.35", "21.9"
- .LineTo "-5.35", "10"
- .LineTo "-4.55", "10"
- .LineTo "-4.55", "21.1"
+ .Origin "-120", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
  .Create
 End With
 End Sub
-Sub Item23()
+Sub Item56()
+With Extrude
+ .Reset
+ .Name "E2_B8_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "-2.90974440458", "-3.52492730421"
+ .LineTo "-2.93449314192", "-3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B8", "UAD_Array:E2_B8_Slice1"
+End Sub
+Sub Item57()
+With Extrude
+ .Reset
+ .Name "E2_B8_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B8", "UAD_Array:E2_B8_Slice2"
+End Sub
+Sub Item58()
+With Extrude
+ .Reset
+ .Name "E2_B8_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "0.9"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "9.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B8", "UAD_Array:E2_B8_Slice3"
+End Sub
+Sub Item59()
+With Extrude
+ .Reset
+ .Name "E2_B8_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "8.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.32340187158", "2.75771644663"
+ .LineTo "3.34815060892", "2.73296770929"
+ .LineTo "4.26738942446", "3.65220652483"
+ .LineTo "4.24264068712", "3.67695526217"
+ .LineTo "3.32340187158", "2.75771644663"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B8", "UAD_Array:E2_B8_Slice4"
+End Sub
+Sub Item60()
 With Extrude
  .Reset
  .Name "E2_B9"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "19.75"
  .Twist "0"
  .Taper "0"
- .Origin "-119.717157288", "0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "15.75", "23.5"
- .LineTo "0.55", "23.5"
- .LineTo "0.55", "19.5"
- .LineTo "-0.55", "19.5"
- .LineTo "-0.55", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
+ .Origin "-120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "11.4197745162"
  .Create
 End With
 End Sub
-Sub Item24()
+Sub Item61()
+With Extrude
+ .Reset
+ .Name "E2_B9_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B9", "UAD_Array:E2_B9_Slice1"
+End Sub
+Sub Item62()
+With Extrude
+ .Reset
+ .Name "E2_B9_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B9", "UAD_Array:E2_B9_Slice2"
+End Sub
+Sub Item63()
+With Extrude
+ .Reset
+ .Name "E2_B9_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.590434162291", "-0.0247487373415"
+ .LineTo "0.0247487373415", "-0.590434162291"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.590434162291", "-0.0247487373415"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B9", "UAD_Array:E2_B9_Slice3"
+End Sub
+Sub Item64()
+With Extrude
+ .Reset
+ .Name "E2_B9_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B9", "UAD_Array:E2_B9_Slice4"
+End Sub
+Sub Item65()
+With Extrude
+ .Reset
+ .Name "E2_B9_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B9", "UAD_Array:E2_B9_Slice5"
+End Sub
+Sub Item66()
+With Extrude
+ .Reset
+ .Name "E2_B9_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B9", "UAD_Array:E2_B9_Slice6"
+End Sub
+Sub Item67()
 With Extrude
  .Reset
  .Name "E2_B10"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-119.69240855", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "-120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-5.71342279199", "6.32860569162"
+ .LineTo "-5.73817152933", "6.30385695428"
+ .LineTo "-0.0813172798365", "0.647002704786"
+ .LineTo "-0.0565685424949", "0.671751442127"
+ .LineTo "-5.71342279199", "6.32860569162"
  .Create
 End With
 End Sub
-Sub Item25()
+Sub Item68()
+With Extrude
+ .Reset
+ .Name "E2_B10_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.94565583902", "4.56083873865"
+ .LineTo "-3.97040457636", "4.53609000131"
+ .LineTo "-1.8490842328", "2.41476965775"
+ .LineTo "-1.82433549546", "2.43951839509"
+ .LineTo "-3.94565583902", "4.56083873865"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B10", "UAD_Array:E2_B10_Slice1"
+End Sub
+Sub Item69()
 With Extrude
  .Reset
  .Name "E2_B11"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-119.69240855", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "-120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.671751442127", "-0.0565685424949"
+ .LineTo "0.647002704786", "-0.0813172798365"
+ .LineTo "6.30385695428", "-5.73817152933"
+ .LineTo "6.32860569162", "-5.71342279199"
+ .LineTo "0.671751442127", "-0.0565685424949"
  .Create
 End With
 End Sub
-Sub Item26()
+Sub Item70()
+With Extrude
+ .Reset
+ .Name "E2_B11_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.43951839509", "-1.82433549546"
+ .LineTo "2.41476965775", "-1.8490842328"
+ .LineTo "4.53609000131", "-3.97040457636"
+ .LineTo "4.56083873865", "-3.94565583902"
+ .LineTo "2.43951839509", "-1.82433549546"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B11", "UAD_Array:E2_B11_Slice1"
+End Sub
+Sub Item71()
 With Extrude
  .Reset
  .Name "E2_B12"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.7"
  .Twist "0"
  .Taper "0"
- .Origin "-120.282842712", "-0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.075", "17.65"
- .LineTo "4.075", "17.65"
- .LineTo "4.075", "7.9"
- .LineTo "3.775", "7.9"
- .LineTo "3.775", "0.7"
- .LineTo "5.075", "0.7"
- .LineTo "5.075", "7.9"
- .LineTo "4.775", "7.9"
- .LineTo "4.775", "18.35"
- .LineTo "-4.775", "18.35"
- .LineTo "-4.775", "6.5"
- .LineTo "-4.075", "6.5"
- .LineTo "-4.075", "17.65"
+ .Origin "-120", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "-3.65927759264", "3.09359216769"
  .Create
 End With
 End Sub
-Sub Item27()
+Sub Item72()
+With Extrude
+ .Reset
+ .Name "E2_B12_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B12", "UAD_Array:E2_B12_Slice1"
+End Sub
+Sub Item73()
+With Extrude
+ .Reset
+ .Name "E2_B12_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B12", "UAD_Array:E2_B12_Slice2"
+End Sub
+Sub Item74()
+With Extrude
+ .Reset
+ .Name "E2_B12_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.59861742086", "-3.16430284581"
+ .LineTo "2.57386868352", "-3.18905158315"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "2.59861742086", "-3.16430284581"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B12", "UAD_Array:E2_B12_Slice3"
+End Sub
+Sub Item75()
+With Extrude
+ .Reset
+ .Name "E2_B12_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B12", "UAD_Array:E2_B12_Slice4"
+End Sub
+Sub Item76()
+With Extrude
+ .Reset
+ .Name "E2_B12_Slice5"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "5.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-120", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E2_B12", "UAD_Array:E2_B12_Slice5"
+End Sub
+Sub Item77()
 With Extrude
  .Reset
  .Name "E3_B0"
@@ -846,7 +1867,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item28()
+Sub Item78()
 With Extrude
  .Reset
  .Name "E3_B1"
@@ -889,7 +1910,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item29()
+Sub Item79()
 With Extrude
  .Reset
  .Name "E3_B2"
@@ -932,7 +1953,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item30()
+Sub Item80()
 With Extrude
  .Reset
  .Name "E3_B3"
@@ -975,7 +1996,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item31()
+Sub Item81()
 With Extrude
  .Reset
  .Name "E3_B4"
@@ -1018,215 +2039,725 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item32()
+Sub Item82()
 With Extrude
  .Reset
  .Name "E3_B5"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "3.75"
  .Twist "0"
  .Taper "0"
- .Origin "-72.2828427125", "0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-15.75", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "20"
- .LineTo "0.55", "20"
- .LineTo "0.55", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
+ .Origin "-72", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "-10.8540890912"
  .Create
 End With
 End Sub
-Sub Item33()
+Sub Item83()
+With Extrude
+ .Reset
+ .Name "E3_B5_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B5", "UAD_Array:E3_B5_Slice1"
+End Sub
+Sub Item84()
+With Extrude
+ .Reset
+ .Name "E3_B5_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-0.0247487373415", "-0.590434162291"
+ .LineTo "-0.590434162291", "-0.0247487373415"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B5", "UAD_Array:E3_B5_Slice2"
+End Sub
+Sub Item85()
+With Extrude
+ .Reset
+ .Name "E3_B5_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B5", "UAD_Array:E3_B5_Slice3"
+End Sub
+Sub Item86()
+With Extrude
+ .Reset
+ .Name "E3_B5_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B5", "UAD_Array:E3_B5_Slice4"
+End Sub
+Sub Item87()
+With Extrude
+ .Reset
+ .Name "E3_B5_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B5", "UAD_Array:E3_B5_Slice5"
+End Sub
+Sub Item88()
+With Extrude
+ .Reset
+ .Name "E3_B5_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B5", "UAD_Array:E3_B5_Slice6"
+End Sub
+Sub Item89()
 With Extrude
  .Reset
  .Name "E3_B6"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-72.3075914498", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "-72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-6.32860569162", "-5.71342279199"
+ .LineTo "-6.30385695428", "-5.73817152933"
+ .LineTo "-0.647002704786", "-0.0813172798365"
+ .LineTo "-0.671751442127", "-0.0565685424949"
+ .LineTo "-6.32860569162", "-5.71342279199"
  .Create
 End With
 End Sub
-Sub Item34()
+Sub Item90()
+With Extrude
+ .Reset
+ .Name "E3_B6_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-4.56083873865", "-3.94565583902"
+ .LineTo "-4.53609000131", "-3.97040457636"
+ .LineTo "-2.41476965775", "-1.8490842328"
+ .LineTo "-2.43951839509", "-1.82433549546"
+ .LineTo "-4.56083873865", "-3.94565583902"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B6", "UAD_Array:E3_B6_Slice1"
+End Sub
+Sub Item91()
 With Extrude
  .Reset
  .Name "E3_B7"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-72.3075914498", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "-72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.0565685424949", "0.671751442127"
+ .LineTo "0.0813172798365", "0.647002704786"
+ .LineTo "5.73817152933", "6.30385695428"
+ .LineTo "5.71342279199", "6.32860569162"
+ .LineTo "0.0565685424949", "0.671751442127"
  .Create
 End With
 End Sub
-Sub Item35()
+Sub Item92()
+With Extrude
+ .Reset
+ .Name "E3_B7_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "1.82433549546", "2.43951839509"
+ .LineTo "1.8490842328", "2.41476965775"
+ .LineTo "3.97040457636", "4.53609000131"
+ .LineTo "3.94565583902", "4.56083873865"
+ .LineTo "1.82433549546", "2.43951839509"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B7", "UAD_Array:E3_B7_Slice1"
+End Sub
+Sub Item93()
 With Extrude
  .Reset
  .Name "E3_B8"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.8"
  .Twist "0"
  .Taper "0"
- .Origin "-71.7171572875", "-0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.55", "21.1"
- .LineTo "4.55", "21.1"
- .LineTo "4.55", "9.1"
- .LineTo "4.3", "9.1"
- .LineTo "4.3", "0.7"
- .LineTo "5.6", "0.7"
- .LineTo "5.6", "9.1"
- .LineTo "5.35", "9.1"
- .LineTo "5.35", "21.9"
- .LineTo "-5.35", "21.9"
- .LineTo "-5.35", "10"
- .LineTo "-4.55", "10"
- .LineTo "-4.55", "21.1"
+ .Origin "-72", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
  .Create
 End With
 End Sub
-Sub Item36()
+Sub Item94()
+With Extrude
+ .Reset
+ .Name "E3_B8_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "-2.90974440458", "-3.52492730421"
+ .LineTo "-2.93449314192", "-3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B8", "UAD_Array:E3_B8_Slice1"
+End Sub
+Sub Item95()
+With Extrude
+ .Reset
+ .Name "E3_B8_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B8", "UAD_Array:E3_B8_Slice2"
+End Sub
+Sub Item96()
+With Extrude
+ .Reset
+ .Name "E3_B8_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "0.9"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "9.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B8", "UAD_Array:E3_B8_Slice3"
+End Sub
+Sub Item97()
+With Extrude
+ .Reset
+ .Name "E3_B8_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "8.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.32340187158", "2.75771644663"
+ .LineTo "3.34815060892", "2.73296770929"
+ .LineTo "4.26738942446", "3.65220652483"
+ .LineTo "4.24264068712", "3.67695526217"
+ .LineTo "3.32340187158", "2.75771644663"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B8", "UAD_Array:E3_B8_Slice4"
+End Sub
+Sub Item98()
 With Extrude
  .Reset
  .Name "E3_B9"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "19.75"
  .Twist "0"
  .Taper "0"
- .Origin "-71.7171572875", "0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "15.75", "23.5"
- .LineTo "0.55", "23.5"
- .LineTo "0.55", "19.5"
- .LineTo "-0.55", "19.5"
- .LineTo "-0.55", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
+ .Origin "-72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "11.4197745162"
  .Create
 End With
 End Sub
-Sub Item37()
+Sub Item99()
+With Extrude
+ .Reset
+ .Name "E3_B9_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B9", "UAD_Array:E3_B9_Slice1"
+End Sub
+Sub Item100()
+With Extrude
+ .Reset
+ .Name "E3_B9_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B9", "UAD_Array:E3_B9_Slice2"
+End Sub
+Sub Item101()
+With Extrude
+ .Reset
+ .Name "E3_B9_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.590434162291", "-0.0247487373415"
+ .LineTo "0.0247487373415", "-0.590434162291"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.590434162291", "-0.0247487373415"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B9", "UAD_Array:E3_B9_Slice3"
+End Sub
+Sub Item102()
+With Extrude
+ .Reset
+ .Name "E3_B9_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B9", "UAD_Array:E3_B9_Slice4"
+End Sub
+Sub Item103()
+With Extrude
+ .Reset
+ .Name "E3_B9_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B9", "UAD_Array:E3_B9_Slice5"
+End Sub
+Sub Item104()
+With Extrude
+ .Reset
+ .Name "E3_B9_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B9", "UAD_Array:E3_B9_Slice6"
+End Sub
+Sub Item105()
 With Extrude
  .Reset
  .Name "E3_B10"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-71.6924085502", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "-72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-5.71342279199", "6.32860569162"
+ .LineTo "-5.73817152933", "6.30385695428"
+ .LineTo "-0.0813172798365", "0.647002704786"
+ .LineTo "-0.0565685424949", "0.671751442127"
+ .LineTo "-5.71342279199", "6.32860569162"
  .Create
 End With
 End Sub
-Sub Item38()
+Sub Item106()
+With Extrude
+ .Reset
+ .Name "E3_B10_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.94565583902", "4.56083873865"
+ .LineTo "-3.97040457636", "4.53609000131"
+ .LineTo "-1.8490842328", "2.41476965775"
+ .LineTo "-1.82433549546", "2.43951839509"
+ .LineTo "-3.94565583902", "4.56083873865"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B10", "UAD_Array:E3_B10_Slice1"
+End Sub
+Sub Item107()
 With Extrude
  .Reset
  .Name "E3_B11"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-71.6924085502", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "-72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.671751442127", "-0.0565685424949"
+ .LineTo "0.647002704786", "-0.0813172798365"
+ .LineTo "6.30385695428", "-5.73817152933"
+ .LineTo "6.32860569162", "-5.71342279199"
+ .LineTo "0.671751442127", "-0.0565685424949"
  .Create
 End With
 End Sub
-Sub Item39()
+Sub Item108()
+With Extrude
+ .Reset
+ .Name "E3_B11_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.43951839509", "-1.82433549546"
+ .LineTo "2.41476965775", "-1.8490842328"
+ .LineTo "4.53609000131", "-3.97040457636"
+ .LineTo "4.56083873865", "-3.94565583902"
+ .LineTo "2.43951839509", "-1.82433549546"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B11", "UAD_Array:E3_B11_Slice1"
+End Sub
+Sub Item109()
 With Extrude
  .Reset
  .Name "E3_B12"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.7"
  .Twist "0"
  .Taper "0"
- .Origin "-72.2828427125", "-0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.075", "17.65"
- .LineTo "4.075", "17.65"
- .LineTo "4.075", "7.9"
- .LineTo "3.775", "7.9"
- .LineTo "3.775", "0.7"
- .LineTo "5.075", "0.7"
- .LineTo "5.075", "7.9"
- .LineTo "4.775", "7.9"
- .LineTo "4.775", "18.35"
- .LineTo "-4.775", "18.35"
- .LineTo "-4.775", "6.5"
- .LineTo "-4.075", "6.5"
- .LineTo "-4.075", "17.65"
+ .Origin "-72", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "-3.65927759264", "3.09359216769"
  .Create
 End With
 End Sub
-Sub Item40()
+Sub Item110()
+With Extrude
+ .Reset
+ .Name "E3_B12_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B12", "UAD_Array:E3_B12_Slice1"
+End Sub
+Sub Item111()
+With Extrude
+ .Reset
+ .Name "E3_B12_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B12", "UAD_Array:E3_B12_Slice2"
+End Sub
+Sub Item112()
+With Extrude
+ .Reset
+ .Name "E3_B12_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.59861742086", "-3.16430284581"
+ .LineTo "2.57386868352", "-3.18905158315"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "2.59861742086", "-3.16430284581"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B12", "UAD_Array:E3_B12_Slice3"
+End Sub
+Sub Item113()
+With Extrude
+ .Reset
+ .Name "E3_B12_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B12", "UAD_Array:E3_B12_Slice4"
+End Sub
+Sub Item114()
+With Extrude
+ .Reset
+ .Name "E3_B12_Slice5"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "5.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-72", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E3_B12", "UAD_Array:E3_B12_Slice5"
+End Sub
+Sub Item115()
 With Extrude
  .Reset
  .Name "E4_B0"
@@ -1247,7 +2778,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item41()
+Sub Item116()
 With Extrude
  .Reset
  .Name "E4_B1"
@@ -1290,7 +2821,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item42()
+Sub Item117()
 With Extrude
  .Reset
  .Name "E4_B2"
@@ -1333,7 +2864,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item43()
+Sub Item118()
 With Extrude
  .Reset
  .Name "E4_B3"
@@ -1376,7 +2907,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item44()
+Sub Item119()
 With Extrude
  .Reset
  .Name "E4_B4"
@@ -1419,215 +2950,725 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item45()
+Sub Item120()
 With Extrude
  .Reset
  .Name "E4_B5"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "3.75"
  .Twist "0"
  .Taper "0"
- .Origin "-24.2828427125", "0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-15.75", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "20"
- .LineTo "0.55", "20"
- .LineTo "0.55", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
+ .Origin "-24", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "-10.8540890912"
  .Create
 End With
 End Sub
-Sub Item46()
+Sub Item121()
+With Extrude
+ .Reset
+ .Name "E4_B5_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B5", "UAD_Array:E4_B5_Slice1"
+End Sub
+Sub Item122()
+With Extrude
+ .Reset
+ .Name "E4_B5_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-0.0247487373415", "-0.590434162291"
+ .LineTo "-0.590434162291", "-0.0247487373415"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B5", "UAD_Array:E4_B5_Slice2"
+End Sub
+Sub Item123()
+With Extrude
+ .Reset
+ .Name "E4_B5_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B5", "UAD_Array:E4_B5_Slice3"
+End Sub
+Sub Item124()
+With Extrude
+ .Reset
+ .Name "E4_B5_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B5", "UAD_Array:E4_B5_Slice4"
+End Sub
+Sub Item125()
+With Extrude
+ .Reset
+ .Name "E4_B5_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B5", "UAD_Array:E4_B5_Slice5"
+End Sub
+Sub Item126()
+With Extrude
+ .Reset
+ .Name "E4_B5_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B5", "UAD_Array:E4_B5_Slice6"
+End Sub
+Sub Item127()
 With Extrude
  .Reset
  .Name "E4_B6"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-24.3075914498", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "-24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-6.32860569162", "-5.71342279199"
+ .LineTo "-6.30385695428", "-5.73817152933"
+ .LineTo "-0.647002704786", "-0.0813172798365"
+ .LineTo "-0.671751442127", "-0.0565685424949"
+ .LineTo "-6.32860569162", "-5.71342279199"
  .Create
 End With
 End Sub
-Sub Item47()
+Sub Item128()
+With Extrude
+ .Reset
+ .Name "E4_B6_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-4.56083873865", "-3.94565583902"
+ .LineTo "-4.53609000131", "-3.97040457636"
+ .LineTo "-2.41476965775", "-1.8490842328"
+ .LineTo "-2.43951839509", "-1.82433549546"
+ .LineTo "-4.56083873865", "-3.94565583902"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B6", "UAD_Array:E4_B6_Slice1"
+End Sub
+Sub Item129()
 With Extrude
  .Reset
  .Name "E4_B7"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-24.3075914498", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "-24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.0565685424949", "0.671751442127"
+ .LineTo "0.0813172798365", "0.647002704786"
+ .LineTo "5.73817152933", "6.30385695428"
+ .LineTo "5.71342279199", "6.32860569162"
+ .LineTo "0.0565685424949", "0.671751442127"
  .Create
 End With
 End Sub
-Sub Item48()
+Sub Item130()
+With Extrude
+ .Reset
+ .Name "E4_B7_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "1.82433549546", "2.43951839509"
+ .LineTo "1.8490842328", "2.41476965775"
+ .LineTo "3.97040457636", "4.53609000131"
+ .LineTo "3.94565583902", "4.56083873865"
+ .LineTo "1.82433549546", "2.43951839509"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B7", "UAD_Array:E4_B7_Slice1"
+End Sub
+Sub Item131()
 With Extrude
  .Reset
  .Name "E4_B8"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.8"
  .Twist "0"
  .Taper "0"
- .Origin "-23.7171572875", "-0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.55", "21.1"
- .LineTo "4.55", "21.1"
- .LineTo "4.55", "9.1"
- .LineTo "4.3", "9.1"
- .LineTo "4.3", "0.7"
- .LineTo "5.6", "0.7"
- .LineTo "5.6", "9.1"
- .LineTo "5.35", "9.1"
- .LineTo "5.35", "21.9"
- .LineTo "-5.35", "21.9"
- .LineTo "-5.35", "10"
- .LineTo "-4.55", "10"
- .LineTo "-4.55", "21.1"
+ .Origin "-24", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
  .Create
 End With
 End Sub
-Sub Item49()
+Sub Item132()
+With Extrude
+ .Reset
+ .Name "E4_B8_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "-2.90974440458", "-3.52492730421"
+ .LineTo "-2.93449314192", "-3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B8", "UAD_Array:E4_B8_Slice1"
+End Sub
+Sub Item133()
+With Extrude
+ .Reset
+ .Name "E4_B8_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B8", "UAD_Array:E4_B8_Slice2"
+End Sub
+Sub Item134()
+With Extrude
+ .Reset
+ .Name "E4_B8_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "0.9"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "9.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B8", "UAD_Array:E4_B8_Slice3"
+End Sub
+Sub Item135()
+With Extrude
+ .Reset
+ .Name "E4_B8_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "8.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.32340187158", "2.75771644663"
+ .LineTo "3.34815060892", "2.73296770929"
+ .LineTo "4.26738942446", "3.65220652483"
+ .LineTo "4.24264068712", "3.67695526217"
+ .LineTo "3.32340187158", "2.75771644663"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B8", "UAD_Array:E4_B8_Slice4"
+End Sub
+Sub Item136()
 With Extrude
  .Reset
  .Name "E4_B9"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "19.75"
  .Twist "0"
  .Taper "0"
- .Origin "-23.7171572875", "0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "15.75", "23.5"
- .LineTo "0.55", "23.5"
- .LineTo "0.55", "19.5"
- .LineTo "-0.55", "19.5"
- .LineTo "-0.55", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
+ .Origin "-24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "11.4197745162"
  .Create
 End With
 End Sub
-Sub Item50()
+Sub Item137()
+With Extrude
+ .Reset
+ .Name "E4_B9_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B9", "UAD_Array:E4_B9_Slice1"
+End Sub
+Sub Item138()
+With Extrude
+ .Reset
+ .Name "E4_B9_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B9", "UAD_Array:E4_B9_Slice2"
+End Sub
+Sub Item139()
+With Extrude
+ .Reset
+ .Name "E4_B9_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.590434162291", "-0.0247487373415"
+ .LineTo "0.0247487373415", "-0.590434162291"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.590434162291", "-0.0247487373415"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B9", "UAD_Array:E4_B9_Slice3"
+End Sub
+Sub Item140()
+With Extrude
+ .Reset
+ .Name "E4_B9_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B9", "UAD_Array:E4_B9_Slice4"
+End Sub
+Sub Item141()
+With Extrude
+ .Reset
+ .Name "E4_B9_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B9", "UAD_Array:E4_B9_Slice5"
+End Sub
+Sub Item142()
+With Extrude
+ .Reset
+ .Name "E4_B9_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B9", "UAD_Array:E4_B9_Slice6"
+End Sub
+Sub Item143()
 With Extrude
  .Reset
  .Name "E4_B10"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-23.6924085502", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "-24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-5.71342279199", "6.32860569162"
+ .LineTo "-5.73817152933", "6.30385695428"
+ .LineTo "-0.0813172798365", "0.647002704786"
+ .LineTo "-0.0565685424949", "0.671751442127"
+ .LineTo "-5.71342279199", "6.32860569162"
  .Create
 End With
 End Sub
-Sub Item51()
+Sub Item144()
+With Extrude
+ .Reset
+ .Name "E4_B10_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.94565583902", "4.56083873865"
+ .LineTo "-3.97040457636", "4.53609000131"
+ .LineTo "-1.8490842328", "2.41476965775"
+ .LineTo "-1.82433549546", "2.43951839509"
+ .LineTo "-3.94565583902", "4.56083873865"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B10", "UAD_Array:E4_B10_Slice1"
+End Sub
+Sub Item145()
 With Extrude
  .Reset
  .Name "E4_B11"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "-23.6924085502", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "-24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.671751442127", "-0.0565685424949"
+ .LineTo "0.647002704786", "-0.0813172798365"
+ .LineTo "6.30385695428", "-5.73817152933"
+ .LineTo "6.32860569162", "-5.71342279199"
+ .LineTo "0.671751442127", "-0.0565685424949"
  .Create
 End With
 End Sub
-Sub Item52()
+Sub Item146()
+With Extrude
+ .Reset
+ .Name "E4_B11_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.43951839509", "-1.82433549546"
+ .LineTo "2.41476965775", "-1.8490842328"
+ .LineTo "4.53609000131", "-3.97040457636"
+ .LineTo "4.56083873865", "-3.94565583902"
+ .LineTo "2.43951839509", "-1.82433549546"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B11", "UAD_Array:E4_B11_Slice1"
+End Sub
+Sub Item147()
 With Extrude
  .Reset
  .Name "E4_B12"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.7"
  .Twist "0"
  .Taper "0"
- .Origin "-24.2828427125", "-0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.075", "17.65"
- .LineTo "4.075", "17.65"
- .LineTo "4.075", "7.9"
- .LineTo "3.775", "7.9"
- .LineTo "3.775", "0.7"
- .LineTo "5.075", "0.7"
- .LineTo "5.075", "7.9"
- .LineTo "4.775", "7.9"
- .LineTo "4.775", "18.35"
- .LineTo "-4.775", "18.35"
- .LineTo "-4.775", "6.5"
- .LineTo "-4.075", "6.5"
- .LineTo "-4.075", "17.65"
+ .Origin "-24", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "-3.65927759264", "3.09359216769"
  .Create
 End With
 End Sub
-Sub Item53()
+Sub Item148()
+With Extrude
+ .Reset
+ .Name "E4_B12_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B12", "UAD_Array:E4_B12_Slice1"
+End Sub
+Sub Item149()
+With Extrude
+ .Reset
+ .Name "E4_B12_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B12", "UAD_Array:E4_B12_Slice2"
+End Sub
+Sub Item150()
+With Extrude
+ .Reset
+ .Name "E4_B12_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.59861742086", "-3.16430284581"
+ .LineTo "2.57386868352", "-3.18905158315"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "2.59861742086", "-3.16430284581"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B12", "UAD_Array:E4_B12_Slice3"
+End Sub
+Sub Item151()
+With Extrude
+ .Reset
+ .Name "E4_B12_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B12", "UAD_Array:E4_B12_Slice4"
+End Sub
+Sub Item152()
+With Extrude
+ .Reset
+ .Name "E4_B12_Slice5"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "5.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "-24", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E4_B12", "UAD_Array:E4_B12_Slice5"
+End Sub
+Sub Item153()
 With Extrude
  .Reset
  .Name "E5_B0"
@@ -1648,7 +3689,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item54()
+Sub Item154()
 With Extrude
  .Reset
  .Name "E5_B1"
@@ -1691,7 +3732,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item55()
+Sub Item155()
 With Extrude
  .Reset
  .Name "E5_B2"
@@ -1734,7 +3775,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item56()
+Sub Item156()
 With Extrude
  .Reset
  .Name "E5_B3"
@@ -1777,7 +3818,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item57()
+Sub Item157()
 With Extrude
  .Reset
  .Name "E5_B4"
@@ -1820,215 +3861,725 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item58()
+Sub Item158()
 With Extrude
  .Reset
  .Name "E5_B5"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "3.75"
  .Twist "0"
  .Taper "0"
- .Origin "23.7171572875", "0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-15.75", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "20"
- .LineTo "0.55", "20"
- .LineTo "0.55", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
+ .Origin "24", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "-10.8540890912"
  .Create
 End With
 End Sub
-Sub Item59()
+Sub Item159()
+With Extrude
+ .Reset
+ .Name "E5_B5_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B5", "UAD_Array:E5_B5_Slice1"
+End Sub
+Sub Item160()
+With Extrude
+ .Reset
+ .Name "E5_B5_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-0.0247487373415", "-0.590434162291"
+ .LineTo "-0.590434162291", "-0.0247487373415"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B5", "UAD_Array:E5_B5_Slice2"
+End Sub
+Sub Item161()
+With Extrude
+ .Reset
+ .Name "E5_B5_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B5", "UAD_Array:E5_B5_Slice3"
+End Sub
+Sub Item162()
+With Extrude
+ .Reset
+ .Name "E5_B5_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B5", "UAD_Array:E5_B5_Slice4"
+End Sub
+Sub Item163()
+With Extrude
+ .Reset
+ .Name "E5_B5_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B5", "UAD_Array:E5_B5_Slice5"
+End Sub
+Sub Item164()
+With Extrude
+ .Reset
+ .Name "E5_B5_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B5", "UAD_Array:E5_B5_Slice6"
+End Sub
+Sub Item165()
 With Extrude
  .Reset
  .Name "E5_B6"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "23.6924085502", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-6.32860569162", "-5.71342279199"
+ .LineTo "-6.30385695428", "-5.73817152933"
+ .LineTo "-0.647002704786", "-0.0813172798365"
+ .LineTo "-0.671751442127", "-0.0565685424949"
+ .LineTo "-6.32860569162", "-5.71342279199"
  .Create
 End With
 End Sub
-Sub Item60()
+Sub Item166()
+With Extrude
+ .Reset
+ .Name "E5_B6_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-4.56083873865", "-3.94565583902"
+ .LineTo "-4.53609000131", "-3.97040457636"
+ .LineTo "-2.41476965775", "-1.8490842328"
+ .LineTo "-2.43951839509", "-1.82433549546"
+ .LineTo "-4.56083873865", "-3.94565583902"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B6", "UAD_Array:E5_B6_Slice1"
+End Sub
+Sub Item167()
 With Extrude
  .Reset
  .Name "E5_B7"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "23.6924085502", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.0565685424949", "0.671751442127"
+ .LineTo "0.0813172798365", "0.647002704786"
+ .LineTo "5.73817152933", "6.30385695428"
+ .LineTo "5.71342279199", "6.32860569162"
+ .LineTo "0.0565685424949", "0.671751442127"
  .Create
 End With
 End Sub
-Sub Item61()
+Sub Item168()
+With Extrude
+ .Reset
+ .Name "E5_B7_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "1.82433549546", "2.43951839509"
+ .LineTo "1.8490842328", "2.41476965775"
+ .LineTo "3.97040457636", "4.53609000131"
+ .LineTo "3.94565583902", "4.56083873865"
+ .LineTo "1.82433549546", "2.43951839509"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B7", "UAD_Array:E5_B7_Slice1"
+End Sub
+Sub Item169()
 With Extrude
  .Reset
  .Name "E5_B8"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.8"
  .Twist "0"
  .Taper "0"
- .Origin "24.2828427125", "-0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.55", "21.1"
- .LineTo "4.55", "21.1"
- .LineTo "4.55", "9.1"
- .LineTo "4.3", "9.1"
- .LineTo "4.3", "0.7"
- .LineTo "5.6", "0.7"
- .LineTo "5.6", "9.1"
- .LineTo "5.35", "9.1"
- .LineTo "5.35", "21.9"
- .LineTo "-5.35", "21.9"
- .LineTo "-5.35", "10"
- .LineTo "-4.55", "10"
- .LineTo "-4.55", "21.1"
+ .Origin "24", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
  .Create
 End With
 End Sub
-Sub Item62()
+Sub Item170()
+With Extrude
+ .Reset
+ .Name "E5_B8_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "-2.90974440458", "-3.52492730421"
+ .LineTo "-2.93449314192", "-3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B8", "UAD_Array:E5_B8_Slice1"
+End Sub
+Sub Item171()
+With Extrude
+ .Reset
+ .Name "E5_B8_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B8", "UAD_Array:E5_B8_Slice2"
+End Sub
+Sub Item172()
+With Extrude
+ .Reset
+ .Name "E5_B8_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "0.9"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "9.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B8", "UAD_Array:E5_B8_Slice3"
+End Sub
+Sub Item173()
+With Extrude
+ .Reset
+ .Name "E5_B8_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "8.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.32340187158", "2.75771644663"
+ .LineTo "3.34815060892", "2.73296770929"
+ .LineTo "4.26738942446", "3.65220652483"
+ .LineTo "4.24264068712", "3.67695526217"
+ .LineTo "3.32340187158", "2.75771644663"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B8", "UAD_Array:E5_B8_Slice4"
+End Sub
+Sub Item174()
 With Extrude
  .Reset
  .Name "E5_B9"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "19.75"
  .Twist "0"
  .Taper "0"
- .Origin "24.2828427125", "0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "15.75", "23.5"
- .LineTo "0.55", "23.5"
- .LineTo "0.55", "19.5"
- .LineTo "-0.55", "19.5"
- .LineTo "-0.55", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
+ .Origin "24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "11.4197745162"
  .Create
 End With
 End Sub
-Sub Item63()
+Sub Item175()
+With Extrude
+ .Reset
+ .Name "E5_B9_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B9", "UAD_Array:E5_B9_Slice1"
+End Sub
+Sub Item176()
+With Extrude
+ .Reset
+ .Name "E5_B9_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B9", "UAD_Array:E5_B9_Slice2"
+End Sub
+Sub Item177()
+With Extrude
+ .Reset
+ .Name "E5_B9_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.590434162291", "-0.0247487373415"
+ .LineTo "0.0247487373415", "-0.590434162291"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.590434162291", "-0.0247487373415"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B9", "UAD_Array:E5_B9_Slice3"
+End Sub
+Sub Item178()
+With Extrude
+ .Reset
+ .Name "E5_B9_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B9", "UAD_Array:E5_B9_Slice4"
+End Sub
+Sub Item179()
+With Extrude
+ .Reset
+ .Name "E5_B9_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B9", "UAD_Array:E5_B9_Slice5"
+End Sub
+Sub Item180()
+With Extrude
+ .Reset
+ .Name "E5_B9_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B9", "UAD_Array:E5_B9_Slice6"
+End Sub
+Sub Item181()
 With Extrude
  .Reset
  .Name "E5_B10"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "24.3075914498", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-5.71342279199", "6.32860569162"
+ .LineTo "-5.73817152933", "6.30385695428"
+ .LineTo "-0.0813172798365", "0.647002704786"
+ .LineTo "-0.0565685424949", "0.671751442127"
+ .LineTo "-5.71342279199", "6.32860569162"
  .Create
 End With
 End Sub
-Sub Item64()
+Sub Item182()
+With Extrude
+ .Reset
+ .Name "E5_B10_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.94565583902", "4.56083873865"
+ .LineTo "-3.97040457636", "4.53609000131"
+ .LineTo "-1.8490842328", "2.41476965775"
+ .LineTo "-1.82433549546", "2.43951839509"
+ .LineTo "-3.94565583902", "4.56083873865"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B10", "UAD_Array:E5_B10_Slice1"
+End Sub
+Sub Item183()
 With Extrude
  .Reset
  .Name "E5_B11"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "24.3075914498", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "24", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.671751442127", "-0.0565685424949"
+ .LineTo "0.647002704786", "-0.0813172798365"
+ .LineTo "6.30385695428", "-5.73817152933"
+ .LineTo "6.32860569162", "-5.71342279199"
+ .LineTo "0.671751442127", "-0.0565685424949"
  .Create
 End With
 End Sub
-Sub Item65()
+Sub Item184()
+With Extrude
+ .Reset
+ .Name "E5_B11_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.43951839509", "-1.82433549546"
+ .LineTo "2.41476965775", "-1.8490842328"
+ .LineTo "4.53609000131", "-3.97040457636"
+ .LineTo "4.56083873865", "-3.94565583902"
+ .LineTo "2.43951839509", "-1.82433549546"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B11", "UAD_Array:E5_B11_Slice1"
+End Sub
+Sub Item185()
 With Extrude
  .Reset
  .Name "E5_B12"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.7"
  .Twist "0"
  .Taper "0"
- .Origin "23.7171572875", "-0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.075", "17.65"
- .LineTo "4.075", "17.65"
- .LineTo "4.075", "7.9"
- .LineTo "3.775", "7.9"
- .LineTo "3.775", "0.7"
- .LineTo "5.075", "0.7"
- .LineTo "5.075", "7.9"
- .LineTo "4.775", "7.9"
- .LineTo "4.775", "18.35"
- .LineTo "-4.775", "18.35"
- .LineTo "-4.775", "6.5"
- .LineTo "-4.075", "6.5"
- .LineTo "-4.075", "17.65"
+ .Origin "24", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "-3.65927759264", "3.09359216769"
  .Create
 End With
 End Sub
-Sub Item66()
+Sub Item186()
+With Extrude
+ .Reset
+ .Name "E5_B12_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B12", "UAD_Array:E5_B12_Slice1"
+End Sub
+Sub Item187()
+With Extrude
+ .Reset
+ .Name "E5_B12_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B12", "UAD_Array:E5_B12_Slice2"
+End Sub
+Sub Item188()
+With Extrude
+ .Reset
+ .Name "E5_B12_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.59861742086", "-3.16430284581"
+ .LineTo "2.57386868352", "-3.18905158315"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "2.59861742086", "-3.16430284581"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B12", "UAD_Array:E5_B12_Slice3"
+End Sub
+Sub Item189()
+With Extrude
+ .Reset
+ .Name "E5_B12_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B12", "UAD_Array:E5_B12_Slice4"
+End Sub
+Sub Item190()
+With Extrude
+ .Reset
+ .Name "E5_B12_Slice5"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "5.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "24", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E5_B12", "UAD_Array:E5_B12_Slice5"
+End Sub
+Sub Item191()
 With Extrude
  .Reset
  .Name "E6_B0"
@@ -2049,7 +4600,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item67()
+Sub Item192()
 With Extrude
  .Reset
  .Name "E6_B1"
@@ -2092,7 +4643,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item68()
+Sub Item193()
 With Extrude
  .Reset
  .Name "E6_B2"
@@ -2135,7 +4686,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item69()
+Sub Item194()
 With Extrude
  .Reset
  .Name "E6_B3"
@@ -2178,7 +4729,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item70()
+Sub Item195()
 With Extrude
  .Reset
  .Name "E6_B4"
@@ -2221,215 +4772,725 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item71()
+Sub Item196()
 With Extrude
  .Reset
  .Name "E6_B5"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "3.75"
  .Twist "0"
  .Taper "0"
- .Origin "71.7171572875", "0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-15.75", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "20"
- .LineTo "0.55", "20"
- .LineTo "0.55", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
+ .Origin "72", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "-10.8540890912"
  .Create
 End With
 End Sub
-Sub Item72()
+Sub Item197()
+With Extrude
+ .Reset
+ .Name "E6_B5_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B5", "UAD_Array:E6_B5_Slice1"
+End Sub
+Sub Item198()
+With Extrude
+ .Reset
+ .Name "E6_B5_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-0.0247487373415", "-0.590434162291"
+ .LineTo "-0.590434162291", "-0.0247487373415"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B5", "UAD_Array:E6_B5_Slice2"
+End Sub
+Sub Item199()
+With Extrude
+ .Reset
+ .Name "E6_B5_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B5", "UAD_Array:E6_B5_Slice3"
+End Sub
+Sub Item200()
+With Extrude
+ .Reset
+ .Name "E6_B5_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B5", "UAD_Array:E6_B5_Slice4"
+End Sub
+Sub Item201()
+With Extrude
+ .Reset
+ .Name "E6_B5_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B5", "UAD_Array:E6_B5_Slice5"
+End Sub
+Sub Item202()
+With Extrude
+ .Reset
+ .Name "E6_B5_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B5", "UAD_Array:E6_B5_Slice6"
+End Sub
+Sub Item203()
 With Extrude
  .Reset
  .Name "E6_B6"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "71.6924085502", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-6.32860569162", "-5.71342279199"
+ .LineTo "-6.30385695428", "-5.73817152933"
+ .LineTo "-0.647002704786", "-0.0813172798365"
+ .LineTo "-0.671751442127", "-0.0565685424949"
+ .LineTo "-6.32860569162", "-5.71342279199"
  .Create
 End With
 End Sub
-Sub Item73()
+Sub Item204()
+With Extrude
+ .Reset
+ .Name "E6_B6_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-4.56083873865", "-3.94565583902"
+ .LineTo "-4.53609000131", "-3.97040457636"
+ .LineTo "-2.41476965775", "-1.8490842328"
+ .LineTo "-2.43951839509", "-1.82433549546"
+ .LineTo "-4.56083873865", "-3.94565583902"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B6", "UAD_Array:E6_B6_Slice1"
+End Sub
+Sub Item205()
 With Extrude
  .Reset
  .Name "E6_B7"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "71.6924085502", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.0565685424949", "0.671751442127"
+ .LineTo "0.0813172798365", "0.647002704786"
+ .LineTo "5.73817152933", "6.30385695428"
+ .LineTo "5.71342279199", "6.32860569162"
+ .LineTo "0.0565685424949", "0.671751442127"
  .Create
 End With
 End Sub
-Sub Item74()
+Sub Item206()
+With Extrude
+ .Reset
+ .Name "E6_B7_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "1.82433549546", "2.43951839509"
+ .LineTo "1.8490842328", "2.41476965775"
+ .LineTo "3.97040457636", "4.53609000131"
+ .LineTo "3.94565583902", "4.56083873865"
+ .LineTo "1.82433549546", "2.43951839509"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B7", "UAD_Array:E6_B7_Slice1"
+End Sub
+Sub Item207()
 With Extrude
  .Reset
  .Name "E6_B8"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.8"
  .Twist "0"
  .Taper "0"
- .Origin "72.2828427125", "-0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.55", "21.1"
- .LineTo "4.55", "21.1"
- .LineTo "4.55", "9.1"
- .LineTo "4.3", "9.1"
- .LineTo "4.3", "0.7"
- .LineTo "5.6", "0.7"
- .LineTo "5.6", "9.1"
- .LineTo "5.35", "9.1"
- .LineTo "5.35", "21.9"
- .LineTo "-5.35", "21.9"
- .LineTo "-5.35", "10"
- .LineTo "-4.55", "10"
- .LineTo "-4.55", "21.1"
+ .Origin "72", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
  .Create
 End With
 End Sub
-Sub Item75()
+Sub Item208()
+With Extrude
+ .Reset
+ .Name "E6_B8_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "-2.90974440458", "-3.52492730421"
+ .LineTo "-2.93449314192", "-3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B8", "UAD_Array:E6_B8_Slice1"
+End Sub
+Sub Item209()
+With Extrude
+ .Reset
+ .Name "E6_B8_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B8", "UAD_Array:E6_B8_Slice2"
+End Sub
+Sub Item210()
+With Extrude
+ .Reset
+ .Name "E6_B8_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "0.9"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "9.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B8", "UAD_Array:E6_B8_Slice3"
+End Sub
+Sub Item211()
+With Extrude
+ .Reset
+ .Name "E6_B8_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "8.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.32340187158", "2.75771644663"
+ .LineTo "3.34815060892", "2.73296770929"
+ .LineTo "4.26738942446", "3.65220652483"
+ .LineTo "4.24264068712", "3.67695526217"
+ .LineTo "3.32340187158", "2.75771644663"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B8", "UAD_Array:E6_B8_Slice4"
+End Sub
+Sub Item212()
 With Extrude
  .Reset
  .Name "E6_B9"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "19.75"
  .Twist "0"
  .Taper "0"
- .Origin "72.2828427125", "0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "15.75", "23.5"
- .LineTo "0.55", "23.5"
- .LineTo "0.55", "19.5"
- .LineTo "-0.55", "19.5"
- .LineTo "-0.55", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
+ .Origin "72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "11.4197745162"
  .Create
 End With
 End Sub
-Sub Item76()
+Sub Item213()
+With Extrude
+ .Reset
+ .Name "E6_B9_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B9", "UAD_Array:E6_B9_Slice1"
+End Sub
+Sub Item214()
+With Extrude
+ .Reset
+ .Name "E6_B9_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B9", "UAD_Array:E6_B9_Slice2"
+End Sub
+Sub Item215()
+With Extrude
+ .Reset
+ .Name "E6_B9_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.590434162291", "-0.0247487373415"
+ .LineTo "0.0247487373415", "-0.590434162291"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.590434162291", "-0.0247487373415"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B9", "UAD_Array:E6_B9_Slice3"
+End Sub
+Sub Item216()
+With Extrude
+ .Reset
+ .Name "E6_B9_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B9", "UAD_Array:E6_B9_Slice4"
+End Sub
+Sub Item217()
+With Extrude
+ .Reset
+ .Name "E6_B9_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B9", "UAD_Array:E6_B9_Slice5"
+End Sub
+Sub Item218()
+With Extrude
+ .Reset
+ .Name "E6_B9_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B9", "UAD_Array:E6_B9_Slice6"
+End Sub
+Sub Item219()
 With Extrude
  .Reset
  .Name "E6_B10"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "72.3075914498", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-5.71342279199", "6.32860569162"
+ .LineTo "-5.73817152933", "6.30385695428"
+ .LineTo "-0.0813172798365", "0.647002704786"
+ .LineTo "-0.0565685424949", "0.671751442127"
+ .LineTo "-5.71342279199", "6.32860569162"
  .Create
 End With
 End Sub
-Sub Item77()
+Sub Item220()
+With Extrude
+ .Reset
+ .Name "E6_B10_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.94565583902", "4.56083873865"
+ .LineTo "-3.97040457636", "4.53609000131"
+ .LineTo "-1.8490842328", "2.41476965775"
+ .LineTo "-1.82433549546", "2.43951839509"
+ .LineTo "-3.94565583902", "4.56083873865"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B10", "UAD_Array:E6_B10_Slice1"
+End Sub
+Sub Item221()
 With Extrude
  .Reset
  .Name "E6_B11"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "72.3075914498", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "72", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.671751442127", "-0.0565685424949"
+ .LineTo "0.647002704786", "-0.0813172798365"
+ .LineTo "6.30385695428", "-5.73817152933"
+ .LineTo "6.32860569162", "-5.71342279199"
+ .LineTo "0.671751442127", "-0.0565685424949"
  .Create
 End With
 End Sub
-Sub Item78()
+Sub Item222()
+With Extrude
+ .Reset
+ .Name "E6_B11_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.43951839509", "-1.82433549546"
+ .LineTo "2.41476965775", "-1.8490842328"
+ .LineTo "4.53609000131", "-3.97040457636"
+ .LineTo "4.56083873865", "-3.94565583902"
+ .LineTo "2.43951839509", "-1.82433549546"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B11", "UAD_Array:E6_B11_Slice1"
+End Sub
+Sub Item223()
 With Extrude
  .Reset
  .Name "E6_B12"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.7"
  .Twist "0"
  .Taper "0"
- .Origin "71.7171572875", "-0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.075", "17.65"
- .LineTo "4.075", "17.65"
- .LineTo "4.075", "7.9"
- .LineTo "3.775", "7.9"
- .LineTo "3.775", "0.7"
- .LineTo "5.075", "0.7"
- .LineTo "5.075", "7.9"
- .LineTo "4.775", "7.9"
- .LineTo "4.775", "18.35"
- .LineTo "-4.775", "18.35"
- .LineTo "-4.775", "6.5"
- .LineTo "-4.075", "6.5"
- .LineTo "-4.075", "17.65"
+ .Origin "72", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "-3.65927759264", "3.09359216769"
  .Create
 End With
 End Sub
-Sub Item79()
+Sub Item224()
+With Extrude
+ .Reset
+ .Name "E6_B12_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B12", "UAD_Array:E6_B12_Slice1"
+End Sub
+Sub Item225()
+With Extrude
+ .Reset
+ .Name "E6_B12_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B12", "UAD_Array:E6_B12_Slice2"
+End Sub
+Sub Item226()
+With Extrude
+ .Reset
+ .Name "E6_B12_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.59861742086", "-3.16430284581"
+ .LineTo "2.57386868352", "-3.18905158315"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "2.59861742086", "-3.16430284581"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B12", "UAD_Array:E6_B12_Slice3"
+End Sub
+Sub Item227()
+With Extrude
+ .Reset
+ .Name "E6_B12_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B12", "UAD_Array:E6_B12_Slice4"
+End Sub
+Sub Item228()
+With Extrude
+ .Reset
+ .Name "E6_B12_Slice5"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "5.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "72", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E6_B12", "UAD_Array:E6_B12_Slice5"
+End Sub
+Sub Item229()
 With Extrude
  .Reset
  .Name "E7_B0"
@@ -2450,7 +5511,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item80()
+Sub Item230()
 With Extrude
  .Reset
  .Name "E7_B1"
@@ -2493,7 +5554,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item81()
+Sub Item231()
 With Extrude
  .Reset
  .Name "E7_B2"
@@ -2536,7 +5597,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item82()
+Sub Item232()
 With Extrude
  .Reset
  .Name "E7_B3"
@@ -2579,7 +5640,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item83()
+Sub Item233()
 With Extrude
  .Reset
  .Name "E7_B4"
@@ -2622,215 +5683,725 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item84()
+Sub Item234()
 With Extrude
  .Reset
  .Name "E7_B5"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "3.75"
  .Twist "0"
  .Taper "0"
- .Origin "119.717157288", "0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-15.75", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "20"
- .LineTo "0.55", "20"
- .LineTo "0.55", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
+ .Origin "120", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "-10.8540890912"
  .Create
 End With
 End Sub
-Sub Item85()
+Sub Item235()
+With Extrude
+ .Reset
+ .Name "E7_B5_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B5", "UAD_Array:E7_B5_Slice1"
+End Sub
+Sub Item236()
+With Extrude
+ .Reset
+ .Name "E7_B5_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-0.0247487373415", "-0.590434162291"
+ .LineTo "-0.590434162291", "-0.0247487373415"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B5", "UAD_Array:E7_B5_Slice2"
+End Sub
+Sub Item237()
+With Extrude
+ .Reset
+ .Name "E7_B5_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B5", "UAD_Array:E7_B5_Slice3"
+End Sub
+Sub Item238()
+With Extrude
+ .Reset
+ .Name "E7_B5_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B5", "UAD_Array:E7_B5_Slice4"
+End Sub
+Sub Item239()
+With Extrude
+ .Reset
+ .Name "E7_B5_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B5", "UAD_Array:E7_B5_Slice5"
+End Sub
+Sub Item240()
+With Extrude
+ .Reset
+ .Name "E7_B5_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B5", "UAD_Array:E7_B5_Slice6"
+End Sub
+Sub Item241()
 With Extrude
  .Reset
  .Name "E7_B6"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "119.69240855", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-6.32860569162", "-5.71342279199"
+ .LineTo "-6.30385695428", "-5.73817152933"
+ .LineTo "-0.647002704786", "-0.0813172798365"
+ .LineTo "-0.671751442127", "-0.0565685424949"
+ .LineTo "-6.32860569162", "-5.71342279199"
  .Create
 End With
 End Sub
-Sub Item86()
+Sub Item242()
+With Extrude
+ .Reset
+ .Name "E7_B6_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-4.56083873865", "-3.94565583902"
+ .LineTo "-4.53609000131", "-3.97040457636"
+ .LineTo "-2.41476965775", "-1.8490842328"
+ .LineTo "-2.43951839509", "-1.82433549546"
+ .LineTo "-4.56083873865", "-3.94565583902"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B6", "UAD_Array:E7_B6_Slice1"
+End Sub
+Sub Item243()
 With Extrude
  .Reset
  .Name "E7_B7"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "119.69240855", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.0565685424949", "0.671751442127"
+ .LineTo "0.0813172798365", "0.647002704786"
+ .LineTo "5.73817152933", "6.30385695428"
+ .LineTo "5.71342279199", "6.32860569162"
+ .LineTo "0.0565685424949", "0.671751442127"
  .Create
 End With
 End Sub
-Sub Item87()
+Sub Item244()
+With Extrude
+ .Reset
+ .Name "E7_B7_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "1.82433549546", "2.43951839509"
+ .LineTo "1.8490842328", "2.41476965775"
+ .LineTo "3.97040457636", "4.53609000131"
+ .LineTo "3.94565583902", "4.56083873865"
+ .LineTo "1.82433549546", "2.43951839509"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B7", "UAD_Array:E7_B7_Slice1"
+End Sub
+Sub Item245()
 With Extrude
  .Reset
  .Name "E7_B8"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.8"
  .Twist "0"
  .Taper "0"
- .Origin "120.282842712", "-0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.55", "21.1"
- .LineTo "4.55", "21.1"
- .LineTo "4.55", "9.1"
- .LineTo "4.3", "9.1"
- .LineTo "4.3", "0.7"
- .LineTo "5.6", "0.7"
- .LineTo "5.6", "9.1"
- .LineTo "5.35", "9.1"
- .LineTo "5.35", "21.9"
- .LineTo "-5.35", "21.9"
- .LineTo "-5.35", "10"
- .LineTo "-4.55", "10"
- .LineTo "-4.55", "21.1"
+ .Origin "120", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
  .Create
 End With
 End Sub
-Sub Item88()
+Sub Item246()
+With Extrude
+ .Reset
+ .Name "E7_B8_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "-2.90974440458", "-3.52492730421"
+ .LineTo "-2.93449314192", "-3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B8", "UAD_Array:E7_B8_Slice1"
+End Sub
+Sub Item247()
+With Extrude
+ .Reset
+ .Name "E7_B8_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B8", "UAD_Array:E7_B8_Slice2"
+End Sub
+Sub Item248()
+With Extrude
+ .Reset
+ .Name "E7_B8_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "0.9"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "9.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B8", "UAD_Array:E7_B8_Slice3"
+End Sub
+Sub Item249()
+With Extrude
+ .Reset
+ .Name "E7_B8_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "8.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.32340187158", "2.75771644663"
+ .LineTo "3.34815060892", "2.73296770929"
+ .LineTo "4.26738942446", "3.65220652483"
+ .LineTo "4.24264068712", "3.67695526217"
+ .LineTo "3.32340187158", "2.75771644663"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B8", "UAD_Array:E7_B8_Slice4"
+End Sub
+Sub Item250()
 With Extrude
  .Reset
  .Name "E7_B9"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "19.75"
  .Twist "0"
  .Taper "0"
- .Origin "120.282842712", "0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "15.75", "23.5"
- .LineTo "0.55", "23.5"
- .LineTo "0.55", "19.5"
- .LineTo "-0.55", "19.5"
- .LineTo "-0.55", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
+ .Origin "120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "11.4197745162"
  .Create
 End With
 End Sub
-Sub Item89()
+Sub Item251()
+With Extrude
+ .Reset
+ .Name "E7_B9_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B9", "UAD_Array:E7_B9_Slice1"
+End Sub
+Sub Item252()
+With Extrude
+ .Reset
+ .Name "E7_B9_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B9", "UAD_Array:E7_B9_Slice2"
+End Sub
+Sub Item253()
+With Extrude
+ .Reset
+ .Name "E7_B9_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.590434162291", "-0.0247487373415"
+ .LineTo "0.0247487373415", "-0.590434162291"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.590434162291", "-0.0247487373415"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B9", "UAD_Array:E7_B9_Slice3"
+End Sub
+Sub Item254()
+With Extrude
+ .Reset
+ .Name "E7_B9_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B9", "UAD_Array:E7_B9_Slice4"
+End Sub
+Sub Item255()
+With Extrude
+ .Reset
+ .Name "E7_B9_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B9", "UAD_Array:E7_B9_Slice5"
+End Sub
+Sub Item256()
+With Extrude
+ .Reset
+ .Name "E7_B9_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B9", "UAD_Array:E7_B9_Slice6"
+End Sub
+Sub Item257()
 With Extrude
  .Reset
  .Name "E7_B10"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "120.30759145", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-5.71342279199", "6.32860569162"
+ .LineTo "-5.73817152933", "6.30385695428"
+ .LineTo "-0.0813172798365", "0.647002704786"
+ .LineTo "-0.0565685424949", "0.671751442127"
+ .LineTo "-5.71342279199", "6.32860569162"
  .Create
 End With
 End Sub
-Sub Item90()
+Sub Item258()
+With Extrude
+ .Reset
+ .Name "E7_B10_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.94565583902", "4.56083873865"
+ .LineTo "-3.97040457636", "4.53609000131"
+ .LineTo "-1.8490842328", "2.41476965775"
+ .LineTo "-1.82433549546", "2.43951839509"
+ .LineTo "-3.94565583902", "4.56083873865"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B10", "UAD_Array:E7_B10_Slice1"
+End Sub
+Sub Item259()
 With Extrude
  .Reset
  .Name "E7_B11"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "120.30759145", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "120", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.671751442127", "-0.0565685424949"
+ .LineTo "0.647002704786", "-0.0813172798365"
+ .LineTo "6.30385695428", "-5.73817152933"
+ .LineTo "6.32860569162", "-5.71342279199"
+ .LineTo "0.671751442127", "-0.0565685424949"
  .Create
 End With
 End Sub
-Sub Item91()
+Sub Item260()
+With Extrude
+ .Reset
+ .Name "E7_B11_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.43951839509", "-1.82433549546"
+ .LineTo "2.41476965775", "-1.8490842328"
+ .LineTo "4.53609000131", "-3.97040457636"
+ .LineTo "4.56083873865", "-3.94565583902"
+ .LineTo "2.43951839509", "-1.82433549546"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B11", "UAD_Array:E7_B11_Slice1"
+End Sub
+Sub Item261()
 With Extrude
  .Reset
  .Name "E7_B12"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.7"
  .Twist "0"
  .Taper "0"
- .Origin "119.717157288", "-0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.075", "17.65"
- .LineTo "4.075", "17.65"
- .LineTo "4.075", "7.9"
- .LineTo "3.775", "7.9"
- .LineTo "3.775", "0.7"
- .LineTo "5.075", "0.7"
- .LineTo "5.075", "7.9"
- .LineTo "4.775", "7.9"
- .LineTo "4.775", "18.35"
- .LineTo "-4.775", "18.35"
- .LineTo "-4.775", "6.5"
- .LineTo "-4.075", "6.5"
- .LineTo "-4.075", "17.65"
+ .Origin "120", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "-3.65927759264", "3.09359216769"
  .Create
 End With
 End Sub
-Sub Item92()
+Sub Item262()
+With Extrude
+ .Reset
+ .Name "E7_B12_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B12", "UAD_Array:E7_B12_Slice1"
+End Sub
+Sub Item263()
+With Extrude
+ .Reset
+ .Name "E7_B12_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B12", "UAD_Array:E7_B12_Slice2"
+End Sub
+Sub Item264()
+With Extrude
+ .Reset
+ .Name "E7_B12_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.59861742086", "-3.16430284581"
+ .LineTo "2.57386868352", "-3.18905158315"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "2.59861742086", "-3.16430284581"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B12", "UAD_Array:E7_B12_Slice3"
+End Sub
+Sub Item265()
+With Extrude
+ .Reset
+ .Name "E7_B12_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B12", "UAD_Array:E7_B12_Slice4"
+End Sub
+Sub Item266()
+With Extrude
+ .Reset
+ .Name "E7_B12_Slice5"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "5.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "120", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E7_B12", "UAD_Array:E7_B12_Slice5"
+End Sub
+Sub Item267()
 With Extrude
  .Reset
  .Name "E8_B0"
@@ -2851,7 +6422,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item93()
+Sub Item268()
 With Extrude
  .Reset
  .Name "E8_B1"
@@ -2894,7 +6465,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item94()
+Sub Item269()
 With Extrude
  .Reset
  .Name "E8_B2"
@@ -2937,7 +6508,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item95()
+Sub Item270()
 With Extrude
  .Reset
  .Name "E8_B3"
@@ -2980,7 +6551,7 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item96()
+Sub Item271()
 With Extrude
  .Reset
  .Name "E8_B4"
@@ -3023,215 +6594,725 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item97()
+Sub Item272()
 With Extrude
  .Reset
  .Name "E8_B5"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "3.75"
  .Twist "0"
  .Taper "0"
- .Origin "167.717157288", "0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-15.75", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "20"
- .LineTo "0.55", "20"
- .LineTo "0.55", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
+ .Origin "168", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "-10.8540890912"
  .Create
 End With
 End Sub
-Sub Item98()
+Sub Item273()
+With Extrude
+ .Reset
+ .Name "E8_B5_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B5", "UAD_Array:E8_B5_Slice1"
+End Sub
+Sub Item274()
+With Extrude
+ .Reset
+ .Name "E8_B5_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-0.0247487373415", "-0.590434162291"
+ .LineTo "-0.590434162291", "-0.0247487373415"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B5", "UAD_Array:E8_B5_Slice2"
+End Sub
+Sub Item275()
+With Extrude
+ .Reset
+ .Name "E8_B5_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "-11.4197745162"
+ .LineTo "-6.50353590567e-18", "-0.565685424949"
+ .LineTo "-0.565685424949", "-6.50353590567e-18"
+ .LineTo "-11.4197745162", "-10.8540890912"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B5", "UAD_Array:E8_B5_Slice3"
+End Sub
+Sub Item276()
+With Extrude
+ .Reset
+ .Name "E8_B5_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "18.35"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B5", "UAD_Array:E8_B5_Slice4"
+End Sub
+Sub Item277()
+With Extrude
+ .Reset
+ .Name "E8_B5_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.7"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B5", "UAD_Array:E8_B5_Slice5"
+End Sub
+Sub Item278()
+With Extrude
+ .Reset
+ .Name "E8_B5_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "17.65"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "6.50353590567e-18", "0.565685424949"
+ .LineTo "0.565685424949", "6.50353590567e-18"
+ .LineTo "11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "11.4197745162"
+ .LineTo "6.50353590567e-18", "0.565685424949"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B5", "UAD_Array:E8_B5_Slice6"
+End Sub
+Sub Item279()
 With Extrude
  .Reset
  .Name "E8_B6"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "167.69240855", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-6.32860569162", "-5.71342279199"
+ .LineTo "-6.30385695428", "-5.73817152933"
+ .LineTo "-0.647002704786", "-0.0813172798365"
+ .LineTo "-0.671751442127", "-0.0565685424949"
+ .LineTo "-6.32860569162", "-5.71342279199"
  .Create
 End With
 End Sub
-Sub Item99()
+Sub Item280()
+With Extrude
+ .Reset
+ .Name "E8_B6_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-4.56083873865", "-3.94565583902"
+ .LineTo "-4.53609000131", "-3.97040457636"
+ .LineTo "-2.41476965775", "-1.8490842328"
+ .LineTo "-2.43951839509", "-1.82433549546"
+ .LineTo "-4.56083873865", "-3.94565583902"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B6", "UAD_Array:E8_B6_Slice1"
+End Sub
+Sub Item281()
 With Extrude
  .Reset
  .Name "E8_B7"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "167.69240855", "0.307591449816", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.0565685424949", "0.671751442127"
+ .LineTo "0.0813172798365", "0.647002704786"
+ .LineTo "5.73817152933", "6.30385695428"
+ .LineTo "5.71342279199", "6.32860569162"
+ .LineTo "0.0565685424949", "0.671751442127"
  .Create
 End With
 End Sub
-Sub Item100()
+Sub Item282()
+With Extrude
+ .Reset
+ .Name "E8_B7_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "1.82433549546", "2.43951839509"
+ .LineTo "1.8490842328", "2.41476965775"
+ .LineTo "3.97040457636", "4.53609000131"
+ .LineTo "3.94565583902", "4.56083873865"
+ .LineTo "1.82433549546", "2.43951839509"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B7", "UAD_Array:E8_B7_Slice1"
+End Sub
+Sub Item283()
 With Extrude
  .Reset
  .Name "E8_B8"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.8"
  .Twist "0"
  .Taper "0"
- .Origin "168.282842712", "-0.282842712475", "0"
- .Uvector "0.707106781187", "0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.55", "21.1"
- .LineTo "4.55", "21.1"
- .LineTo "4.55", "9.1"
- .LineTo "4.3", "9.1"
- .LineTo "4.3", "0.7"
- .LineTo "5.6", "0.7"
- .LineTo "5.6", "9.1"
- .LineTo "5.35", "9.1"
- .LineTo "5.35", "21.9"
- .LineTo "-5.35", "21.9"
- .LineTo "-5.35", "10"
- .LineTo "-4.55", "10"
- .LineTo "-4.55", "21.1"
+ .Origin "168", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
  .Create
 End With
 End Sub
-Sub Item101()
+Sub Item284()
+With Extrude
+ .Reset
+ .Name "E8_B8_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.50017856687", "-4.06586399182"
+ .LineTo "-3.47542982953", "-4.09061272916"
+ .LineTo "-2.90974440458", "-3.52492730421"
+ .LineTo "-2.93449314192", "-3.50017856687"
+ .LineTo "-3.50017856687", "-4.06586399182"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B8", "UAD_Array:E8_B8_Slice1"
+End Sub
+Sub Item285()
+With Extrude
+ .Reset
+ .Name "E8_B8_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "11.1"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "10"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B8", "UAD_Array:E8_B8_Slice2"
+End Sub
+Sub Item286()
+With Extrude
+ .Reset
+ .Name "E8_B8_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "0.9"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "9.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.50017856687", "2.93449314192"
+ .LineTo "3.52492730421", "2.90974440458"
+ .LineTo "4.09061272916", "3.47542982953"
+ .LineTo "4.06586399182", "3.50017856687"
+ .LineTo "3.50017856687", "2.93449314192"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B8", "UAD_Array:E8_B8_Slice3"
+End Sub
+Sub Item287()
+With Extrude
+ .Reset
+ .Name "E8_B8_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "8.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "3.32340187158", "2.75771644663"
+ .LineTo "3.34815060892", "2.73296770929"
+ .LineTo "4.26738942446", "3.65220652483"
+ .LineTo "4.24264068712", "3.67695526217"
+ .LineTo "3.32340187158", "2.75771644663"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B8", "UAD_Array:E8_B8_Slice4"
+End Sub
+Sub Item288()
 With Extrude
  .Reset
  .Name "E8_B9"
  .Component "UAD_Array"
  .Material "UAD_PDF_Dielectric"
  .Mode "Pointlist"
- .Height "0.8"
+ .Height "19.75"
  .Twist "0"
  .Taper "0"
- .Origin "168.282842712", "0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "15.75", "23.5"
- .LineTo "0.55", "23.5"
- .LineTo "0.55", "19.5"
- .LineTo "-0.55", "19.5"
- .LineTo "-0.55", "23.5"
- .LineTo "-15.75", "23.5"
- .LineTo "-15.75", "0"
- .LineTo "15.75", "0"
- .LineTo "15.75", "23.5"
+ .Origin "168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "-10.8540890912", "11.4197745162"
  .Create
 End With
 End Sub
-Sub Item102()
+Sub Item289()
+With Extrude
+ .Reset
+ .Name "E8_B9_Slice1"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B9", "UAD_Array:E8_B9_Slice1"
+End Sub
+Sub Item290()
+With Extrude
+ .Reset
+ .Name "E8_B9_Slice2"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.35"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "19.75"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B9", "UAD_Array:E8_B9_Slice2"
+End Sub
+Sub Item291()
+With Extrude
+ .Reset
+ .Name "E8_B9_Slice3"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.590434162291", "-0.0247487373415"
+ .LineTo "0.0247487373415", "-0.590434162291"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.590434162291", "-0.0247487373415"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B9", "UAD_Array:E8_B9_Slice3"
+End Sub
+Sub Item292()
+With Extrude
+ .Reset
+ .Name "E8_B9_Slice4"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "0.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "21.1"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B9", "UAD_Array:E8_B9_Slice4"
+End Sub
+Sub Item293()
+With Extrude
+ .Reset
+ .Name "E8_B9_Slice5"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-10.8540890912", "11.4197745162"
+ .LineTo "-11.4197745162", "10.8540890912"
+ .LineTo "-0.565685424949", "6.50353590567e-18"
+ .LineTo "-6.50353590567e-18", "0.565685424949"
+ .LineTo "-10.8540890912", "11.4197745162"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B9", "UAD_Array:E8_B9_Slice5"
+End Sub
+Sub Item294()
+With Extrude
+ .Reset
+ .Name "E8_B9_Slice6"
+ .Component "UAD_Array"
+ .Material "UAD_PDF_Dielectric"
+ .Mode "Pointlist"
+ .Height "1.6"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "21.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.565685424949", "-6.50353590567e-18"
+ .LineTo "6.50353590567e-18", "-0.565685424949"
+ .LineTo "10.8540890912", "-11.4197745162"
+ .LineTo "11.4197745162", "-10.8540890912"
+ .LineTo "0.565685424949", "-6.50353590567e-18"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B9", "UAD_Array:E8_B9_Slice6"
+End Sub
+Sub Item295()
 With Extrude
  .Reset
  .Name "E8_B10"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "168.30759145", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-8.55", "22"
- .LineTo "-8.55", "0"
- .LineTo "-0.55", "0"
- .LineTo "-0.55", "22"
- .LineTo "-3.05", "22"
- .LineTo "-3.05", "23.5"
- .LineTo "-6.05", "23.5"
- .LineTo "-6.05", "22"
- .LineTo "-8.55", "22"
+ .Origin "168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-5.71342279199", "6.32860569162"
+ .LineTo "-5.73817152933", "6.30385695428"
+ .LineTo "-0.0813172798365", "0.647002704786"
+ .LineTo "-0.0565685424949", "0.671751442127"
+ .LineTo "-5.71342279199", "6.32860569162"
  .Create
 End With
 End Sub
-Sub Item103()
+Sub Item296()
+With Extrude
+ .Reset
+ .Name "E8_B10_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.94565583902", "4.56083873865"
+ .LineTo "-3.97040457636", "4.53609000131"
+ .LineTo "-1.8490842328", "2.41476965775"
+ .LineTo "-1.82433549546", "2.43951839509"
+ .LineTo "-3.94565583902", "4.56083873865"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B10", "UAD_Array:E8_B10_Slice1"
+End Sub
+Sub Item297()
 With Extrude
  .Reset
  .Name "E8_B11"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "22"
  .Twist "0"
  .Taper "0"
- .Origin "168.30759145", "0.307591449816", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "8.55", "22"
- .LineTo "6.05", "22"
- .LineTo "6.05", "23.5"
- .LineTo "3.05", "23.5"
- .LineTo "3.05", "22"
- .LineTo "0.55", "22"
- .LineTo "0.55", "0"
- .LineTo "8.55", "0"
- .LineTo "8.55", "22"
+ .Origin "168", "0", "0"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "0.671751442127", "-0.0565685424949"
+ .LineTo "0.647002704786", "-0.0813172798365"
+ .LineTo "6.30385695428", "-5.73817152933"
+ .LineTo "6.32860569162", "-5.71342279199"
+ .LineTo "0.671751442127", "-0.0565685424949"
  .Create
 End With
 End Sub
-Sub Item104()
+Sub Item298()
+With Extrude
+ .Reset
+ .Name "E8_B11_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.5"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "22"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.43951839509", "-1.82433549546"
+ .LineTo "2.41476965775", "-1.8490842328"
+ .LineTo "4.53609000131", "-3.97040457636"
+ .LineTo "4.56083873865", "-3.94565583902"
+ .LineTo "2.43951839509", "-1.82433549546"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B11", "UAD_Array:E8_B11_Slice1"
+End Sub
+Sub Item299()
 With Extrude
  .Reset
  .Name "E8_B12"
  .Component "UAD_Array"
  .Material "PEC"
  .Mode "Pointlist"
- .Height "0.035"
+ .Height "0.7"
  .Twist "0"
  .Taper "0"
- .Origin "167.717157288", "-0.282842712475", "0"
- .Uvector "0.707106781187", "-0.707106781187", "0"
- .Vvector "0", "0", "1"
- .Point "-4.075", "17.65"
- .LineTo "4.075", "17.65"
- .LineTo "4.075", "7.9"
- .LineTo "3.775", "7.9"
- .LineTo "3.775", "0.7"
- .LineTo "5.075", "0.7"
- .LineTo "5.075", "7.9"
- .LineTo "4.775", "7.9"
- .LineTo "4.775", "18.35"
- .LineTo "-4.775", "18.35"
- .LineTo "-4.775", "6.5"
- .LineTo "-4.075", "6.5"
- .LineTo "-4.075", "17.65"
+ .Origin "168", "0", "17.65"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "-3.65927759264", "3.09359216769"
  .Create
 End With
 End Sub
-Sub Item105()
+Sub Item300()
+With Extrude
+ .Reset
+ .Name "E8_B12_Slice1"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B12", "UAD_Array:E8_B12_Slice1"
+End Sub
+Sub Item301()
+With Extrude
+ .Reset
+ .Name "E8_B12_Slice2"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "-3.65927759264", "3.09359216769"
+ .LineTo "-3.68402632998", "3.06884343035"
+ .LineTo "-3.18905158315", "2.57386868352"
+ .LineTo "-3.16430284581", "2.59861742086"
+ .LineTo "-3.65927759264", "3.09359216769"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B12", "UAD_Array:E8_B12_Slice2"
+End Sub
+Sub Item302()
+With Extrude
+ .Reset
+ .Name "E8_B12_Slice3"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "9.75"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "7.9"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.59861742086", "-3.16430284581"
+ .LineTo "2.57386868352", "-3.18905158315"
+ .LineTo "3.06884343035", "-3.68402632998"
+ .LineTo "3.09359216769", "-3.65927759264"
+ .LineTo "2.59861742086", "-3.16430284581"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B12", "UAD_Array:E8_B12_Slice3"
+End Sub
+Sub Item303()
+With Extrude
+ .Reset
+ .Name "E8_B12_Slice4"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "1.4"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "6.5"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B12", "UAD_Array:E8_B12_Slice4"
+End Sub
+Sub Item304()
+With Extrude
+ .Reset
+ .Name "E8_B12_Slice5"
+ .Component "UAD_Array"
+ .Material "PEC"
+ .Mode "Pointlist"
+ .Height "5.8"
+ .Twist "0"
+ .Taper "0"
+ .Origin "168", "0", "0.7"
+ .Uvector "1", "0", "0"
+ .Vvector "0", "1", "0"
+ .Point "2.3864853865", "-2.95217081145"
+ .LineTo "2.36173664916", "-2.9769195488"
+ .LineTo "3.28097546471", "-3.89615836434"
+ .LineTo "3.30572420205", "-3.871409627"
+ .LineTo "2.3864853865", "-2.95217081145"
+ .Create
+End With
+Solid.Add "UAD_Array:E8_B12", "UAD_Array:E8_B12_Slice5"
+End Sub
+Sub Item305()
 With Extrude
  .Reset
  .Name "Reflector_0"
@@ -3252,13 +7333,13 @@ With Extrude
  .Create
 End With
 End Sub
-Sub Item106()
+Sub Item306()
 ChangeSolverType "HF Time Domain"
 End Sub
-Sub Item107()
+Sub Item307()
 Solver.FrequencyRange "3.2", "5.2"
 End Sub
-Sub Item108()
+Sub Item308()
 With Boundary
     .Xmin "expanded open"
     .Xmax "expanded open"
@@ -3268,7 +7349,7 @@ With Boundary
     .Zmax "expanded open"
 End With
 End Sub
-Sub Item109()
+Sub Item309()
 With DiscretePort
     .Reset
     .PortNumber "1"
@@ -3281,7 +7362,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item110()
+Sub Item310()
 With DiscretePort
     .Reset
     .PortNumber "2"
@@ -3294,7 +7375,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item111()
+Sub Item311()
 With DiscretePort
     .Reset
     .PortNumber "3"
@@ -3307,7 +7388,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item112()
+Sub Item312()
 With DiscretePort
     .Reset
     .PortNumber "4"
@@ -3320,7 +7401,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item113()
+Sub Item313()
 With DiscretePort
     .Reset
     .PortNumber "5"
@@ -3333,7 +7414,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item114()
+Sub Item314()
 With DiscretePort
     .Reset
     .PortNumber "6"
@@ -3346,7 +7427,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item115()
+Sub Item315()
 With DiscretePort
     .Reset
     .PortNumber "7"
@@ -3359,7 +7440,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item116()
+Sub Item316()
 With DiscretePort
     .Reset
     .PortNumber "8"
@@ -3372,7 +7453,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item117()
+Sub Item317()
 With DiscretePort
     .Reset
     .PortNumber "9"
@@ -3385,7 +7466,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item118()
+Sub Item318()
 With DiscretePort
     .Reset
     .PortNumber "10"
@@ -3398,7 +7479,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item119()
+Sub Item319()
 With DiscretePort
     .Reset
     .PortNumber "11"
@@ -3411,7 +7492,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item120()
+Sub Item320()
 With DiscretePort
     .Reset
     .PortNumber "12"
@@ -3424,7 +7505,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item121()
+Sub Item321()
 With DiscretePort
     .Reset
     .PortNumber "13"
@@ -3437,7 +7518,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item122()
+Sub Item322()
 With DiscretePort
     .Reset
     .PortNumber "14"
@@ -3450,7 +7531,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item123()
+Sub Item323()
 With DiscretePort
     .Reset
     .PortNumber "15"
@@ -3463,7 +7544,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item124()
+Sub Item324()
 With DiscretePort
     .Reset
     .PortNumber "16"
@@ -3476,7 +7557,7 @@ With DiscretePort
     .Create
 End With
 End Sub
-Sub Item125()
+Sub Item325()
 With Monitor
     .Reset
     .Name "farfield (f=3.59)"
@@ -3487,7 +7568,7 @@ With Monitor
     .Create
 End With
 End Sub
-Sub Item126()
+Sub Item326()
 With Monitor
     .Reset
     .Name "farfield (f=4.215)"
@@ -3498,7 +7579,7 @@ With Monitor
     .Create
 End With
 End Sub
-Sub Item127()
+Sub Item327()
 With Monitor
     .Reset
     .Name "farfield (f=4.875)"
@@ -3509,7 +7590,7 @@ With Monitor
     .Create
 End With
 End Sub
-Sub Item128()
+Sub Item328()
 With Solver
  .CalculationType "TD-S"
  .StimulationPort "All"
@@ -3646,4 +7727,206 @@ Call Item125
 Call Item126
 Call Item127
 Call Item128
+Call Item129
+Call Item130
+Call Item131
+Call Item132
+Call Item133
+Call Item134
+Call Item135
+Call Item136
+Call Item137
+Call Item138
+Call Item139
+Call Item140
+Call Item141
+Call Item142
+Call Item143
+Call Item144
+Call Item145
+Call Item146
+Call Item147
+Call Item148
+Call Item149
+Call Item150
+Call Item151
+Call Item152
+Call Item153
+Call Item154
+Call Item155
+Call Item156
+Call Item157
+Call Item158
+Call Item159
+Call Item160
+Call Item161
+Call Item162
+Call Item163
+Call Item164
+Call Item165
+Call Item166
+Call Item167
+Call Item168
+Call Item169
+Call Item170
+Call Item171
+Call Item172
+Call Item173
+Call Item174
+Call Item175
+Call Item176
+Call Item177
+Call Item178
+Call Item179
+Call Item180
+Call Item181
+Call Item182
+Call Item183
+Call Item184
+Call Item185
+Call Item186
+Call Item187
+Call Item188
+Call Item189
+Call Item190
+Call Item191
+Call Item192
+Call Item193
+Call Item194
+Call Item195
+Call Item196
+Call Item197
+Call Item198
+Call Item199
+End Sub
+Sub Batch200()
+Call Item200
+Call Item201
+Call Item202
+Call Item203
+Call Item204
+Call Item205
+Call Item206
+Call Item207
+Call Item208
+Call Item209
+Call Item210
+Call Item211
+Call Item212
+Call Item213
+Call Item214
+Call Item215
+Call Item216
+Call Item217
+Call Item218
+Call Item219
+Call Item220
+Call Item221
+Call Item222
+Call Item223
+Call Item224
+Call Item225
+Call Item226
+Call Item227
+Call Item228
+Call Item229
+Call Item230
+Call Item231
+Call Item232
+Call Item233
+Call Item234
+Call Item235
+Call Item236
+Call Item237
+Call Item238
+Call Item239
+Call Item240
+Call Item241
+Call Item242
+Call Item243
+Call Item244
+Call Item245
+Call Item246
+Call Item247
+Call Item248
+Call Item249
+Call Item250
+Call Item251
+Call Item252
+Call Item253
+Call Item254
+Call Item255
+Call Item256
+Call Item257
+Call Item258
+Call Item259
+Call Item260
+Call Item261
+Call Item262
+Call Item263
+Call Item264
+Call Item265
+Call Item266
+Call Item267
+Call Item268
+Call Item269
+Call Item270
+Call Item271
+Call Item272
+Call Item273
+Call Item274
+Call Item275
+Call Item276
+Call Item277
+Call Item278
+Call Item279
+Call Item280
+Call Item281
+Call Item282
+Call Item283
+Call Item284
+Call Item285
+Call Item286
+Call Item287
+Call Item288
+Call Item289
+Call Item290
+Call Item291
+Call Item292
+Call Item293
+Call Item294
+Call Item295
+Call Item296
+Call Item297
+Call Item298
+Call Item299
+Call Item300
+Call Item301
+Call Item302
+Call Item303
+Call Item304
+Call Item305
+Call Item306
+Call Item307
+Call Item308
+Call Item309
+Call Item310
+Call Item311
+Call Item312
+Call Item313
+Call Item314
+Call Item315
+Call Item316
+Call Item317
+Call Item318
+Call Item319
+Call Item320
+Call Item321
+Call Item322
+Call Item323
+Call Item324
+Call Item325
+Call Item326
+Call Item327
+Call Item328
 End Sub

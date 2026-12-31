@@ -36,7 +36,7 @@ class FractalPro(QDialog):
     def __init__(self, host):
         super().__init__(host)
         self.host = host
-        self.setWindowTitle(_vi("UAD 1.8.5   •   Fractal Antenna Designer Pro"))
+        self.setWindowTitle(_vi("UAD 1.9.4   •   Fractal Antenna Designer Pro"))
         self.resize(1170, 740)
         self.snapshot = None
         self.loading = True

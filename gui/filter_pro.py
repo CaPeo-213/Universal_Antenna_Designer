@@ -65,7 +65,7 @@ def graph(canvas, p, data):
 class ProDialog(QDialog):
     def __init__(self, parent, p, stages):
         super().__init__(parent)
-        self.setWindowTitle(_vi("UAD 1.8.5   •   RF Filter Designer Pro"))
+        self.setWindowTitle(_vi("UAD 1.9.4   •   RF Filter Designer Pro"))
         self.resize(1190, 770)
         self.p, self.stages = dict(p), list(stages)
         self.library = pro.catalog()

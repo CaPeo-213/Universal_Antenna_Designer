@@ -50,7 +50,7 @@ class Spec:
 
 def line(width, er, h, t):
     """Hammerstad-Jensen including finite thickness."""
-    if not (width > 0 and h > 0 and er > 1 and t >= 0):
+    if not (width > 0 and h > 0 and er >= 1 and t >= 0):
         raise ValueError("Sai thông số đường truyền")
     u = width / h
     tau = t / h

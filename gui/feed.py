@@ -21,7 +21,7 @@ class Designer(QDialog):
         super().__init__(host)
         self.host=host
         self.root=Path(host.project_dir)
-        self.setWindowTitle("UAD 1.8.5   •   Mạng cấp phân cực kép 1 × 8")
+        self.setWindowTitle("UAD 1.9.4   •   Mạng cấp phân cực kép 1 × 8")
         self.resize(1180,755)
         layout=QVBoxLayout(self)
         head=QLabel("  P45  /  M45     •     Hai mạng chia chữ T đồng pha, đều công suất     •     Không áp dụng pha và taper của bảng AF")
@@ -38,6 +38,7 @@ class Designer(QDialog):
         body.addWidget(scroll)
         self.fields={}
         self.busy=True
+        from gui.rf_materials import PCB
         for k,label in dict(pitch="Bước phần tử",rx="Reflector X",ry="Reflector Y",**LABELS).items():
             if k in ('pitch','f','inlet','width'):
                 h=QLabel(dict(pitch="01   Mảng và reflector • mm",f="02   Vật liệu và PCB • mm",inlet="03   Định tuyến • mm",width="04   Vi dải • mm  (0 = tự tính)")[k])
@@ -51,6 +52,8 @@ class Designer(QDialog):
             w.valueChanged.connect(self.refresh)
             self.fields[k]=w
             form.addRow(label,w)
+            if k=='loss':
+                self.materials=PCB(form,self.fields,self.refresh)
         tabs=QTabWidget()
         body.addWidget(tabs,1)
         self.canvases=[]
@@ -99,7 +102,9 @@ class Designer(QDialog):
         self.base=a
         self.busy=True
         for k,v in dict(pitch=a.xyz[1,0]-a.xyz[0,0],rx=self.station.reflector_x,ry=self.station.reflector_y,**asdict(p)).items():
-            self.fields[k].setValue(v)
+            if k in self.fields:
+                self.fields[k].setValue(v)
+        self.materials.restore(p)
         self.busy=False
         self.refresh()
 
@@ -115,7 +120,7 @@ class Designer(QDialog):
             values={k:w.value() for k,w in self.fields.items()}
             d=feed.replace(self.station,reflector_x=values.pop("rx"),reflector_y=values.pop("ry"))
             dx=values.pop("pitch")
-            p=feed.Feed(**values)
+            p=feed.Feed(**values,**self.materials.values())
             a=model.build(dict(self.base.settings,dx=dx,unit="mm",frequency=p.f,ohms=p.z,
                 theta=0,phi=0,taper="Uniform"),2)
             e=d.element()

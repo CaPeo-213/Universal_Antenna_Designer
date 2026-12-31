@@ -1,0 +1,22 @@
+{
+  "format": "uad-coupler-186",
+  "design": {
+    "kind": "wilkinson",
+    "f": 4.2,
+    "z": 50,
+    "er": 3.55,
+    "loss": 0.0027,
+    "h": 0.508,
+    "t": 0.035,
+    "metal": "Copper",
+    "lead": 6,
+    "margin": 3,
+    "width": 0,
+    "arm": 0,
+    "length": 0,
+    "span": 0,
+    "gap": 0.25,
+    "delay": 0,
+    "resistance": 0
+  }
+}

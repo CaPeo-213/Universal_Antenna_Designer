@@ -1,0 +1,37 @@
+{
+  "format": "uad-rf-187",
+  "design": {
+    "rows": [
+      [
+        "SL",
+        3.3,
+        0
+      ],
+      [
+        "PC",
+        2.7,
+        0
+      ],
+      [
+        "SL",
+        3.3,
+        0
+      ]
+    ],
+    "low": 0.1,
+    "high": 6,
+    "points": 601,
+    "z": 50,
+    "er": 3.55,
+    "loss": 0.0027,
+    "h": 0.508,
+    "t": 0.035,
+    "metal": "Copper",
+    "width": 0,
+    "lead": 3,
+    "pad": 1,
+    "gap": 0.6,
+    "margin": 3,
+    "include_pads": true
+  }
+}

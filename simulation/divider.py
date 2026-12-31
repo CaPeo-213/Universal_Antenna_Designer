@@ -37,10 +37,12 @@ class Divider:
     wm3:float=0
     lm3:float=0
 
+    metal: str="Copper"
+
     def design(self):
-        if any(type(x) not in (float,int) or not math.isfinite(x) or not 0<=x<=5000 for x in asdict(self).values()):
+        if any(type(x) not in (float,int) or not math.isfinite(x) or not 0<=x<=5000 for k,x in asdict(self).items() if k!="metal"):
             raise ValueError("Thông số không hợp lệ.")
-        if not (0.1<=self.f<=60 and 5<=self.share<=95 and 10<=self.z<=150 and 1<self.er<=30
+        if not (0.1<=self.f<=60 and 5<=self.share<=95 and 10<=self.z<=150 and 1<=self.er<=30
                 and self.loss<1 and min(self.lead,self.h,self.t,self.pitch,self.margin)>.001):
             raise ValueError("Kiểm tra f, Z, vật liệu và công suất P2 từ 5 đến 95%.")
         k=math.sqrt((100-self.share)/self.share)
@@ -117,7 +119,7 @@ class Divider:
     def plan(self):
         board,copper,pads,ports=self.layout()
         _,res=self.design()
-        metal,block=metal_block("Wilkinson","Copper")
+        metal,block=metal_block("Wilkinson",self.metal)
         steps=[("Materials",material(dict(epsilon_r=self.er,tan_delta=self.loss,frequency_ghz=self.f))+'\n'+block)]
         for name,poly,z,height,medium in [('Ground',board,-self.t,self.t,metal),
                 ('Board',board,0,self.h,'UAD_PDF_Dielectric'),('Divider',copper,self.h,self.t,metal)]:

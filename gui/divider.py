@@ -22,7 +22,7 @@ class Designer(QDialog):
         super().__init__(host)
         self.host=host
         self.root=Path(host.project_dir)
-        self.setWindowTitle("UAD 1.8.5   •   Wilkinson Power Divider")
+        self.setWindowTitle("UAD 1.9.4   •   Wilkinson Power Divider")
         self.resize(1160,770)
         layout=QVBoxLayout(self)
         head=QLabel("  WILKINSON     /     P1 vào   •   P2 và P3 ra   •   Hai đoạn phối hợp tải   •   Kích thước mm")
@@ -40,6 +40,7 @@ class Designer(QDialog):
         self.fields={}
         self.busy=True
         self.measured=None
+        from gui.rf_materials import PCB
         for k,label in LABELS.items():
             if k in ('f','lead','resistor'):
                 h=QLabel(dict(f="01   Tỷ lệ chia và vật liệu",lead="02   PCB và cổng",resistor="03   Tinh chỉnh • 0 = tự tính")[k])
@@ -55,6 +56,8 @@ class Designer(QDialog):
             w.valueChanged.connect(self.refresh)
             self.fields[k]=w
             form.addRow(label,w)
+            if k=='loss':
+                self.materials=PCB(form,self.fields,self.refresh)
         self.tabs=QTabWidget()
         body.addWidget(self.tabs,1)
         self.canvases=[]
@@ -96,13 +99,15 @@ class Designer(QDialog):
     def restore(self,d):
         self.busy=True
         for k,v in asdict(d).items():
-            self.fields[k].setValue(v)
+            if k in self.fields:
+                self.fields[k].setValue(v)
+        self.materials.restore(d)
         self.busy=False
         self.refresh()
 
     def preset(self,pct):
         self.restore(Divider(**{k:w.value() for k,w in self.fields.items()
-                                 if k in ('f','z','er','loss','h','t','lead','pitch','margin')},share=pct))
+                                 if k in ('f','z','er','loss','h','t','lead','pitch','margin')},share=pct,**self.materials.values()))
 
     def refresh(self,*args):
         if self.busy:
@@ -113,7 +118,7 @@ class Designer(QDialog):
             canvas.figure.clear()
             canvas.draw_idle()
         try:
-            d=Divider(**{k:w.value() for k,w in self.fields.items()})
+            d=Divider(**{k:w.value() for k,w in self.fields.items()},**self.materials.values())
             board,cu,pads,ports=d.layout()
             sections,r=d.design()
             f,s=d.response()

@@ -54,7 +54,7 @@ def spin(v, a, b, n=3):
 class TuneDialog(QDialog):
     def __init__(self, parent, d):
         super().__init__(parent)
-        self.setWindowTitle(_vi("UAD 1.8.5    •    CST Filter Optimizer"))
+        self.setWindowTitle(_vi("UAD 1.9.4    •    CST Filter Optimizer"))
         self.resize(1210, 760)
         self.chosen = self.root = self.best = None
         self.busy = False

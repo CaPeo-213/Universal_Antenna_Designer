@@ -63,6 +63,7 @@ class Job:
     exit_code: object = None
     note: str = ""
     run_id: str = ""
+    priority: int = 0
 
 
 class Queue:
@@ -175,8 +176,15 @@ class Queue:
     def find(self, key):
         return next(j for j in self.jobs if j.id == key)
 
+    def prioritize(self,key,level):
+        job=self.find(key)
+        if self.active or self.enabled or job.status!='queued' or type(level)!=int or level not in (-1,0,1):
+            raise ValueError('Tạm dừng để đổi ưu tiên của lượt chờ.')
+        job.priority=level
+        self.save()
+
     def next(self):
-        return next((j for j in self.jobs if j.status == "queued"), None)
+        return max((j for j in self.jobs if j.status == "queued"),key=lambda j:j.priority,default=None)
 
     def start(self):
         if any(j.status == "unresolved" for j in self.jobs):

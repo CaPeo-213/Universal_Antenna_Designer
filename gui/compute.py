@@ -55,7 +55,7 @@ class ComputeDialog(QDialog):
     def __init__(self, host):
         super().__init__(host)
         self.root = host.project_dir
-        self.setWindowTitle("UAD 1.8.5 • Cấu hình GPU toàn hệ thống")
+        self.setWindowTitle("UAD 1.9.4 • Cấu hình GPU toàn hệ thống")
         self.resize(690, 440)
         layout = QVBoxLayout(self)
         info = QLabel("CUDA/CuPy tính đáp ứng LC, RLC, Monte Carlo, phối hợp trở kháng, vi dải và hệ số mảng. "

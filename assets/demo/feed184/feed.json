@@ -2,7 +2,7 @@
   "format": "uad-feed-184",
   "array": {
     "format": "uad-array-1",
-    "version": "1.8.4",
+    "version": "1.8.7.1",
     "element": "station183",
     "source": {
       "shape": "E-slot",
@@ -23,7 +23,7 @@
       "loss": 0.02,
       "wing": 8,
       "tab": 3,
-      "slot": 1.1,
+      "slot": 0,
       "span1": 9.9,
       "span2": 8.85,
       "trace1": 0.8,
@@ -33,8 +33,20 @@
       "reflector_x": 436.0,
       "reflector_y": 100.0,
       "thickness": 1,
-      "wall": 0
+      "wall": 0,
+      "auto_cut": false,
+      "tongue": 1.6,
+      "clearance": 0.08,
+      "protrude": 0.5,
+      "fit": 0,
+      "joint": 3.75,
+      "metal": "PEC",
+      "balun_metal": "PEC",
+      "reflector_metal": "PEC",
+      "balun_substrate": "",
+      "straight": false
     },
+    "materials": {},
     "settings": {
       "layout": "Linear",
       "nx": 8,
@@ -151,6 +163,7 @@
     "pad": 1.6,
     "width": 0.0,
     "narrow": 0.0,
-    "transformer": 0.0
+    "transformer": 0.0,
+    "metal": "Copper"
   }
 }

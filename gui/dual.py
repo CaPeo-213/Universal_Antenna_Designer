@@ -18,7 +18,7 @@ class Designer(QDialog):
         super().__init__(host)
         self.host=host
         self.root=Path(host.project_dir)
-        self.setWindowTitle("UAD 1.8.5   •   Anten phân cực kép")
+        self.setWindowTitle("UAD 1.9.4   •   Anten phân cực kép")
         self.resize(1150,780)
         outer=QVBoxLayout(self)
         title=QLabel("  DUAL POL    /    P1  +45°     •     P2  −45°      |      Trục chính +Z")
@@ -41,6 +41,8 @@ class Designer(QDialog):
             self.fields[k]=w
             form.addRow(label,w)
             w.valueChanged.connect(self.preview)
+        from gui.rf_materials import PCB
+        self.materials=PCB(form,self.fields,self.preview,"PEC",{"reflector_metal":("Reflector","PEC")})
         self.tabs=QTabWidget()
         row.addWidget(self.tabs,1)
         self.view=PreviewCanvas(Figure(layout="constrained"))
@@ -81,10 +83,11 @@ class Designer(QDialog):
             QMessageBox.warning(self,"Dual Pol",str(exc))
 
     def design(self):
-        return Dual(bool(self.kind.currentIndex()),**{k:w.value() for k,w in self.fields.items()})
+        return Dual(bool(self.kind.currentIndex()),**{k:w.value() for k,w in self.fields.items()},**self.materials.values())
 
     def preview(self,*args):
         d=self.design()
+        self.materials.sub.setEnabled(d.patch)
         for k in ['er','h','loss','feed']:
             self.fields[k].setEnabled(d.patch)
         for k in ['lift','load','effective']:
@@ -104,7 +107,7 @@ class Designer(QDialog):
             ax.set_box_aspect(hi-lo)
             ax.set(xlabel='X (mm)',ylabel='Y (mm)',zlabel='Z (mm)')
             ax.legend()
-            msg="PEC • Hai cổng rời • Monitor trường xa tại %g GHz. "%d.f
+            msg=d.metal+" • Hai cổng rời • Monitor trường xa tại %g GHz. "%d.f
             if not d.patch:
                 msg+="Phối hợp λ/4 cho tải thuần trở • %.2f Ω, %.3f mm. Chưa dựng balun vật lý."%d.match()
             self.info.setText(msg)
@@ -126,6 +129,7 @@ class Designer(QDialog):
             self.kind.setCurrentIndex(int(d.patch))
             for k,w in self.fields.items():
                 w.setValue(getattr(d,k))
+            self.materials.restore(d)
             self.tabs.setCurrentIndex(0)
 
     def export(self):

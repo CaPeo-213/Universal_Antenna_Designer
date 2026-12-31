@@ -42,7 +42,7 @@ class DashboardTests(unittest.TestCase):
         self.assertFalse(self.w.findChildren(QMainWindow))
         self.assertIn(VERSION, self.w.windowTitle())
         self.assertEqual(self.w.tabs.count(), 1)
-        self.assertEqual(self.w.groups.count(), 6)
+        self.assertEqual(self.w.groups.count(), 8)
         self.assertTrue(self.w.btn_material.isEnabled())
         self.assertFalse(self.w.btn_save.isEnabled())
 

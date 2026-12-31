@@ -29,8 +29,11 @@ class Dual:
     load: float = 75
     effective: float = 2.7
 
+    metal: str="PEC"
+    reflector_metal: str="PEC"
+
     def build(self):
-        if not all(math.isfinite(x) for x in asdict(self).values()) or not (
+        if not all(math.isfinite(x) for k,x in asdict(self).items() if k not in ("metal","reflector_metal")) or not (
                 0 < self.low < self.f < self.high and min(self.side,self.lift,self.h,self.z,self.load,self.scale)>0
                 and self.wall>=0 and self.er>=1 and self.effective>=1 and 0<=self.loss<1 and 0<self.feed<.5):
             raise ValueError("Kiểm tra kích thước, vật liệu và dải tần.")
@@ -39,6 +42,7 @@ class Dual:
         if self.wall:
             for k in range(4):
                 parts.append(Prism(rotate(box(-r,-r,r-.5,-r+.5),90*k,origin=(0,0)),0,self.wall))
+        ground_count=len(parts)
         if self.patch:
             # Fixed-point estimate for a square resonator including edge extension.
             length=299.792458/(2*self.f*np.sqrt(self.er))
@@ -65,7 +69,7 @@ class Dual:
             v=np.vstack([p.vertices for p in dip.parts])
             if abs(v[:,:2]).max()>=r-.5 or v[:,2].min()<=0:
                 raise ValueError("Tăng kích thước reflector hoặc chiều cao dipole.")
-        return Element('dual182',parts,ports,dict(frequency_ghz=self.f,epsilon_r=self.er,tan_delta=self.loss),'PEC')
+        return Element('dual182',parts,ports,dict(frequency_ghz=self.f,epsilon_r=self.er,tan_delta=self.loss,ground_count=ground_count,reflector_metal=self.reflector_metal),self.metal)
 
     def match(self):
         return math.sqrt(self.z*self.load),299.792458/(4*self.f*math.sqrt(self.effective))

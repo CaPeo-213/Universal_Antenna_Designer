@@ -134,7 +134,7 @@ class RLCDialog(QDialog):
     def __init__(self, parent, p, stages, parts):
         super().__init__(parent)
         self.resize(1160, 850)
-        self.setWindowTitle(_vi("UAD 1.8.5   •   Mạch lọc RLC"))
+        self.setWindowTitle(_vi("UAD 1.9.4   •   Mạch lọc RLC"))
         self.p = p
         self.source = rlc.convert(stages, parts)
         self.original = p

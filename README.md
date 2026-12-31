@@ -1,4 +1,29 @@
-# Universal Antenna Designer v1.8.5
+# Universal Antenna Designer v1.9.4
+
+**Mô phỏng → Parametric Study Pro** · [Khảo sát nhiều tham số, lưu tiến độ và phân tích độ nhạy](docs/study194/README.md)
+
+**Kết quả → Field & Radiation Analyzer** · [Trường, bức xạ và đánh giá trạm gốc ±45°](docs/field193/README.md)
+
+**Mô phỏng → Port & Boundary** · [Quản lý cổng, kích thích, biên và thử mảng 1×8](docs/ports192/README.md)
+
+**Mô phỏng → Advanced Mesh Designer** · [Thiết lập lưới và thử hội tụ với 3 mẫu](docs/mesh191/README.md)
+
+
+**Mô phỏng → Simulation Control Center** · [Điều khiển CST 2024 và chạy thử](docs/control190/README.md)
+
+RF Workbench nằm ngay bên phải Thiết kế. Các hướng dẫn cũ nhắc đến menu RF nâng cao nay dùng RF Workbench → Mở Workbench.
+
+**v1.8.9** · RF nâng cao → RF Workbench… · [Hướng dẫn sử dụng 12 công cụ và chuyển dữ liệu](docs/workbench189/README.md)
+
+**v1.8.8** · RF nâng cao → Phân tích mạng nhiều cổng… · [Hướng dẫn và mẫu 16 cổng](docs/multiport188/README.md)
+
+**v1.8.7.1** · [Căn thân balun, tai và khe ±45° • Mẫu CST 1×1 và 1×8](docs/fit1871/README.md)
+
+**v1.8.7** · RF nâng cao → RF Circuit Simulator… · [Thiết kế, mô phỏng, xuất CST và căn tai balun](docs/rf187/README.md)
+
+**v1.8.6** · RF nâng cao → Coupler & Balun Designer… · [Hướng dẫn, mẫu và rãnh balun ±45°](docs/coupler186/README.md)
+
+**v1.8.5.1** · [Khớp balun và thư viện vật liệu RF](docs/fit1851/README.md)
 
 **v1.8.5** · RF nâng cao → Power Divider • Wilkinson… · [Bộ chia, Auto Cut và hướng dẫn CST](docs/divider185/README.md)
 
@@ -95,7 +120,7 @@ Bản sửa 0.8.5.1 sắp xếp vùng mới theo mặt và diện tích giảm d
 
 ## Cài mới trên Windows x64
 
-Bản đầy đủ đã tích hợp các cập nhật đến v1.8.5. Giải nén vào thư mục riêng. Mở PowerShell tại thư mục chứa main.py, dùng Python 3.9 x64.
+Bản đầy đủ đã tích hợp các cập nhật đến v1.9.4. Giải nén vào thư mục riêng. Mở PowerShell tại thư mục chứa main.py, dùng Python 3.9 x64.
 
 ```powershell
 py -3.9 -m venv .venv

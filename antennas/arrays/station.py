@@ -33,7 +33,7 @@ class Station:
     loss: float=.02
     wing: float=8
     tab: float=3
-    slot: float=1.1
+    slot: float=0
     span1: float=9.9
     span2: float=8.85
     trace1: float=.8
@@ -49,6 +49,26 @@ class Station:
     tongue: float=1.6
     clearance: float=.08
     protrude: float=.5
+
+    fit:float=0
+    joint:float=3.75
+    metal:str='PEC'
+    balun_metal:str='PEC'
+    reflector_metal:str='PEC'
+    balun_substrate:str=''
+
+    straight:bool=False
+
+    @property
+    def slit(self):
+        return self.slot or self.pcb+self.foil+2*self.fit
+
+    @classmethod
+    def from_record(cls,values):
+        data=dict(values)
+        if 'joint' not in data and data.get('slot')==1.1:
+            data['slot']=0
+        return cls(**data)
 
     def plate(self):
         x,y,g=self.width/2,self.depth/2,self.gap/2
@@ -77,14 +97,18 @@ class Station:
 
     def element(self):
         if self.shape not in SHAPES or any(type(v) not in (int,float) or not math.isfinite(v)
-            or v>2000 or v<0 or (v==0 and k not in ('corner','wall','loss','clearance','protrude'))
-            for k,v in asdict(self).items() if k not in ('shape','auto_cut')):
+            or v>2000 or v<0 or (v==0 and k not in ('corner','wall','loss','clearance','protrude','slot','fit'))
+            for k,v in asdict(self).items() if k not in ('shape','straight','auto_cut','metal','balun_metal','reflector_metal','balun_substrate')):
             raise ValueError("Kiểm tra các kích thước và vật liệu.")
         b,h,t,c=self.board/2,self.height,self.pcb,self.foil
-        q=self.slot/2
-        if not (2*q>t+2*c and self.er>=1 and self.loss<1 and h>9 and b>q+self.wing
+        half=self.slit/2
+        q=max(half+c/2,t/2+c+.08)
+        stop=h-self.joint
+        if not 2+self.trace1/2<self.joint<5.5-self.trace2/2:
+            raise ValueError("Mép ghép phải nằm giữa hai đường U.")
+        if not (self.slit>=t+c-1e-9 and self.er>=1 and self.loss<1 and h>9 and b>q+self.wing
                 and self.tab<self.wing and self.port_gap<h-8 and self.gap<min(self.width,self.depth)/3):
-            raise ValueError("Cần khe lắp lớn hơn PCB + 2 lớp kim loại. Kiểm tra balun và đế.")
+            raise ValueError("Cần khe lắp ít nhất bằng PCB + lớp đường cấp. Kiểm tra balun và đế.")
         a=self.plate()
         parts=[Prism(box(-self.width/2,-self.depth/2,self.width/2,self.depth/2),h+c,t,True)]
         plates=[scale(a,xfact=i,yfact=j,origin=(0,0)) for i in (1,-1) for j in (1,-1)]
@@ -102,14 +126,26 @@ class Station:
             basis=np.column_stack([u,z,n])
             def add(poly,start,d,die=False):
                 parts.append(Prism(poly,start,d,die,basis))
-            notch=box(-q,-1,q,h-3.5) if i==0 else box(-q,h-4,q,h+1)
+            # Opposite PCB normal projects onto -U for P45 and +U for M45.
+            if self.straight or self.slot:
+                mid=-sign*c/2
+                notch=box(mid-half,-1,mid+half,stop) if i==0 else box(mid-half,stop,mid+half,h+1)
+            else:
+                # Opposite U trace fills the extra foil width only at its crossbar.
+                r=t/2+self.fit
+                notch=box(-r,-1,r,stop) if i==0 else box(-r,stop,r,h+1)
+                zcross=h-(5.5 if i==0 else 2)
+                dz=(self.trace2 if i==0 else self.trace1)/2+self.fit
+                if abs(zcross-stop)<=dz:
+                    raise ValueError("Hốc đồng vượt mép ghép. Giảm dung sai hoặc chỉnh độ sâu.")
+                notch=notch.union(box(0,zcross-dz,-sign*(r+c),zcross+dz))
             substrate=box(-b,0,b,h).difference(notch)
             if self.auto_cut:
                 for sign_x in (-1,1):
                     center=sign_x*(q+self.wing/2)
                     left,right=center-self.tongue/2,center+self.tongue/2
                     upper=h+c+t+self.protrude
-                    substrate=substrate.union(box(left,h,right,upper))
+                    # Extrude the tongue in XY from the same polygon as its socket.
                     tools.append((footprint(basis,left,right,-t/2,t/2),h,upper))
             add(substrate,-t/2,t,True)
             for s in (-1,1):
@@ -138,10 +174,18 @@ class Station:
             ports.append([base,base+z*self.port_gap])
         if tools:
             cut(parts[:5],tools,self.clearance)
+            # B13..B16 start on the top face of the two balun boards.
+            # Use the radiator frame for both solids and cuts, including M45.
+            for poly,lo,hi in tools:
+                mask=poly.buffer(self.clearance,join_style=2)
+                if not any(Polygon(r).symmetric_difference(mask).area<1e-9
+                           for r in parts[0].profile.interiors):
+                    raise ValueError("Tâm tai và lỗ radiator không khớp.")
+                parts.append(Prism(poly,lo,hi-lo,True))
             for pad in contacts:
                 if sum(p.profile.intersection(pad).area for p in parts[1:5])<1e-5:
                     raise ValueError("Khe cắt mất tiếp xúc điện của tai balun.")
-        return Element(KEY,parts,np.array(ports),dict(frequency_ghz=4.2,epsilon_r=self.er,tan_delta=self.loss),'PEC',asdict(self))
+        return Element(KEY,parts,np.array(ports),dict(frequency_ghz=4.2,epsilon_r=self.er,tan_delta=self.loss),self.metal,asdict(self))
 
     def ground(self,arr,e):
         if not np.allclose(arr.frames,np.eye(3)):

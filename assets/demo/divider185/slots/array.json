@@ -1,6 +1,6 @@
 {
   "format": "uad-array-1",
-  "version": "1.8.5",
+  "version": "1.8.7.1",
   "element": "station183",
   "source": {
     "shape": "E-slot",
@@ -21,7 +21,7 @@
     "loss": 0.02,
     "wing": 8,
     "tab": 3,
-    "slot": 1.1,
+    "slot": 0,
     "span1": 9.9,
     "span2": 8.85,
     "trace1": 0.8,
@@ -35,8 +35,16 @@
     "auto_cut": true,
     "tongue": 1.6,
     "clearance": 0.08,
-    "protrude": 0.5
+    "protrude": 0.5,
+    "fit": 0,
+    "joint": 3.75,
+    "metal": "PEC",
+    "balun_metal": "PEC",
+    "reflector_metal": "PEC",
+    "balun_substrate": "",
+    "straight": false
   },
+  "materials": {},
   "settings": {
     "layout": "Linear",
     "nx": 8,

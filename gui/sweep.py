@@ -73,7 +73,7 @@ def choose(host):
 class SweepDialog(QDialog):
     def __init__(self, parent, seed, root):
         super().__init__(parent)
-        self.setWindowTitle(_vi("UAD 1.8.5   •   Automatic Parameter Sweep"))
+        self.setWindowTitle(_vi("UAD 1.9.4   •   Automatic Parameter Sweep"))
         self.resize(1140, 790)
         self.seed = seed
         self.root = Path(root).resolve() / "sweeps"

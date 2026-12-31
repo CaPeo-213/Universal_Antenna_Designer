@@ -112,14 +112,8 @@ class Dashboard(MainWindow):
         self.progress.hide()
         self.create_docks()
         self.ribbon()
-        rf = self.menuBar().addMenu("RF nâng cao")
-        rf.addAction("Power Divider • Wilkinson…", self.divider_designer)
-        rf.addAction("Mạng cấp 1×8 • P45 / M45…", self.corporate_feed)
-        rf.addAction("Mảng nâng cao • Anten trạm gốc ±45°…", self.station_array)
-        rf.addAction("Anten phân cực kép…", self.dual_designer)
-        rf.addAction("MIMO Designer…", self.mimo_designer)
-        rf.addAction("Phân tích MIMO • CST / Touchstone…", self.mimo_analyzer)
         tools_menu = self.menuBar().addMenu("Tính toán / GPU")
+        tools_menu.addAction("Simulation Control Center…", self.control_center)
         tools_menu.addAction("Cấu hình GPU toàn hệ thống…", self.compute_settings)
         tools_menu.addAction("Giám sát tài nguyên / Hàng đợi CST…", self.resource_monitor)
         tools_menu.addAction("Chạy GPU dự án CST đang mở…", self.gpu_existing)
@@ -330,13 +324,34 @@ class Dashboard(MainWindow):
                 ("Simulation Setup", self.simulate),
             ],
         )
+        group("RF Workbench", [
+            ("Mở Workbench",self.open_rf_workbench),
+            ("Mạch RF",lambda:self.rf_page("ladder")),
+            ("Bộ lọc",lambda:self.rf_page("filter")),
+            ("Wilkinson",lambda:self.rf_page("divider")),
+            ("Coupler / Balun",lambda:self.rf_page("coupler")),
+            ("Mảng ±45°",lambda:self.rf_page("array")),
+            ("Mạng cấp",lambda:self.rf_page("feed")),
+            ("MIMO",lambda:self.rf_page("mimo")),
+            ("Phân tích mạng",lambda:self.rf_page("multi")),
+            ("Mô phỏng CST",self.control_center)])
+        group("Mô phỏng",[
+            ("Simulation Control Center",self.control_center),
+            ("Advanced Mesh Designer",self.mesh_designer),
+            ("Port && Boundary",self.port_designer),
+            ("Parametric Study Pro",self.study_pro),
+            ("Thiết lập anten",self.simulate),
+            ("Tài nguyên",lambda:self.center_page(1)),
+            ("Hàng đợi",lambda:self.center_page(3)),
+            ("Ước lượng mesh",lambda:self.center_page(4)),
+            ("Lịch sử",lambda:self.center_page(5))])
         group(
             "Results",
             [
                 (NAMES[k], lambda checked=False, key=k: self.open_tab(key))
                 for k in ("s11", "gain", "pattern", "report")
             ]
-            + [("Report from tab", self.report_current)],
+            + [("Field && Radiation Analyzer", self.field_analyzer),("Report from tab", self.report_current)],
         )
         group(
             "Research",
@@ -464,6 +479,92 @@ class Dashboard(MainWindow):
             dialog.deleteLater()
             self.update_controls()
             self.sync()
+
+    def study_pro(self):
+        from gui.study import Study
+        d=Study(self)
+        try:
+            d.exec()
+        finally:
+            d.deleteLater()
+            self.sync()
+
+    def field_analyzer(self):
+        from gui.field_analyzer import Analyzer
+        dialog=Analyzer(self)
+        try:
+            dialog.exec()
+        finally:
+            dialog.deleteLater()
+
+    def port_designer(self):
+        from gui.port_designer import Designer
+        d=Designer(self)
+        try:
+            d.exec()
+        finally:
+            d.deleteLater()
+            self.sync()
+
+    def mesh_designer(self):
+        from gui.mesh_designer import Designer
+        d=Designer(self)
+        try:
+            d.exec()
+        finally:
+            d.deleteLater()
+            self.sync()
+
+    def control_center(self):
+        self.center_page(0)
+
+    def center_page(self,index):
+        from gui.control_center import ControlCenter
+        try:
+            d=ControlCenter(self)
+        except Exception as exc:
+            QMessageBox.warning(self,"Simulation Control Center",str(exc))
+            return
+        try:
+            d.tabs.setCurrentIndex(index)
+            d.exec()
+        finally:
+            d.shutdown()
+            d.deleteLater()
+            self.sync()
+
+    def open_rf_workbench(self):
+        self.rf_page(None)
+
+    def rf_page(self,key):
+        from gui.workbench import Workbench
+        if getattr(self, "rf_workspace", None) is None:
+            self.rf_workspace = Workbench(self)
+        if key:
+            self.rf_workspace.call(lambda:self.rf_workspace.show_tool(key))
+        self.rf_workspace.sync()
+        self.rf_workspace.exec()
+        self.sync()
+
+    def multiport_analyzer(self):
+        from gui.multiport import Analyzer
+        dialog=Analyzer(self)
+        dialog.exec()
+        dialog.deleteLater()
+
+    def rf_circuit(self):
+        from gui.rf_circuit import Designer
+        dialog=Designer(self)
+        dialog.exec()
+        dialog.deleteLater()
+        self.sync()
+
+    def coupler_designer(self):
+        from gui.coupler import Designer
+        dialog=Designer(self)
+        dialog.exec()
+        dialog.deleteLater()
+        self.sync()
 
     def divider_designer(self):
         from gui.divider import Designer

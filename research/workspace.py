@@ -183,7 +183,7 @@ class Workspace:
         self.canvas.figure.subplots_adjust(
             left=0.095, right=0.96, top=0.96, bottom=0.12
         )
-        self.setWindowTitle(_vi("UAD 1.8.5   |   Professional CAD Workspace    •    mm"))
+        self.setWindowTitle(_vi("UAD 1.9.4   |   Professional CAD Workspace    •    mm"))
         root.setContentsMargins(4, 4, 4, 4)
         root.setSpacing(4)
         row.setSpacing(5)

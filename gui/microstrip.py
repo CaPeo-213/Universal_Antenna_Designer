@@ -224,7 +224,7 @@ def launch(parent, p, stages):
 class MicrostripDialog(QDialog):
     def __init__(self, parent, p, stages):
         super().__init__(parent)
-        self.setWindowTitle(_vi("UAD 1.8.5    •    Microstrip Filter Designer"))
+        self.setWindowTitle(_vi("UAD 1.9.4    •    Microstrip Filter Designer"))
         self.resize(1190, 756)
         self.base = dict(p)
         self.lc = stages if p["kind"] == "LP" else None

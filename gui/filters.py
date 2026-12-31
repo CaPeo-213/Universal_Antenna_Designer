@@ -86,7 +86,7 @@ def diagram(c, stages):
 class FilterDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle(_vi("UAD 1.8.5   •   RF Filter Designer Pro"))
+        self.setWindowTitle(_vi("UAD 1.9.4   •   RF Filter Designer Pro"))
         self.resize(1150, 680)
         main = QVBoxLayout(self)
         from gui.compute import add_indicator

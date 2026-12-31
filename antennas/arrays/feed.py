@@ -38,10 +38,12 @@ class Feed:
     narrow: float=0
     transformer: float=0
 
+    metal: str="Copper"
+
     def dimensions(self):
-        if any(type(x) not in (int,float) or not math.isfinite(x) or not 0<=x<=2000 for x in asdict(self).values()):
+        if any(type(x) not in (int,float) or not math.isfinite(x) or not 0<=x<=2000 for k,x in asdict(self).items() if k!="metal"):
             raise ValueError("Thông số mạng cấp không hợp lệ.")
-        if not (3.2<=self.f<=5.2 and 10<=self.z<=150 and 1<self.er<=30 and self.loss<1 and
+        if not (3.2<=self.f<=5.2 and 10<=self.z<=150 and 1<=self.er<=30 and self.loss<1 and
                 min(self.h,self.t,self.inlet,self.spacing,self.end,self.pin,self.gap,self.pad)>.001):
             raise ValueError("Kiểm tra vật liệu, kích thước, Z và f₀ (3,2–5,2 GHz).")
         spec=Spec(er=self.er,h=self.h,t=self.t)
@@ -136,7 +138,7 @@ def load(path):
     a=data['array']
     if a['element']!=KEY:
         raise ValueError("Sai mẫu anten.")
-    return model.build(a['settings'],2,a['weights']),Station(**a['source']).element(),Feed(**data['feed'])
+    return model.build(a['settings'],2,a['weights']),Station.from_record(a['source']).element(),Feed(**data['feed'])
 
 
 def save(directory,data):
@@ -155,7 +157,7 @@ def plan(arr,e,p):
     old=[x for x in job.steps if not x[0].startswith('Port ')]
     pivot=next(i for i,(key,_) in enumerate(old) if key=='Time Domain')
     steps=old[:pivot]
-    metal,block=metal_block("Feed","Copper")
+    metal,block=metal_block("Feed",p.metal)
     setup=material(dict(epsilon_r=p.er,tan_delta=p.loss,frequency_ghz=p.f)).replace("UAD_PDF_Dielectric","FeedLaminate")
     steps.append(("Feed materials",setup+'\n'+block))
     g=-d.thickness
@@ -206,6 +208,8 @@ def export(root,arr,e,p):
     _,nets,_=make(arr,e,p)
     root=Path(root)
     root.mkdir(parents=True,exist_ok=False)
+    from .balun_xy import save_audit
+    save_audit(root,job)
     (root/'feed.json').write_text(json.dumps(job.record,indent=2),encoding='utf8')
     (root/'feed.bas').write_text(output.macro(job),encoding='utf8')
     (root/'dimensions.json').write_text(json.dumps(dict(zip(

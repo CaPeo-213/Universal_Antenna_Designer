@@ -153,7 +153,7 @@ class ResourceDialog(QDialog):
         self.resize(1160, 760)
         self.setMinimumSize(850, 550)
         outer = QVBoxLayout(self)
-        heading = QLabel("TRUNG TÂM TÀI NGUYÊN TÍNH TOÁN")
+        heading = self.heading = QLabel("TRUNG TÂM TÀI NGUYÊN TÍNH TOÁN")
         heading.setStyleSheet("font-size:18px;font-weight:600;color:#185b84;")
         outer.addWidget(heading)
         self.status = note("Đang lấy mẫu tài nguyên…")
@@ -240,7 +240,7 @@ class ResourceDialog(QDialog):
         row.addWidget(self.add_button)
         row.addWidget(self.pair_button)
         layout.addLayout(row)
-        self.jobs = table(["Dự án", "Chế độ", "Trạng thái", "PID", "Giây", "Mã thoát", "Cặp"], 0)
+        self.jobs = table(["Dự án", "Chế độ", "Trạng thái", "PID", "Giây", "Mã thoát", "Cặp","Ưu tiên"], 0)
         layout.addWidget(self.jobs, 1)
         row = QHBoxLayout()
         self.guard_box = QCheckBox("Chờ đủ RAM/VRAM trước lượt mới")
@@ -261,6 +261,11 @@ class ResourceDialog(QDialog):
         row.addWidget(self.start_button)
         row.addWidget(self.pause_button)
         row.addStretch(1)
+        self.priority=QComboBox()
+        self.priority.addItems(["Thấp","Thường","Cao"])
+        self.priority.setCurrentIndex(1)
+        row.addWidget(self.priority)
+        row.addWidget(button("Đặt ưu tiên",lambda:self.modify_job("prioritize")))
         row.addWidget(button("Đưa lên", lambda: self.modify_job("move_up")))
         row.addWidget(button("Hủy lượt chờ", lambda: self.modify_job("cancel")))
         row.addWidget(button("Xác nhận lượt gián đoạn", lambda: self.modify_job("acknowledge")))
@@ -435,14 +440,17 @@ class ResourceDialog(QDialog):
                  "Bạn đã kiểm tra dự án và chắc chắn CST từ phiên trước không còn chạy? Lượt này không được tự chạy lại.",
                  QMessageBox.Yes | QMessageBox.No,QMessageBox.No) != QMessageBox.Yes: return
         try:
-            getattr(self.queue,command)(key)
+            if command=="prioritize":
+                self.queue.prioritize(key,self.priority.currentIndex()-1)
+            else:
+                getattr(self.queue,command)(key)
         except Exception as exc:
             self.warn(exc)
         self.refresh_queue()
 
     def refresh_queue(self):
         rows = self.queue.jobs
-        signature = [(j.id,j.status,j.pid,j.elapsed,j.exit_code,j.note) for j in rows]
+        signature = [(j.id,j.status,j.pid,j.elapsed,j.exit_code,j.note,j.priority) for j in rows]
         if signature != self.signature:
             self.signature = signature
             names = dict(queued="Đang chờ", launching="Đang khởi chạy", running="Đang chạy",
@@ -450,7 +458,7 @@ class ResourceDialog(QDialog):
                          unresolved="Chưa xác nhận sau gián đoạn", acknowledged="Đã xác nhận")
             fill(self.jobs, [(Path(j.path).name, f"GPU ×{j.gpu_count} yêu cầu" if j.gpu_count else "CST mặc định",
                                names[j.status],j.pid or "—",fnum(j.elapsed,"",2),
-                               "—" if j.exit_code is None else j.exit_code,j.pair or "—") for j in rows],
+                               "—" if j.exit_code is None else j.exit_code,j.pair or "—",{-1:"Thấp",0:"Thường",1:"Cao"}[j.priority]) for j in rows],
                  [j.id for j in rows])
             for i,j in enumerate(rows):
                 self.jobs.item(i,0).setToolTip(j.path + "\n" + j.note)

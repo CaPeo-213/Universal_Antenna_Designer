@@ -15,9 +15,10 @@ from simulation.setup import AxialPlan
 def recipe(arr, e):
     return dict(
         format="uad-array-1",
-        version="1.8.5",
+        version="1.9.4",
         element=e.key,
         source=e.snapshot,
+        materials=getattr(e,"rf_choice",{}),
         settings=arr.settings,
         weights=arr.weights.tolist(),
     )
@@ -28,6 +29,9 @@ def load(path):
     if not isinstance(raw, dict) or raw.get("format") != "uad-array-1":
         raise ValueError("Chọn array.json.")
     e = element(raw["element"], raw["source"])
+    if raw.get("materials"):
+        from materials.rf import apply
+        e=apply(e,**raw["materials"])
     arr = build(raw["settings"], len(e.ports), raw["weights"])
     return arr, e
 
@@ -101,6 +105,26 @@ def project(arr, e):
         else units
     )
     steps = [("Array materials", setup + "\n" + block)]
+    stacks={}
+    reflector=metal
+    if e.key=="station183":
+        from .balun_xy import validate,emit
+        stacks=validate(e)
+        from materials.rf import dielectric
+        reflector,gblock=metal_block("Reflector",e.snapshot['reflector_metal'])
+        balun,bblock=metal_block("Balun",e.snapshot['balun_metal'])
+        balun_base="UAD_PDF_Dielectric"
+        for label,code in [('Reflector metal',gblock),('Balun metal',bblock)]:
+            if code:
+                steps.append((label,code))
+        if e.snapshot['balun_substrate']:
+            er,loss=dielectric(e.snapshot['balun_substrate'])
+            balun_base="UAD_Balun_Substrate"
+            steps.append(("Balun laminate",material(dict(frequency_ghz=f,epsilon_r=er,tan_delta=loss)).replace("UAD_PDF_Dielectric",balun_base)))
+    if e.key=="dual182":
+        reflector,gblock=metal_block("DualGround",e.data['reflector_metal'])
+        if gblock:
+            steps.append(("Reflector metal",gblock))
     for i, (center, R) in enumerate(zip(arr.xyz, arr.frames), 1):
         for j, s in enumerate(e.parts):
             basis = R @ s.basis
@@ -108,9 +132,18 @@ def project(arr, e):
             poly = orient(s.profile, sign=1)
             name = f"E{i}_B{j}"
             medium = "UAD_PDF_Dielectric" if s.dielectric else metal
-            steps.append(
-                (name, extrude(name, poly.exterior, origin, basis, s.height, medium))
-            )
+            if e.key=="station183" and j>=5:
+                medium=balun_base if s.dielectric else balun
+            if e.key=="dual182" and j<e.data["ground_count"]:
+                medium=reflector
+            if j in stacks:
+                steps.extend(emit(name,stacks[j],center,medium,extrude))
+                continue
+            body=extrude(name,poly.exterior,origin,basis,s.height,medium)
+            if stacks and 13<=j<=16:
+                parent=5 if j<15 else 9
+                body+=f'\nSolid.Add "UAD_Array:E{i}_B{parent}", "UAD_Array:{name}"'
+            steps.append((name,body))
             for k, ring in enumerate(poly.interiors):
                 tool = f"{name}_C{k}"
                 code = extrude(
@@ -134,7 +167,7 @@ def project(arr, e):
         for idx,part in enumerate(Station(**e.snapshot).ground(arr,e)):
             name="Reflector_"+str(idx)
             steps.append((name,extrude(name,orient(part.profile,sign=1).exterior,
-                [0,0,part.z],np.eye(3),part.height,metal)))
+                [0,0,part.z],np.eye(3),part.height,reflector)))
     for num, i, c, (a, b) in ports(arr, e):
         plan = AxialPlan("array", 0.8 * f, 1.2 * f, f, ohms, "Z", a, b, False)
         if num == 1:
@@ -147,7 +180,11 @@ def project(arr, e):
         steps=[base.blocks()[1] if k=="Band GHz" else (k,v) for k,v in steps]
         steps.extend(Plan(base,",".join(str((l+r)/2) for l,r in bands)).blocks()[4:])
         steps.append(("All ports",'With Solver\n .CalculationType "TD-S"\n .StimulationPort "All"\n .StimulationMode "All"\nEnd With'))
-    return BuildPlan(recipe(arr, e), steps, len(arr.xyz), 0, False)
+    job=BuildPlan(recipe(arr, e), steps, len(arr.xyz), 0, False)
+    if stacks:
+        from .balun_xy import audit
+        job.balun_rows=audit(steps,arr,e)
+    return job
 
 
 def macro(job):
@@ -250,6 +287,8 @@ def export(folder, arr, e):
     notice = "CST geometry and independent ports only. Apply amplitude/phase from ports.csv separately. AF assumes isotropic elements and excludes coupling. No solver run."
     try:
         job = project(arr, e)
+        from .balun_xy import save_audit
+        save_audit(root,job)
         (root / "array.bas").write_text(macro(job), encoding="utf8")
     except ValueError as exc:
         notice = "Không xuất array.bas • " + str(exc)

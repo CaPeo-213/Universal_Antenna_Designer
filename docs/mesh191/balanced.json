@@ -1,0 +1,30 @@
+{
+  "plan": {
+    "kind": "Hex",
+    "density": 20,
+    "passes": 3,
+    "divisions": 3,
+    "fmax": 4,
+    "er": 4.3,
+    "xmin": 0.01,
+    "xmax": 10,
+    "limit": 15000000,
+    "x": 100,
+    "y": 100,
+    "z": 50,
+    "ram": 8,
+    "vram": 4,
+    "gpu": false,
+    "seconds": 60,
+    "growth": 1.25,
+    "reference": 0
+  },
+  "regions": [],
+  "tolerance": {
+    "s": 0.02,
+    "f0": 5.0,
+    "bw": 10.0,
+    "gain": 0.2,
+    "efficiency": 1.0
+  }
+}

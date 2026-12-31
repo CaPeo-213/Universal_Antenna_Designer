@@ -75,7 +75,7 @@ def plot(canvas, smith, f, g, h, i):
 class MatchingDialog(QDialog):
     def __init__(self, host=None, frequency=3.8):
         super().__init__(host)
-        self.setWindowTitle(_vi("UAD 1.8.5   •   Matching Network Designer"))
+        self.setWindowTitle(_vi("UAD 1.9.4   •   Matching Network Designer"))
         self.resize(1080, 685)
         self.source = None
         self.record = None

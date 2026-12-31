@@ -1,0 +1,10 @@
+{
+  "source": "Demo 1×8 • dữ liệu tổng hợp",
+  "z_ohm": 50,
+  "marker_GHz": 3.8,
+  "drive": 1,
+  "response": 2,
+  "other_load_ohm": null,
+  "points": 101,
+  "ports": 16
+}

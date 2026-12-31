@@ -180,7 +180,7 @@ def evaluate(ctrl, root, d, j, reader=read_pair):
                 ensure_connected(ctrl)
                 ctrl.new_project(str(path))
                 body = "\n".join(code.splitlines()[1:-1])
-                if ctrl.execute_vba("UAD filter 1.8.5", body) is False:
+                if ctrl.execute_vba("UAD filter 1.9.4", body) is False:
                     raise RuntimeError("CST từ chối hình học hoặc thiết lập cổng.")
                 ctrl.save_project()
             with timing.phase("mesh"):

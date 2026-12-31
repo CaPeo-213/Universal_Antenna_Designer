@@ -15,7 +15,7 @@ class Analyzer(QDialog):
         self.host=host
         self.expected=expected
         self.net=None
-        self.setWindowTitle("UAD 1.8.5 • Phân tích MIMO")
+        self.setWindowTitle("UAD 1.9.4 • Phân tích MIMO")
         self.resize(1150,760)
         layout=QVBoxLayout(self)
         def row():
@@ -104,21 +104,24 @@ class Analyzer(QDialog):
         try:
             run=self.run.value()
             net=mimo.cst(path,self.unit.currentText(),None if run<0 else run,self.z.value()) if is_cst else mimo.touchstone(path)
-            self.net=net
-            msg=f"{net.n} cổng • {len(net.f)} điểm • {net.z:g} Ω • {net.source}"
-            if self.expected and self.expected!=net.n:
-                msg+=f" • Lưu ý thiết kế đang chọn có {self.expected} cổng."
-            self.source.setText(msg)
-            self.phase.clear()
-            for w,v in [(self.i,1),(self.j,2)]:
-                w.setMaximum(net.n)
-                w.setValue(v)
-            self.go.setEnabled(True)
-            self.calculate()
+            self.load_network(net)
         except Exception as exc:
             QMessageBox.warning(self,"Không đọc được ma trận S",str(exc))
         finally:
             QApplication.restoreOverrideCursor()
+
+    def load_network(self,net):
+        self.net=net
+        msg=f"{net.n} cổng • {len(net.f)} điểm • {net.z:g} Ω • {net.source}"
+        if self.expected and self.expected!=net.n:
+            msg+=f" • Lưu ý thiết kế đang chọn có {self.expected} cổng."
+        self.source.setText(msg)
+        self.phase.clear()
+        for w,v in [(self.i,1),(self.j,2)]:
+            w.setMaximum(net.n)
+            w.setValue(v)
+        self.go.setEnabled(True)
+        self.calculate()
 
     def calculate(self):
         self.save.setEnabled(False)

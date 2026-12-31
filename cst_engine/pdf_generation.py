@@ -234,6 +234,7 @@ def submit(engine, build, destination, record_dir, progress=None, save_record=No
 
     controller.project = project
     controller.project_path = target
+    controller.last_build = (project, build)
     # A separate JSON save failure must never cause a second geometry submission.
     result = dict(project=target, history=completed, record=None, warning="")
     try:

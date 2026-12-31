@@ -1,4 +1,4 @@
-# UAD 1.8.5 | Python 3.9.13, Windows x64, CST Studio Suite 2024
+# UAD 1.9.4 | Python 3.9.13, Windows x64, CST Studio Suite 2024
 PySide6==6.6.3
 shiboken6==6.6.3
 PyYAML==6.0.2
@@ -15,3 +15,5 @@ scipy==1.13.1
 
 psutil==7.2.2
 scikit-rf==1.5.0
+
+imageio-ffmpeg==0.6.0

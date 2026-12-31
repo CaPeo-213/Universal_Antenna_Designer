@@ -29,7 +29,14 @@ class Design:
     positions:tuple=()
     snapshot:object=None
 
+    metal: str=""
+    substrate: str=""
+
     def radiator(self):
+        from materials.rf import apply
+        return apply(self._radiator(),self.substrate,self.metal)
+
+    def _radiator(self):
         if self.kind==library.CROSS:
             return slanted(self.center)
         if self.snapshot is not None:
@@ -83,7 +90,7 @@ class Design:
         return arr,e
 
     def record(self):
-        return dict(format=FORMAT,version="1.8.5",design=asdict(self))
+        return dict(format=FORMAT,version="1.9.4",design=asdict(self))
 
     def plan(self):
         arr,e=self.build()

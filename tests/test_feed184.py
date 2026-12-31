@@ -43,7 +43,7 @@ class Corporate(unittest.TestCase):
 
     def test_invalid(self):
         for changes in [dict(board_y=55),dict(board_x=440),dict(pin=1.4),dict(gap=1),
-                        dict(transformer=30),dict(width=12),dict(h=-1),dict(er=1)]:
+                        dict(transformer=30),dict(width=12),dict(h=-1),dict(er=.99)]:
             with self.subTest(changes=changes),self.assertRaises(ValueError):
                 feed.make(self.a,self.e,feed.Feed(**changes))
 
